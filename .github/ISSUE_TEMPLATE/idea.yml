@@ -1,0 +1,22 @@
+name: Idea
+description: Something you would like the wibble to do, notice or keep in its pocket.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What would it do, and when? A moment from your day helps more than a feature name.
+      placeholder: |
+        When my build finishes, it could run to the edge of the screen and wave.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters to you
+      description: Optional. What you do today instead, or what you miss.
+  - type: markdown
+    attributes:
+      value: |
+        Two things Wibble keeps to: nothing leaves your Mac that the README does not list, and no permission is asked before you turn on the setting that needs it. New wibbles are not taken into the app: the five are the project's own characters.

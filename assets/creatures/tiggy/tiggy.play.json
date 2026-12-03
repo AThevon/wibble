@@ -1,0 +1,341 @@
+{
+ "about": "Tiggy's own play with its yarn and its feather (docs/tiggy.md, Its play), written by its build (tools/blender/tiggy_clips_toys.py): every act starts with the toy on the floor stand_m ahead; at_m is socket_toy's place at the cue's frame",
+ "toys": {
+  "yarn": {
+   "notice": {
+    "name": "it spots it rolling in: ears up, a wiggle, a hop",
+    "clip": "yarn_notice"
+   },
+   "approach": {
+    "stand_m": 0.3,
+    "face": "toward"
+   },
+   "acts": [
+    {
+     "name": "the ambush: wiggle, pounce, pin it, flick it off",
+     "clip": "yarn_pounce",
+     "cues": [
+      {
+       "frame": 46,
+       "release_m_s": [
+        0.82,
+        0.0
+       ],
+       "at_m": [
+        0.3,
+        0.056,
+        -0.0
+       ]
+      }
+     ],
+     "weight": 3.0,
+     "repeat": [
+      1,
+      1
+     ],
+     "needs": "free"
+    },
+    {
+     "name": "paw to paw, then a bonk on the head",
+     "clip": "yarn_bat",
+     "cues": [
+      {
+       "frame": 6,
+       "hold": "socket_toy",
+       "spin_rad_s": 5.7703,
+       "at_m": [
+        0.3,
+        0.056,
+        -0.0
+       ]
+      },
+      {
+       "frame": 55,
+       "hold": "socket_toy",
+       "spin_rad_s": 0.0,
+       "at_m": [
+        0.0485,
+        0.7791,
+        0.1223
+       ]
+      },
+      {
+       "frame": 72,
+       "release_m_s": [
+        0.42,
+        0.0
+       ],
+       "at_m": [
+        0.36,
+        0.056,
+        -0.0
+       ]
+      }
+     ],
+     "weight": 3.0,
+     "repeat": [
+      1,
+      1
+     ],
+     "needs": "free"
+    },
+    {
+     "name": "on its back, hugging it and bunny-kicking it",
+     "clip": "yarn_kick",
+     "cues": [
+      {
+       "frame": 8,
+       "hold": "socket_toy",
+       "spin_rad_s": 0.0,
+       "at_m": [
+        0.3,
+        0.056,
+        -0.0
+       ]
+      },
+      {
+       "frame": 60,
+       "release_m_s": [
+        1.5,
+        2.9
+       ],
+       "at_m": [
+        0.07,
+        0.1542,
+        0.246
+       ]
+      }
+     ],
+     "weight": 2.0,
+     "repeat": [
+      1,
+      1
+     ],
+     "needs": "free"
+    }
+   ],
+   "rounds": [
+    3,
+    4
+   ],
+   "finish": {
+    "name": "too easy: a lick of its paw, a smug blink",
+    "clip": "yarn_done"
+   },
+   "give_up": {
+    "name": "it was not worth it: a groom",
+    "clip": "groom_paw"
+   }
+  },
+  "feather": {
+   "notice": {
+    "name": "a bird! it chatters at it",
+    "clip": "feather_notice"
+   },
+   "approach": {
+    "stand_m": 0.3,
+    "face": "toward"
+   },
+   "acts": [
+    {
+     "name": "flicked up, clapped out of the air",
+     "clip": "feather_leap",
+     "cues": [
+      {
+       "frame": 8,
+       "hold": "socket_toy",
+       "spin_rad_s": 2.2,
+       "at_m": [
+        0.3,
+        0.056,
+        -0.0
+       ]
+      },
+      {
+       "frame": 48,
+       "hold": "socket_toy",
+       "spin_rad_s": 0.0,
+       "at_m": [
+        0.0461,
+        0.7051,
+        0.3377
+       ]
+      },
+      {
+       "frame": 76,
+       "hold": "socket_toy",
+       "spin_rad_s": 0.3905,
+       "at_m": [
+        0.0242,
+        0.3783,
+        0.3618
+       ]
+      },
+      {
+       "frame": 92,
+       "release_m_s": [
+        0.0,
+        0.0
+       ],
+       "at_m": [
+        0.3,
+        0.056,
+        -0.0
+       ]
+      }
+     ],
+     "weight": 3.0,
+     "repeat": [
+      1,
+      1
+     ],
+     "needs": "free"
+    },
+    {
+     "name": "a flurry of swats, pinned as it lands",
+     "clip": "feather_swats",
+     "cues": [
+      {
+       "frame": 8,
+       "hold": "socket_toy",
+       "spin_rad_s": 3.2499,
+       "at_m": [
+        0.3,
+        0.056,
+        -0.0
+       ]
+      },
+      {
+       "frame": 66,
+       "release_m_s": [
+        0.0,
+        0.0
+       ],
+       "at_m": [
+        0.3,
+        0.056,
+        -0.0
+       ]
+      }
+     ],
+     "weight": 2.0,
+     "repeat": [
+      1,
+      1
+     ],
+     "needs": "free"
+    },
+    {
+     "name": "sniffed onto its nose, sneezed off, onto its head",
+     "clip": "feather_sneeze",
+     "cues": [
+      {
+       "frame": 8,
+       "hold": "socket_toy",
+       "spin_rad_s": 0.0,
+       "at_m": [
+        0.3,
+        0.056,
+        -0.0
+       ]
+      },
+      {
+       "frame": 40,
+       "hold": "socket_toy",
+       "spin_rad_s": 4.0,
+       "at_m": [
+        0.1224,
+        0.5139,
+        0.37
+       ]
+      },
+      {
+       "frame": 78,
+       "hold": "socket_toy",
+       "spin_rad_s": 0.0,
+       "at_m": [
+        0.0,
+        0.5771,
+        0.2606
+       ]
+      },
+      {
+       "frame": 92,
+       "hold": "socket_toy",
+       "spin_rad_s": 2.6068,
+       "at_m": [
+        0.0349,
+        0.601,
+        0.2574
+       ]
+      },
+      {
+       "frame": 106,
+       "release_m_s": [
+        0.0,
+        0.0
+       ],
+       "at_m": [
+        0.3,
+        0.056,
+        -0.0
+       ]
+      }
+     ],
+     "weight": 2.0,
+     "repeat": [
+      1,
+      1
+     ],
+     "needs": "free"
+    }
+   ],
+   "rounds": [
+    3,
+    3
+   ],
+   "finish": {
+    "name": "its trophy, held in its teeth",
+    "clip": "feather_trophy",
+    "cues": [
+     {
+      "frame": 8,
+      "hold": "socket_toy",
+      "spin_rad_s": 0.0,
+      "at_m": [
+       0.3,
+       0.056,
+       -0.0
+      ]
+     },
+     {
+      "frame": 56,
+      "hold": "socket_toy",
+      "spin_rad_s": 0.0,
+      "at_m": [
+       0.3802,
+       0.368,
+       0.1668
+      ]
+     },
+     {
+      "frame": 74,
+      "release_m_s": [
+       0.0,
+       0.0
+      ],
+      "at_m": [
+       0.34,
+       0.056,
+       -0.0
+      ]
+     }
+    ]
+   },
+   "give_up": {
+    "name": "it was not worth it: a groom",
+    "clip": "groom_paw"
+   }
+  }
+ }
+}

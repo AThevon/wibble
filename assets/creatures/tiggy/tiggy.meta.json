@@ -1,0 +1,3976 @@
+{
+ "name": "tiggy",
+ "kind": {
+  "id": "tiggy",
+  "name": {
+   "en": "Tiggy",
+   "fr": "Tiggy"
+  },
+  "character": {
+   "en": "Cocky and mischievous",
+   "fr": "Fier et espiègle"
+  }
+ },
+ "version": 1,
+ "units": "meters, 1.0 m = 150 pt at the default size",
+ "coordinates": {
+  "blender": "Z up, faces -Y, creature left = +X, bones use _L/_R",
+  "gltf": "Y up, faces +Z",
+  "origin": "on the ground between the feet",
+  "positions": "bones and socket rest_position are Blender meters (Z up); *_gltf fields are glTF (Y up)",
+  "total_height": 0.8351,
+  "head_top": 0.7957,
+  "camera": "orthographic, looking toward the creature, pitched 6 deg down"
+ },
+ "fps": 30,
+ "clips": [
+  {
+   "name": "idle_breathe",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "B",
+    "F",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A cocky stance: weight on one foot, chest out, chin up; a slow breath swells it, the tail tip curls and uncurls, an ear flicks, a slow blink",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "walk_waddle",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "Q",
+    "F",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Its everyday walk toward +X (two steps of 0.10 m): a confident bouncy trot, up on each passing, a springy dip on each contact, the arms swinging, the tail up and swaying, the ears bobbing after",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "roll_loop",
+   "frames": 16,
+   "duration_s": 0.5333333333333333,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "A fuzzy ball tumbling: paws and feet tucked in, the head down, the tail wrapped round, eyes squeezed shut with a grin; the runtime spins it (r = 0.32 m), the clip a little bump each half turn",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "sleep_enter",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Turns round once on the spot like a cat making its bed, flops down onto its side, curls up, tucks its tail over its nose; the eyes close in two heavy blinks",
+   "events": {
+    "dust_puff": 34
+   },
+   "tiggy_only": false
+  },
+  {
+   "name": "sleep_loop",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Curled up asleep on its side, its tail over its nose: two slow breaths that swell it, a tiny snore at each, an ear twitches, the tail tip flicks, the whiskers quiver",
+   "events": {
+    "snore": 26,
+    "snore_2": 86
+   },
+   "tiggy_only": false
+  },
+  {
+   "name": "pet_loop",
+   "frames": 40,
+   "duration_s": 1.3333333333333333,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "Q",
+    "R",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Petted: leans into the hand and rubs its head up against it, eyes ^^, blushing, a purr that buzzes through it, the tail up and quivering at the tip",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "grabbed_kick",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "P",
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Scruffed: a quick startled jolt, tail puffed, legs bicycling, a hiss of a face; then it remembers it is a cat: arms crossed, chin up, the tail let down to hang, as if this was its idea",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "grabbed_dangle",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "P",
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Hung by the scruff like a kitten: limp, legs dangling, paws curled, the tail hanging; unimpressed half-lidded blinks, a little swing of the feet",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "fall_tumble",
+   "frames": 20,
+   "duration_s": 0.6666666666666666,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Falling: spread out like a flying squirrel, ears flat in the wind, the tail streaming and puffed, eyes wide; the runtime spins it",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "land_bounce",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "R",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Lands on its feet like a cat: a deep soft squash, front paws touching down, the tail and ears carrying on down and swinging back; up already, chin high",
+   "events": {
+    "dust_puff": 0,
+    "impact": 0
+   },
+   "tiggy_only": false
+  },
+  {
+   "name": "cling_wall_loop",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Clinging to a wall on its left by its claws, arms up the wall, feet braced against it; cool about it, until its back feet scrabble for a hold; ears back, a glance down, a glance at you",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "wall_hop_down",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Kicks off the wall (on its left) with both feet, a twist in the air, lands light on all fours in a crouch and pops up as if it planned it",
+   "events": {
+    "dust_puff": 15,
+    "push_off": 5,
+    "land": 15
+   },
+   "tiggy_only": false
+  },
+  {
+   "name": "hang_top_loop",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "P"
+   ],
+   "hold_last_frame": false,
+   "description": "Hanging from the top edge by both paws (socket_cling_top), legs kicking for a hold, the tail swinging as a counterweight; a determined face that slips into a worried glance down and back",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "hang_snap_drop",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "Its grip slips (snap): one paw, then the other, a scrabble at the edge, a gulp, and it drops, spreading out, legs reaching for the floor",
+   "events": {
+    "snap": 1
+   },
+   "tiggy_only": false
+  },
+  {
+   "name": "chase_hoop_jump",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "Q",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A crouch with a quick butt wiggle, a springing leap, stretched long through the hoop at the top with its paws reaching, a soft landing; a smug flick of the tail",
+   "events": {
+    "dust_puff": 21,
+    "launch": 7,
+    "through_hoop": 14,
+    "land": 21,
+    "film_formed": 30,
+    "branch": 36
+   },
+   "tiggy_only": false
+  },
+  {
+   "name": "eat_berry",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Hooks a berry off the dish with a paw, bats it up, catches it in its mouth with a snap, three smug chews with puffed cheeks, a gulp, a glint of pride, a tiny burp it pretends was not it",
+   "events": {
+    "berry_grab": 16,
+    "berry_toss": 23,
+    "berry_in_mouth": 27,
+    "swallow": 56,
+    "film_flash": 62,
+    "burp_bubble": 73
+   },
+   "tiggy_only": false
+  },
+  {
+   "name": "suds_hiccup",
+   "frames": 48,
+   "duration_s": 1.6,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "Two hiccups that jolt it off its feet, ears popping up, its tail bristling each time; it glares at its own tummy, then a little foam drops from its mouth and it wipes it off with a paw, unbothered",
+   "events": {
+    "hiccup_1": 7,
+    "hiccup_2": 18,
+    "foam_drop": 33
+   },
+   "tiggy_only": false
+  },
+  {
+   "name": "think_loop",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Thinking it over like a detective: a paw on its chin, the eyes up and to the side, the tail tip tapping, one ear then the other turning",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "proud_bubble",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Done! A hop up into its victory pose: one paw punched high, the other on its hip, chest out, chin up, eyes shut in pride, the tail shooting straight up and curling over; two pumps of the fist, a glint sweeping its fur, a sparkle; a satisfied nod",
+   "events": {
+    "sparkle": 31,
+    "bubble_grow": 19,
+    "proud_bubble_spawn": 31
+   },
+   "tiggy_only": false
+  },
+  {
+   "name": "sad_droop",
+   "frames": 45,
+   "duration_s": 1.5,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": true,
+   "description": "Its pride takes a knock: the ears droop out flat, the tail sinks to the floor, the head hangs, a sigh that shrinks it; wet eyes, a pout (holds its last frame)",
+   "events": {
+    "drip": 40
+   },
+   "tiggy_only": false
+  },
+  {
+   "name": "nudge_knock",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "R"
+   ],
+   "hold_last_frame": false,
+   "description": "Taps on the glass at you: leans in, two quick taps of its paw (knock), a look that says well?",
+   "events": {
+    "knock_1": 15,
+    "knock_2": 19
+   },
+   "tiggy_only": false
+  },
+  {
+   "name": "surprised_pop",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A cat's startle: straight up off the floor (jump) with its back arched, tail and fur bristling, ears flat, eyes huge; down again (land), and a quick 'that did not happen' smile",
+   "events": {
+    "film_pop": 2,
+    "jump": 3,
+    "land": 12
+   },
+   "tiggy_only": false
+  },
+  {
+   "name": "dance_loop",
+   "frames": 240,
+   "duration_s": 8.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "F",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "It cannot stand still, it plays the music: it hops from foot to foot batting at each beat as at a toy, pumps both paws up, wiggles its rear, pounces on the downbeat; on its toes, a paw on its hip, a claw wagged at you; a leap, the air boxed double time, and the spin is a cartwheel star",
+   "events": {
+    "beat": 0
+   },
+   "tiggy_only": false
+  },
+  {
+   "name": "focus_loop",
+   "frames": 180,
+   "duration_s": 6.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Focus: sitting tucked like a loaf of bread, paws in, tail round its feet, eyes half shut; a breath now and then, one ear flick",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "hide_burrow",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Into the floor: a crouch with a mischievous grin and a butt wiggle, a pounce up and over, and it dives head first into the floor, paws together, the tail last with a flick",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "hide_dive",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "A backflip of a hop off the edge: a crouch, a spring back, arms flung up, a wink as it goes",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "peek_loop",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Burrowed, its ears and its eyes first: it rides 0.30 m up in the floor, so its ears and the tops of its eyes show over it, narrowed and sly, sliding one way then the other under brows down, the eyes catching the light; the ears swivel and twitch, flatten as if it were stalking, perk again; risen to look, its paws grip the floor's edge and a mischievous grin shows",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "peek_side_loop",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Round a side edge (on its left): leant far over, a paw holding the edge, one eye and an ear round it, the ear twitching; a sly grin and slow blinks",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "stalk_crouch",
+   "frames": 40,
+   "duration_s": 1.3333333333333333,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Stalking the pointer toward +X: turned three quarters toward it, belly low near the floor, shoulders rolling, one paw set down slowly at a time, the head dead level and the eyes locked on, the tail low and hooked with its tip whipping (0.05 m a step)",
+   "events": {},
+   "tiggy_only": true
+  },
+  {
+   "name": "butt_wiggle",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Coiled to pounce, turned three quarters toward it: down low on its paws, the rear wiggling side to side, the feet treading, the tail tip lashing, the pupils huge and the eyes catching the light",
+   "events": {},
+   "tiggy_only": true
+  },
+  {
+   "name": "pounce",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "The pounce, from the wiggle: a last squeeze down, a spring toward +X (pounce, frame 4), stretched long with both paws reaching, down paws first (land, frame 16), pinning its prey; a peek under its paws: nothing there. A blink, a glance at the pointer just ahead, and it plays it off: sits up, licks a paw, chin up, eyes half shut, looking anywhere but at it, the tail flicking; a sly glance back",
+   "events": {
+    "pounce": 4,
+    "launch": 4,
+    "land": 16,
+    "dust_puff": 16,
+    "lick": 38
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "pounce_catch",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "The pounce that lands on the pointer (Catch): from the pounce's landing pose, paws down pinning it, a peek under its paws: got it! Eyes wide, a grin; then a proud little hold, both paws kept pressed on it, rear up and wiggling, chin up, a smug look at you, the tail curled proud and flicking, a glint; let go, it lifts a paw to peek once more, pats it (tap) and sits up pleased",
+   "events": {
+    "tap": 45
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "strut",
+   "frames": 32,
+   "duration_s": 1.0666666666666667,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "Q",
+    "F",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Showing off toward +X (two steps of 0.10 m): chest out, chin up, eyes half shut, a swagger of the hips over each step and a bounce, the arms swinging wide, the tail tall and curled, swaying",
+   "events": {},
+   "tiggy_only": true
+  },
+  {
+   "name": "prowl",
+   "frames": 40,
+   "duration_s": 1.3333333333333333,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "F",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Sneaking toward +X (two steps of 0.07 m): low, on tiptoe, each foot lifted high and set down slowly and silently, a pause on each, the head held steady and low, eyes narrowed, the tail low and level with its tip curling",
+   "events": {},
+   "tiggy_only": true
+  },
+  {
+   "name": "land_cat",
+   "frames": 40,
+   "duration_s": 1.3333333333333333,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "R",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A hard landing (impact) taken like a cat: down on its feet in a superhero pose, turned three quarters toward screen right, one paw on the floor ahead, the other arm flung back and up, a knee down, the head turned to you, chin up, a dust puff; it holds it a beat (a glint), then rises, turns back to you, paws on its hips, with a smug flick of the tail",
+   "events": {
+    "impact": 0,
+    "dust_puff": 0,
+    "sparkle": 9
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "land_overdo",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "R",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A superhero landing that overdoes it: the pose, a wobble forward, too far, and it topples over onto its side, legs in the air, dizzy; it springs back up, dusts itself off and poses as if that was the plan",
+   "events": {
+    "pat": 41,
+    "impact": 0,
+    "dust_puff": 0,
+    "dust_puff_2": 17
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "grabbed_cool",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "P",
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Held and playing it cool: arms crossed, chin up, eyes half shut and turned away, 'I meant to be up here'; the legs swinging idly, the tail hanging and swishing slowly side to side, one slow unimpressed blink, a glance down, a smug look back at you",
+   "events": {},
+   "tiggy_only": true
+  },
+  {
+   "name": "grabbed_flail",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "P",
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Carried fast: a burst of flailing, arms windmilling in whole circles out of step, legs bicycling, the body jolting, ears flat, eyes huge, tail puffed and thrashing; then it snaps its arms across, chin up, a cool face, holding it a beat with a tremble and one eye twitching (the tail still thrashing gives it away); it cracks, and flails again",
+   "events": {},
+   "tiggy_only": true
+  },
+  {
+   "name": "fall_brace",
+   "frames": 8,
+   "duration_s": 0.26666666666666666,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S"
+   ],
+   "hold_last_frame": true,
+   "description": "The floor rushing up: paws reaching down and out, legs stretched for it, the tail up for balance, ears back, eyes fixed on the landing spot (holds its last frame)",
+   "events": {},
+   "tiggy_only": true
+  },
+  {
+   "name": "wake_up",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Wakes from sleep_loop's pose: an ear twitches, one eye opens, the head comes up, a yawn with its fangs; it rolls up to sit and stretches, arms high, the head thrown back, eyes squeezed shut, trembling at the top with its tail up straight; lets go with a shiver, hops to its feet and gives you a look as if it had been awake the whole time",
+   "events": {
+    "squeak": 52
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "swat",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "The pointer in reach of its paw as it hunts: from the wiggle it rears up a little and swats at it toward +X, the leading paw out with its claws, a tap (tap), then again, quicker; back down coiled",
+   "events": {
+    "tap": 9
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "watch_glance",
+   "frames": 45,
+   "duration_s": 1.5,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "A meeting soon: a casual glance at its wrist as at a watch, a double take, ears up, eyes wide, oh!; it sees you saw, lowers the paw slowly and nods as if it had known all along, chin up, eyes half shut, a flick of the tail",
+   "events": {},
+   "tiggy_only": true
+  },
+  {
+   "name": "gallop",
+   "frames": 14,
+   "duration_s": 0.4666666666666667,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "In a hurry toward +X, on all fours (one stride of 0.42 m a loop): a half bound, the front paws landing one after the other, the body pitched over them and bunching, the hind feet swinging in under its belly and landing together as the front lift, a push, the chest up and a flight stretched out long, the front paws reaching far ahead, the hind legs trailing; the head level and forward, ears back, the tail streaming out behind",
+   "events": {},
+   "tiggy_only": true
+  },
+  {
+   "name": "gallop_drop",
+   "frames": 14,
+   "duration_s": 0.4666666666666667,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Onto all fours toward +X, from standing: a dip and a lean into the travel, turning into it, its paws swung back, a push off its hind feet, and it is off, stretched out, the front paws reaching ahead (it ends in the gallop's frame 4, as the gallop's ground goes by)",
+   "events": {},
+   "tiggy_only": true
+  },
+  {
+   "name": "gallop_rise",
+   "frames": 20,
+   "duration_s": 0.6666666666666666,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Back up onto its hind legs toward +X as the gallop slows to a walk: the front paws brace, the hind feet come in under it, the weight rocks back onto them and the chest comes up tall, chin up, a step and it walks on (it ends in its walk's first frame)",
+   "events": {},
+   "tiggy_only": true
+  },
+  {
+   "name": "gallop_skid",
+   "frames": 40,
+   "duration_s": 1.3333333333333333,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Stopped dead at a gallop toward +X: a skid on four paws in a puff of dust, the body running on over them, the rump sinking onto its hind feet; the weight rocks back onto them and up it comes, chest out, turned back to you, a little settle, paws on its hips and a proud chin up (it ends at rest)",
+   "events": {
+    "dust_puff": 2
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "yarn_notice",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "The yarn comes rolling: it freezes, ears snap forward, pupils huge, the head cocks as it tracks it in; the rear gives two quick wiggles, the tail tip lashes, and a hop of excitement (mrrp)",
+   "events": {
+    "jump": 18,
+    "land": 26
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "yarn_pounce",
+   "frames": 66,
+   "duration_s": 2.2,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "The ambush: it drops into a crouch turned toward the yarn, wiggles its rear, the tail tip lashing; the pounce (pounce), both paws come down on top of it and pin it (land); a grin at you over it, the rear up and wiggling; then a flick of the near paw sends it rolling off (bat), and it springs up to watch it go, ears forward",
+   "events": {
+    "pounce": 21,
+    "land": 31,
+    "dust_puff": 31,
+    "bat": 46
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "yarn_bat",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Paw to paw: it hooks the yarn up off the floor (scoop) and bats it from one paw to the other in front of its chest, the head ticking after it, faster and faster; one bat too hard: it pops up and lands on its head (bonk). Frozen, eyes rolled up at it, ears squashed; a shake and it tumbles off, rolling away; a look at you, chin up: it meant that",
+   "events": {
+    "scoop": 6,
+    "bonk": 55,
+    "shake": 64
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "yarn_kick",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Wrestling it: it scoops the yarn up, plonks down on its bottom with it and leans back, hugging it to its tummy, and bunny-kicks it with both hind feet, quicker and quicker, rocking, the tail thrashing, a growl of a grin; a double kick sends it flying (kick); it hops up, shakes its fur flat and glances at you, cool as anything",
+   "events": {
+    "kick": 60,
+    "shake": 72
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "feather_notice",
+   "frames": 42,
+   "duration_s": 1.4,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A bird! It drops low and still, the head craned out toward the feather, eyes huge, whiskers forward, and chatters at it (its jaw quivering open and shut), the tail tip twitching; a wiggle, then up again, keen",
+   "events": {
+    "chatter": 9
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "feather_leap",
+   "frames": 96,
+   "duration_s": 3.2,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "The catch: it flicks the feather up off the floor (flick); it floats up and drifts down swaying, the head following it side to side, a wiggle, then a leap straight up (jump) and both paws clap it out of the air (clap); down with it held between its paws, a peek inside: got it! A grin at you, then it lets it go and it floats back down to the floor",
+   "events": {
+    "flick": 8,
+    "jump": 42,
+    "clap": 48,
+    "sparkle": 68
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "feather_swats",
+   "frames": 100,
+   "duration_s": 3.3333333333333335,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A volley: it flicks the feather up and rears up on its toes to swat it back up each time it comes down by its head, left (tap), over its head, right, left, right, the head following it over; the last one too soft: it drifts down and it pounces flat on it with both paws (pin), a smug look at you",
+   "events": {
+    "flick": 8,
+    "tap": 21,
+    "tap_2": 31,
+    "tap_3": 40,
+    "tap_4": 48,
+    "pin": 66
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "feather_sneeze",
+   "frames": 112,
+   "duration_s": 3.7333333333333334,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A sniff too close: it picks the feather up and holds it to its nose, sniff sniff, its eyes on it, the whiskers twitching; ah... ah... CHOO (sneeze): the feather shoots up, it jumps, everything bristling; it watches it float down... and land on its nose again. Eyes rolled down at it, braced, ah... nothing; it slips off, and a sheepish grin",
+   "events": {
+    "pick": 8,
+    "sniff": 19,
+    "sneeze": 40
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "idle_lookaround",
+   "frames": 72,
+   "duration_s": 2.4,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Checks its turf: the eyes snap one way, the head follows quick as a cat's, the ears swivel after; the other way; a look up with its tail tip hooking like a question; a satisfied little nod",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "dizzy",
+   "frames": 45,
+   "duration_s": 1.5,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "Q",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Spiral eyes, the head wobbling round, the ears flopping, the tail limp; a fast shake of the head that flaps its ears and cheeks, and it is fine, of course it is, chin up",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "sleepy_yawn",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A huge yawn for so small a cub: ears flat back, the mouth wide with its little fangs, arms up, a stretch onto its toes and a shiver; a lip smack, the lids heavy",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "play_marble",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "L",
+    "S",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "The marble: stalks it, wiggles, bats it (bat), it rolls round behind; it pops up and balances on its head (on_loop), eyes crossed up at it, arms out; it drops (drop), a pounce that misses, and it chases off after it (chase)",
+   "events": {
+    "bat": 13,
+    "through_hole": 24,
+    "on_loop": 50,
+    "drop": 76,
+    "chase": 106
+   },
+   "tiggy_only": false
+  },
+  {
+   "name": "quiet_call_loop",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": true,
+   "priority": 2,
+   "layers": [
+    "L",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "On a call: sitting still and good, the tail wrapped round its feet, slow blinks; only its tail tip and an ear move",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "recolor_wash",
+   "frames": 48,
+   "duration_s": 1.6,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A new coat: a pop, the colour sweeping over it, then a big wet-cat shake from its ears to its tail (shake), the fur fluffed up, and a pleased look down at itself",
+   "events": {
+    "film_pop": 14,
+    "wipe_start": 15,
+    "shake": 22
+   },
+   "tiggy_only": false
+  },
+  {
+   "name": "idle_stretch",
+   "frames": 75,
+   "duration_s": 2.5,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A big stretch up: onto its toes, arms high, a squeaky yawn, the tail straight up and quivering; it drops back down and gives itself a good shake from ears to tail (shake)",
+   "events": {
+    "shake": 52
+   },
+   "tiggy_only": false
+  },
+  {
+   "name": "idle_wave",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "L",
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Spots you: a cool two-paw-flick salute off its brow, a wink and a click of its tongue, then a cheeky wiggle of the paw; the tail flicks hello",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "idle_sneeze",
+   "frames": 66,
+   "duration_s": 2.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "The whiskers twitch, the nose wrinkles, ah... ah..., a tiny kitten sneeze (sneeze) that startles it: it jumps off its feet, tail puffed, ears flat, and lands crouched with its claws up, glaring round for whoever did that, behind it one way, then the other; nobody; it works it out, a sheepish rub of its nose, then chin up, as if it had been on guard all along",
+   "events": {
+    "sneeze": 26,
+    "jump": 27,
+    "land": 36
+   },
+   "tiggy_only": false
+  },
+  {
+   "name": "idle_peek",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "An ambush from behind nothing: it ducks low behind a wall only it can see, paws hooked over its top, eyes just over it; a sly peek round one side, back; a butt wiggle, the tail lashing, eyes huge; then RAWR, it springs out over it, claws up (jump, roar), lands in its fiercest pose (land), holds it, and checks you jumped: hands on hips, very pleased",
+   "events": {
+    "jump": 46,
+    "roar": 47,
+    "land": 56,
+    "dust_puff": 56
+   },
+   "tiggy_only": false
+  },
+  {
+   "name": "idle_hop",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "Batting at a sparkle: a twinkle over its head (sparkle) catches its eye, pupils huge, a wiggle, a hop up after it (jump), a swat with one paw then the other, a pop (tap); down on its feet (land), it looks at its empty paw, then up, pleased anyway",
+   "events": {
+    "sparkle": 2,
+    "tap": 13,
+    "dust_puff": 19,
+    "jump": 8,
+    "land": 19
+   },
+   "tiggy_only": false
+  },
+  {
+   "name": "idle_hum",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Humming to itself, eyes closed: its head and hips sway, a foot taps, the tail conducting the tune; at the end it opens one eye to see if you were listening",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "idle_trip",
+   "frames": 78,
+   "duration_s": 2.6,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Strutting a step, it treads on its own tail: a yelp, the tail bristling, a pitch forward and a flop flat on its tummy (dust_puff), paws out; up quick, a look round: did anyone see? It sits and grooms a paw with great care (lick), eyes half shut, as if it had meant to sit down there; one eye slides to you; chin up, and it gets up",
+   "events": {
+    "dust_puff": 19,
+    "lick": 46
+   },
+   "tiggy_only": false
+  },
+  {
+   "name": "idle_balance",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Shows off its balance: up on one foot, arms out, the tail as its balancing pole swinging against each wobble; a big wobble saved at the last moment; both feet down, a ta-da",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "idle_slow_blink",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "L",
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A cat's I-trust-you: a long look at you, a slow, slow blink, eyes held shut a moment, opened soft; a small purr of a smile, the tail tip curling",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "idle_check_time",
+   "frames": 72,
+   "duration_s": 2.4,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A meeting soon: it glances at its paw as at a watch, looks away, and the double take: oh! Ears up, a jolt, the tail bristling; it sees you saw, and plays it cool: buffs its claws on its chest, blows on them, a slow knowing nod, chin up, as if it had known all along",
+   "events": {},
+   "tiggy_only": false
+  },
+  {
+   "name": "come_back_tada",
+   "frames": 40,
+   "duration_s": 1.3333333333333333,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "Back with a flourish: lands, springs up into its ta-da (tada) with paws flung up, chin high, tail proudly curled, a glint over its fur and a wink; then a little bow of its head",
+   "events": {
+    "sparkle": 9,
+    "tada": 9
+   },
+   "tiggy_only": false
+  },
+  {
+   "name": "tiny_roar",
+   "frames": 66,
+   "duration_s": 2.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Rears up, a huge breath, claws up and the biggest roar... and out comes a squeak (squeak). Frozen, ears up, a blush; a look round; then it snaps into its fiercest pose (roar), claws out, as if the squeak was the scary part",
+   "events": {
+    "squeak": 16,
+    "roar": 34
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "sleep_curl",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Stirs in its sleep: a twitch of the ear, it rolls a little onto its back with a paw stretched out and kneading the air, a mumble, then curls up tighter and flicks its tail back over its nose (starts and ends in sleep_loop's pose)",
+   "events": {},
+   "tiggy_only": true
+  },
+  {
+   "name": "ear_twitch",
+   "frames": 16,
+   "duration_s": 0.5333333333333333,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "An ear twitch, any time, awake or asleep: the right ear flicks back and out, the left answers",
+   "events": {},
+   "tiggy_only": true
+  },
+  {
+   "name": "tail_chase",
+   "frames": 78,
+   "duration_s": 2.6,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Spots its own tail: a stare, a wiggle, a pounce at it (pounce); round and round after it, faster, two turns, the tail always just out of reach; it stops dizzy, spirals in its eyes, its head going round, a wobble, a plonk onto its bottom (dust_puff); a shake of the head, and it sits there smug as if it had won",
+   "events": {
+    "pounce": 14,
+    "dust_puff": 57
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "groom_paw",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Grooming: licks its paw three times (lick), wipes it over its face and back over its ear, the ear folding under it and springing up; again; then a satisfied look",
+   "events": {
+    "lick": 14
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "knock_off",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "The cat thing: it sets a little pebble by its feet, stares right at you, and without looking pushes it toward the edge with one paw (tap), a pause, a nudge (tap), still staring; the last tap sends it over (pebble_drop); a slow, satisfied blink",
+   "events": {
+    "tap": 24,
+    "tap_2": 41,
+    "tap_3": 59,
+    "pebble_drop": 64
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "flex",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Shows off its muscles: a double biceps, chest out, paws curled, three pumps, a wink, a glint over its fur and a sparkle, the tail curled proud",
+   "events": {
+    "sparkle": 42
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "stretch_cat",
+   "frames": 75,
+   "duration_s": 2.5,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A proper cat stretch, turned three quarters so it reads: front-low, its paws walked far out ahead, chest to the floor, rear and tail up, toes spread, a squeaky yawn; then the back stretch, leaning back with one hind leg stretched out behind; round to you again and a shake from ears to tail",
+   "events": {
+    "squeak": 22
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "yawn_big",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "The biggest yawn: the head thrown back, the mouth wide open with its fangs and curled tongue, ears flat, eyes squeezed; it ends in a squeak and a lip smack, eyes heavy",
+   "events": {
+    "squeak": 42
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "strut_lap",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A proud strut lap on the spot: chest out, chin up, eyes half shut, it struts a full circle with big swaggering steps, the tail tall and curled, glancing back over its shoulder as it shows you its back; round again to you, a paw on its hip, the other flung out, a wink, a glint sweeping its fur (sparkle)",
+   "events": {
+    "sparkle": 70
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "snub_turn",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "The snub: a long flat stare at you, a slow judging blink, then hmph: chin up, head turned sharply away, eyes shut, arms crossed, the tail lashing once; one eye cracks open and slides back to see if you are still watching; caught, it snaps shut and turns further away, hmph again; then it cannot keep it up: a sly grin back at you, and it lets it go",
+   "events": {},
+   "tiggy_only": true
+  },
+  {
+   "name": "sniff_stink",
+   "frames": 126,
+   "duration_s": 4.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Something in the air: the whiskers twitch, sniff sniff, nose up; it follows the smell to its own paw, sniffs it... and pulls the stink face, mouth hanging open, eyes squinting, ears back, the paw held out at arm's length, frozen; then its eyes slide to you, suspicious: was that you? It fans the air under its nose, chin up, and gets over it",
+   "events": {},
+   "tiggy_only": true
+  },
+  {
+   "name": "crab_hop",
+   "frames": 108,
+   "duration_s": 3.6,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Spooked by nothing: it freezes, eyes locked on a spot on the floor, then BOING, the Halloween cat: arched up on tiptoe, fur and tail puffed, ears flat, a hiss, it bounces sideways away from it on stiff legs, twice; a glare; a bold hop back at it, a stamp (dust_puff)... nothing there. It deflates, smooths its fluffed-up bib with a paw, and looks at you as if nothing happened",
+   "events": {
+    "dust_puff": 69
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "knead_biscuits",
+   "frames": 136,
+   "duration_s": 4.533333333333333,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Making biscuits: eyes shut in bliss, a blush, it kneads the air in front of its tummy, paw after paw, pads pushed out and claws curled back in, swaying with each press, the tail up and its tip quivering, slower and dreamier; one eye opens: you saw. Frozen, wide-eyed, blushing; it turns the last knead into a boxer's one-two, jab, jab, paws on its hips, chin up: training, obviously",
+   "events": {
+    "pat": 20
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "fly_snap",
+   "frames": 150,
+   "duration_s": 5.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A fly only it can see: its eyes and head follow it round and round, the ears swivelling after it; a swipe up at it, missed; a clap of both paws in front of its face (pat); it peeks inside: empty. The fly buzzes past its nose again and SNAP, its jaws get it; a chew, a gulp, a lick of its lips (lick), and a smug look at you",
+   "events": {
+    "pat": 66,
+    "lick": 122
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "loaf_doze",
+   "frames": 168,
+   "duration_s": 5.6,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "If it fits it sits: it settles down into a loaf, low and round, paws tucked together in front of its feet, the tail wrapped round them, eyes half shut; a slow blink; its head starts to nod... lower... and it jerks awake, ears up, eyes wide, and looks round as if it had never been asleep; the lids grow heavy again, the head drops, a second jerk, and it gets up and shakes it off, chin up",
+   "events": {},
+   "tiggy_only": true
+  },
+  {
+   "name": "tail_scold",
+   "frames": 144,
+   "duration_s": 4.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Its tail has a mind of its own: the tip twitches; its eyes slide to it, and it stops dead. Again, bigger: it whips round and glares, and the tail sinks down slowly, all innocence. It turns back; the tail creeps up behind its head and tickles its ear, flick, flick; it grabs it in one paw, holds it up in front of it and wags a claw at it, a talking-to; let go, the tail slinks off low, and it gives you a smug look: under control",
+   "events": {},
+   "tiggy_only": true
+  },
+  {
+   "name": "yarn_done",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Too easy: it sits back, licks a paw twice (lick), chin up, eyes half shut, a slow satisfied blink and a smug look at you, the tail curled proud and flicking",
+   "events": {
+    "lick": 11
+   },
+   "tiggy_only": true
+  },
+  {
+   "name": "feather_trophy",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "The trophy: it scoops the feather up and holds it up high beside its head in one paw, the other paw on its hip, chin up, eyes half shut, a glint sweeping its fur (sparkle); it waves it twice, the tail curled proud, then lets it go up there and it floats down",
+   "events": {
+    "sparkle": 30,
+    "let_go": 56
+   },
+   "tiggy_only": true
+  }
+ ],
+ "simulation_owned_bones": [],
+ "soft": {
+  "body": "tiggy_body rides the cog (its lower half) and the crown (its head, over the neck at z 0.43), blended through the neck: a head turn or tilt bends the one rounded mass; the cheek ruffs ride cheek_L and cheek_R a little (the runtime's cheek springs jiggle them as the jelly's)",
+  "squash": "clips squash and stretch the cog within squash.limits, the feet kept on the floor",
+  "look": "the crown is the head: the runtime's look turns it as the jelly's crown"
+ },
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0,
+    0.1
+   ],
+   "deform": false
+  },
+  {
+   "name": "cog",
+   "parent": "root",
+   "head": [
+    0,
+    0,
+    0.3
+   ],
+   "tail": [
+    0,
+    0,
+    0.4
+   ],
+   "deform": true
+  },
+  {
+   "name": "crown",
+   "parent": "cog",
+   "head": [
+    0.0,
+    -0.01,
+    0.43
+   ],
+   "tail": [
+    0.0,
+    -0.01,
+    0.7
+   ],
+   "deform": true
+  },
+  {
+   "name": "cheek_L",
+   "parent": "crown",
+   "head": [
+    0.226,
+    -0.072,
+    0.492
+   ],
+   "tail": [
+    0.286,
+    -0.072,
+    0.492
+   ],
+   "deform": true
+  },
+  {
+   "name": "cheek_R",
+   "parent": "crown",
+   "head": [
+    -0.226,
+    -0.072,
+    0.492
+   ],
+   "tail": [
+    -0.286,
+    -0.072,
+    0.492
+   ],
+   "deform": true
+  },
+  {
+   "name": "eye_L",
+   "parent": "crown",
+   "head": [
+    0.106,
+    -0.2,
+    0.592
+   ],
+   "tail": [
+    0.106,
+    -0.25,
+    0.592
+   ],
+   "deform": true
+  },
+  {
+   "name": "eye_R",
+   "parent": "crown",
+   "head": [
+    -0.106,
+    -0.2,
+    0.592
+   ],
+   "tail": [
+    -0.106,
+    -0.25,
+    0.592
+   ],
+   "deform": true
+  },
+  {
+   "name": "ear_L",
+   "parent": "crown",
+   "head": [
+    0.186,
+    0.0067,
+    0.7233
+   ],
+   "tail": [
+    0.1408,
+    0.0237,
+    0.8351
+   ],
+   "deform": true
+  },
+  {
+   "name": "ear_R",
+   "parent": "crown",
+   "head": [
+    -0.186,
+    0.0067,
+    0.7233
+   ],
+   "tail": [
+    -0.1408,
+    0.0237,
+    0.8351
+   ],
+   "deform": true
+  },
+  {
+   "name": "whisker_L",
+   "parent": "crown",
+   "head": [
+    0.078,
+    -0.262,
+    0.476
+   ],
+   "tail": [
+    0.236,
+    -0.238,
+    0.476
+   ],
+   "deform": true
+  },
+  {
+   "name": "whisker_R",
+   "parent": "crown",
+   "head": [
+    -0.078,
+    -0.262,
+    0.476
+   ],
+   "tail": [
+    -0.236,
+    -0.238,
+    0.476
+   ],
+   "deform": true
+  },
+  {
+   "name": "arm_L_01",
+   "parent": "cog",
+   "head": [
+    0.205,
+    -0.12,
+    0.325
+   ],
+   "tail": [
+    0.2464,
+    -0.147,
+    0.2498
+   ],
+   "deform": true
+  },
+  {
+   "name": "hand_L",
+   "parent": "arm_L_01",
+   "head": [
+    0.2464,
+    -0.147,
+    0.2498
+   ],
+   "tail": [
+    0.2961,
+    -0.1794,
+    0.1595
+   ],
+   "deform": true
+  },
+  {
+   "name": "arm_R_01",
+   "parent": "cog",
+   "head": [
+    -0.205,
+    -0.12,
+    0.325
+   ],
+   "tail": [
+    -0.2464,
+    -0.147,
+    0.2498
+   ],
+   "deform": true
+  },
+  {
+   "name": "hand_R",
+   "parent": "arm_R_01",
+   "head": [
+    -0.2464,
+    -0.147,
+    0.2498
+   ],
+   "tail": [
+    -0.2961,
+    -0.1794,
+    0.1595
+   ],
+   "deform": true
+  },
+  {
+   "name": "leg_L",
+   "parent": "cog",
+   "head": [
+    0.12,
+    -0.02,
+    0.16
+   ],
+   "tail": [
+    0.126,
+    -0.032,
+    0.052
+   ],
+   "deform": true
+  },
+  {
+   "name": "foot_L",
+   "parent": "leg_L",
+   "head": [
+    0.126,
+    -0.032,
+    0.052
+   ],
+   "tail": [
+    0.129,
+    -0.1,
+    0.03
+   ],
+   "deform": true
+  },
+  {
+   "name": "leg_R",
+   "parent": "cog",
+   "head": [
+    -0.12,
+    -0.02,
+    0.16
+   ],
+   "tail": [
+    -0.126,
+    -0.032,
+    0.052
+   ],
+   "deform": true
+  },
+  {
+   "name": "foot_R",
+   "parent": "leg_R",
+   "head": [
+    -0.126,
+    -0.032,
+    0.052
+   ],
+   "tail": [
+    -0.129,
+    -0.1,
+    0.03
+   ],
+   "deform": true
+  },
+  {
+   "name": "tail_01",
+   "parent": "cog",
+   "head": [
+    -0.04,
+    0.17,
+    0.19
+   ],
+   "tail": [
+    -0.13,
+    0.27,
+    0.15
+   ],
+   "deform": true
+  },
+  {
+   "name": "tail_02",
+   "parent": "tail_01",
+   "head": [
+    -0.13,
+    0.27,
+    0.15
+   ],
+   "tail": [
+    -0.25,
+    0.3,
+    0.17
+   ],
+   "deform": true
+  },
+  {
+   "name": "tail_03",
+   "parent": "tail_02",
+   "head": [
+    -0.25,
+    0.3,
+    0.17
+   ],
+   "tail": [
+    -0.34,
+    0.28,
+    0.25
+   ],
+   "deform": true
+  },
+  {
+   "name": "tail_04",
+   "parent": "tail_03",
+   "head": [
+    -0.34,
+    0.28,
+    0.25
+   ],
+   "tail": [
+    -0.375,
+    0.23,
+    0.35
+   ],
+   "deform": true
+  },
+  {
+   "name": "tail_05",
+   "parent": "tail_04",
+   "head": [
+    -0.375,
+    0.23,
+    0.35
+   ],
+   "tail": [
+    -0.36,
+    0.17,
+    0.45
+   ],
+   "deform": true
+  },
+  {
+   "name": "pebble",
+   "parent": "cog",
+   "head": [
+    0.0,
+    0.0,
+    0.3
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    0.35
+   ],
+   "deform": true
+  },
+  {
+   "name": "toy",
+   "parent": "root",
+   "head": [
+    0.3,
+    0.0,
+    0.056
+   ],
+   "tail": [
+    0.3,
+    0.0,
+    0.10600000000000001
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_gaze",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.9
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.95
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_lid_L",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.8
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.85
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_lid_R",
+   "parent": "root",
+   "head": [
+    0.7,
+    0,
+    0.8
+   ],
+   "tail": [
+    0.7,
+    0,
+    0.85
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_mouth",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.7
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.75
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_fx",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.6
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.65
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_tail",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.5
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.55
+   ],
+   "deform": false
+  }
+ ],
+ "sockets": [
+  {
+   "name": "socket_mouth",
+   "parent_bone": "crown",
+   "rest_position": [
+    0.0,
+    -0.2649,
+    0.468
+   ],
+   "rest_position_gltf": [
+    0.0,
+    0.468,
+    0.2649
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_hand_L",
+   "parent_bone": "hand_L",
+   "rest_position": [
+    0.2961,
+    -0.1794,
+    0.1595
+   ],
+   "rest_position_gltf": [
+    0.2961,
+    0.1595,
+    0.1794
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_hand_R",
+   "parent_bone": "hand_R",
+   "rest_position": [
+    -0.2961,
+    -0.1794,
+    0.1595
+   ],
+   "rest_position_gltf": [
+    -0.2961,
+    0.1595,
+    0.1794
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_grab",
+   "parent_bone": "crown",
+   "rest_position": [
+    0.0,
+    0.04,
+    0.7787
+   ],
+   "rest_position_gltf": [
+    0.0,
+    0.7787,
+    -0.04
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_cling_L",
+   "parent_bone": "cog",
+   "rest_position": [
+    0.2794,
+    0.0,
+    0.36
+   ],
+   "rest_position_gltf": [
+    0.2794,
+    0.36,
+    -0.0
+   ],
+   "contact_normal": [
+    1,
+    0,
+    0
+   ],
+   "contact_normal_gltf": [
+    1,
+    0,
+    0
+   ],
+   "orientation": "glTF: socket +Y points along the contact normal (Blender +Z before the Y-up conversion)"
+  },
+  {
+   "name": "socket_cling_R",
+   "parent_bone": "cog",
+   "rest_position": [
+    -0.2794,
+    0.0,
+    0.36
+   ],
+   "rest_position_gltf": [
+    -0.2794,
+    0.36,
+    -0.0
+   ],
+   "contact_normal": [
+    -1,
+    0,
+    0
+   ],
+   "contact_normal_gltf": [
+    -1,
+    0,
+    0
+   ],
+   "orientation": "glTF: socket +Y points along the contact normal (Blender +Z before the Y-up conversion)"
+  },
+  {
+   "name": "socket_cling_top",
+   "parent_bone": "crown",
+   "rest_position": [
+    0.0,
+    -0.03,
+    0.845
+   ],
+   "rest_position_gltf": [
+    0.0,
+    0.845,
+    0.03
+   ],
+   "contact_normal": [
+    0,
+    0,
+    1
+   ],
+   "contact_normal_gltf": [
+    0,
+    1,
+    0
+   ],
+   "orientation": "glTF: socket +Y points along the contact normal (Blender +Z before the Y-up conversion)"
+  },
+  {
+   "name": "socket_bubble",
+   "parent_bone": "crown",
+   "rest_position": [
+    0.0,
+    0.0,
+    0.8457
+   ],
+   "rest_position_gltf": [
+    0.0,
+    0.8457,
+    -0.0
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_chat",
+   "parent_bone": "cog",
+   "rest_position": [
+    0.0,
+    0.0,
+    0.96
+   ],
+   "rest_position_gltf": [
+    0.0,
+    0.96,
+    -0.0
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_tail_tip",
+   "parent_bone": "tail_05",
+   "rest_position": [
+    -0.36,
+    0.17,
+    0.45
+   ],
+   "rest_position_gltf": [
+    -0.36,
+    0.45,
+    -0.17
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_toy",
+   "parent_bone": "toy",
+   "rest_position": [
+    0.3,
+    0.0,
+    0.056
+   ],
+   "rest_position_gltf": [
+    0.3,
+    0.056,
+    -0.0
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  }
+ ],
+ "socket_roles": {
+  "socket_grab": "picked up by the scruff, the top and back of its head (a cat carried as its mother would)",
+  "socket_cling_top": "over its head, where its raised paws grip the top edge (hang_top_loop holds them there): the runtime raises it until this point is on the edge",
+  "socket_bubble": "over its head between the ears: where sparkles, z's and the proud sparkle rise",
+  "socket_cling_L": "its left flank against a wall",
+  "socket_cling_R": "its right flank against a wall",
+  "socket_tail_tip": "the tail's tip (tail_05): where a tail swish's sparkle or the chase's catch is"
+ },
+ "footprint": {
+  "body_box": {
+   "width": 0.68,
+   "height": 0.8,
+   "z_min": 0.0,
+   "z_max": 0.8
+  },
+  "ears_box": {
+   "width": 0.48,
+   "height": 0.08,
+   "z_min": 0.76,
+   "z_max": 0.835
+  },
+  "arms_band": {
+   "width": 0.8,
+   "z_min": 0.12,
+   "z_max": 0.4
+  },
+  "tail_box": {
+   "x_min": -0.42,
+   "x_max": -0.3,
+   "z_min": 0.12,
+   "z_max": 0.5,
+   "note": "the tail curls up on its right side (screen left facing right)"
+  },
+  "window": {
+   "width": 1.2,
+   "height": 1.5,
+   "note": "the jelly's: room for the arms, the tail, a pounce"
+  },
+  "ground_z": 0.0,
+  "roll_radius": 0.32
+ },
+ "palette": {
+  "slots": [
+   "fur",
+   "stripe",
+   "cream",
+   "skin",
+   "nose",
+   "cheek",
+   "whisker",
+   "iris"
+  ],
+  "slot_roles": {
+   "fur": "the fur's base colour, on M_body and M_feet, and the eyelids",
+   "stripe": "the stripes (mask R), the backs of the ears, the tail's tip, the mouth's line",
+   "cream": "the muzzle, chin, bib and belly, cheek ruffs, brow spots, paw undersides, ear spots (mask B)",
+   "skin": "the inner ears and the paw and foot pads (mask A)",
+   "nose": "the nose (M_nose)",
+   "cheek": "the blush (mask G, ctrl_fx.x) and the tongue",
+   "whisker": "the whiskers (M_whisker)",
+   "iris": "both irises, and the eye shine (ctrl_fx.z)"
+  },
+  "app_slots": {
+   "note": "the app's eight Palette slots on a tiger (src/creature/palette.rs), and Variant::extra",
+   "body": "fur",
+   "freckle": "stripe",
+   "lining": "cream",
+   "cheek": "cheek",
+   "feet": "skin",
+   "loop_": "nose",
+   "iris_left": "iris",
+   "iris_right": "iris",
+   "extra": [
+    "whisker",
+    "cream"
+   ]
+  },
+  "default": "amber",
+  "variants": {
+   "amber": {
+    "name": {
+     "en": "Amber",
+     "fr": "Ambre"
+    },
+    "fur": "#F08A2E",
+    "stripe": "#4A2A1C",
+    "cream": "#FFF0D9",
+    "skin": "#F2A8A0",
+    "nose": "#D9737A",
+    "cheek": "#FF8C8C",
+    "whisker": "#FFF8EE",
+    "iris": "#7FB23A"
+   },
+   "snow": {
+    "name": {
+     "en": "Snow",
+     "fr": "Neige"
+    },
+    "fur": "#F4F1EC",
+    "stripe": "#5D6E84",
+    "cream": "#FFFFFF",
+    "skin": "#F4B8BE",
+    "nose": "#E58C9C",
+    "cheek": "#FF9AA8",
+    "whisker": "#B8C2CF",
+    "iris": "#4C9BE0"
+   },
+   "golden": {
+    "name": {
+     "en": "Golden",
+     "fr": "Doré"
+    },
+    "fur": "#F2CC7E",
+    "stripe": "#A8622E",
+    "cream": "#FFF6E2",
+    "skin": "#F0B2A2",
+    "nose": "#D88478",
+    "cheek": "#FF9C88",
+    "whisker": "#FFF8EC",
+    "iris": "#3FA88C"
+   },
+   "midnight": {
+    "name": {
+     "en": "Midnight",
+     "fr": "Minuit"
+    },
+    "fur": "#3C3A44",
+    "stripe": "#6B4A72",
+    "cream": "#9C96A6",
+    "skin": "#B9848E",
+    "nose": "#8E5E6E",
+    "cheek": "#E0788C",
+    "whisker": "#D8D4DE",
+    "iris": "#B8D84A"
+   }
+  },
+  "fixed": {
+   "pupil": "#1A1420",
+   "sclera": "#FFF9F0",
+   "mouth_interior": "#5A2232",
+   "shadow": "#1E1A22",
+   "pebble": "#9A938C",
+   "dust": "#E8DCCB",
+   "fang": "#FFFDF8"
+  },
+  "material_slots": {
+   "M_body": "fur",
+   "M_feet": "fur",
+   "M_eye_L": "iris",
+   "M_eye_R": "iris",
+   "M_nose": "nose",
+   "M_whisker": "whisker",
+   "M_prop": "fixed.pebble"
+  }
+ },
+ "materials": [
+  "M_body",
+  "M_feet",
+  "M_eye_L",
+  "M_eye_R",
+  "M_nose",
+  "M_whisker",
+  "M_prop"
+ ],
+ "material_roles": {
+  "M_body": "the head-body mass: short soft fur (a broad sheen, no coat), the masks' stripes, cream and blush, the face plate kept smooth (COLOR_0.a), the mouth decal on TEXCOORD_1",
+  "M_feet": "the ears, arms, legs and tail: the same fur and the same mask atlas (TEXCOORD_0), the skin of the inner ears and pads; the ears let a little warm light through toward their tips (COLOR_0.a), the tail swells with ctrl_tail.y toward its tip",
+  "M_eye_L": "a lens the shader draws the eye on, as the jelly's",
+  "M_eye_R": "same",
+  "M_nose": "the nose: a soft rounded triangle, a little glossy (palette slot nose)",
+  "M_whisker": "the whiskers: thin ribbons both sides, matte (palette slot whisker); at 1x they are a hairline, let them fade rather than shimmer",
+  "M_prop": "the pebble it knocks off the edge (fixed.pebble), a matte stone"
+ },
+ "objects": [
+  "tiggy_body",
+  "tiggy_eye_L",
+  "tiggy_eye_R",
+  "tiggy_nose",
+  "tiggy_whiskers",
+  "tiggy_ears",
+  "tiggy_arms",
+  "tiggy_legs",
+  "tiggy_tail",
+  "tiggy_pebble"
+ ],
+ "ctrl": {
+  "contract": "parameter = delta of the bone's glTF local translation from its bind translation, in glTF parent axes (root's glTF frame equals the creature frame: +X creature left, +Y up, +Z toward the viewer). Enum channels are keyed CONSTANT and rounded by the runtime. ctrl_gaze, ctrl_lid_*, ctrl_mouth and ctrl_fx keep the jelly's names and meanings; ctrl_mouth gains a shape (8, the roar); ctrl_fx.y is the fur's glint where the jelly's lights its freckles; ctrl_tail is Tiggy's own; there is no ctrl_film.",
+  "channels": {
+   "ctrl_gaze": {
+    "x": "gaze x -1..1 (+ = creature left / screen right)",
+    "y": "gaze y -1..1 (+ = up)",
+    "z": "wet look 0..1",
+    "scale_x": "pupil size multiplier (as the jelly's); under 0.75 the shader may narrow the pupil toward a cat's slit (smug, bright), over 1.3 round and wide (hunting, cute)"
+   },
+   "ctrl_lid_L": {
+    "x": "upper lid 0..1 (0 open)",
+    "y": "lower lid 0..1",
+    "z": "eye shape enum (0 open,1 happy,2 closed,3 dizzy,4 wide,5 sparkle)",
+    "rotation": "lid tilt about glTF local +Z, radians, + = counter-clockwise seen by the viewer"
+   },
+   "ctrl_lid_R": {
+    "x": "upper lid 0..1",
+    "y": "lower lid 0..1",
+    "z": "eye shape enum",
+    "rotation": "lid tilt, same convention"
+   },
+   "ctrl_mouth": {
+    "x": "shape enum (0 smile,1 o,2 wobbly,3 open smile,4 yawn,5 chew,6 flat,7 pout,8 roar); Tiggy's smile (0) is a cat's mouth under the nose, two little arcs from the philtrum; 8 is new: a wide open roar, two little fangs on top, the tongue",
+    "y": "openness 0..1",
+    "z": "width and curve -1..1 (as the jelly's, MOUTH_W is Tiggy's)"
+   },
+   "ctrl_fx": {
+    "x": "blush 0..1 (mask G, the cheeks)",
+    "y": "fur glint 0..1 (the jelly's freckle channel): a warm sheen over the fur, proud or happy; values >= 1 are a sweep of light across the fur from its left to its right, fract = phase",
+    "z": "eye shine 0..1: a cat's eyes catching the light (the pupils glow the iris colour; mischief, stalking, the dark)"
+   },
+   "ctrl_tail": {
+    "x": "swish 0..1: how much tail swish the runtime may add over the clip's own (the mood's energy: 0 the clip's tail alone, 1 a lively swish)",
+    "y": "puff 0..1: the fur bristles, startled; the shader swells the tail (COLOR_0.b of the tail) and roughens the fur's edge; the clips also bake a uniform scale of tail_01",
+    "z": "tail mood enum (0 relaxed,1 proud,2 swish,3 puffed,4 wrapped,5 low,6 lash)"
+   }
+  },
+  "enum_channels": [
+   "ctrl_lid_L.z",
+   "ctrl_lid_R.z",
+   "ctrl_mouth.x",
+   "ctrl_tail.z"
+  ],
+  "tail_moods": [
+   "relaxed",
+   "proud",
+   "swish",
+   "puffed",
+   "wrapped",
+   "low",
+   "lash"
+  ],
+  "rest": "all deltas 0: gaze centred, lids open, its cat smile, no blush, no glint, the tail relaxed"
+ },
+ "ears": {
+  "bones": [
+   "ear_L",
+   "ear_R"
+  ],
+  "poses": {
+   "up": {
+    "back_deg": 0.0,
+    "out_deg": 0.0,
+    "twist_deg": 0.0
+   },
+   "perk": {
+    "back_deg": -10.0,
+    "out_deg": -8.0,
+    "twist_deg": -6.0
+   },
+   "alert": {
+    "back_deg": -6.0,
+    "out_deg": -4.0,
+    "twist_deg": 10.0
+   },
+   "flat": {
+    "back_deg": 38.0,
+    "out_deg": 48.0,
+    "twist_deg": 20.0
+   },
+   "back": {
+    "back_deg": 40.0,
+    "out_deg": 14.0,
+    "twist_deg": 6.0
+   },
+   "droop": {
+    "back_deg": -6.0,
+    "out_deg": 34.0,
+    "twist_deg": 12.0
+   },
+   "smug": {
+    "back_deg": 8.0,
+    "out_deg": 14.0,
+    "twist_deg": 14.0
+   }
+  },
+  "note": "rotations of the ear bones about their heads in world axes at rest, mirrored for ear_R: back + tips the ear back, out + rolls it out to its side, twist + turns its opening out; the clips bake the same; a runtime twitch is EAR_POSES' flick: 2 frames out, a rebound, settled by 9"
+ },
+ "tail": {
+  "bones": [
+   "tail_01",
+   "tail_02",
+   "tail_03",
+   "tail_04",
+   "tail_05"
+  ],
+  "rest_points": [
+   [
+    -0.04,
+    0.17,
+    0.19
+   ],
+   [
+    -0.13,
+    0.27,
+    0.15
+   ],
+   [
+    -0.25,
+    0.3,
+    0.17
+   ],
+   [
+    -0.34,
+    0.28,
+    0.25
+   ],
+   [
+    -0.375,
+    0.23,
+    0.35
+   ],
+   [
+    -0.36,
+    0.17,
+    0.45
+   ]
+  ],
+  "radius": [
+   0.04,
+   0.037,
+   0.034,
+   0.033,
+   0.034,
+   0.03
+  ],
+  "moods": {
+   "rest": {
+    "points": [
+     [
+      -0.13,
+      0.27,
+      0.15
+     ],
+     [
+      -0.25,
+      0.3,
+      0.17
+     ],
+     [
+      -0.34,
+      0.28,
+      0.25
+     ],
+     [
+      -0.375,
+      0.23,
+      0.35
+     ],
+     [
+      -0.36,
+      0.17,
+      0.45
+     ]
+    ],
+    "rot_deg_world_xyz": {
+     "tail_01": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "tail_02": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "tail_03": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "tail_04": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "tail_05": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    }
+   },
+   "proud": {
+    "points": [
+     [
+      -0.16,
+      0.25,
+      0.2
+     ],
+     [
+      -0.28,
+      0.25,
+      0.27
+     ],
+     [
+      -0.37,
+      0.22,
+      0.38
+     ],
+     [
+      -0.39,
+      0.18,
+      0.5
+     ],
+     [
+      -0.31,
+      0.14,
+      0.58
+     ]
+    ],
+    "rot_deg_world_xyz": {
+     "tail_01": [
+      14.485,
+      14.787,
+      16.033
+     ],
+     "tail_02": [
+      -4.623,
+      3.244,
+      -3.826
+     ],
+     "tail_03": [
+      -5.324,
+      -13.479,
+      -9.425
+     ],
+     "tail_04": [
+      -7.935,
+      -4.746,
+      -3.697
+     ],
+     "tail_05": [
+      2.733,
+      13.291,
+      14.129
+     ]
+    }
+   },
+   "happy": {
+    "points": [
+     [
+      -0.15,
+      0.26,
+      0.17
+     ],
+     [
+      -0.27,
+      0.27,
+      0.21
+     ],
+     [
+      -0.37,
+      0.24,
+      0.29
+     ],
+     [
+      -0.42,
+      0.19,
+      0.39
+     ],
+     [
+      -0.41,
+      0.13,
+      0.5
+     ]
+    ],
+    "rot_deg_world_xyz": {
+     "tail_01": [
+      5.135,
+      7.082,
+      8.643
+     ],
+     "tail_02": [
+      -1.128,
+      0.805,
+      -0.46
+     ],
+     "tail_03": [
+      -0.6,
+      -11.777,
+      -5.574
+     ],
+     "tail_04": [
+      -2.999,
+      -4.94,
+      -5.936
+     ],
+     "tail_05": [
+      -2.191,
+      2.457,
+      1.342
+     ]
+    }
+   },
+   "swish": {
+    "points": [
+     [
+      -0.16,
+      0.25,
+      0.17
+     ],
+     [
+      -0.27,
+      0.25,
+      0.22
+     ],
+     [
+      -0.36,
+      0.22,
+      0.3
+     ],
+     [
+      -0.43,
+      0.17,
+      0.39
+     ],
+     [
+      -0.45,
+      0.11,
+      0.5
+     ]
+    ],
+    "rot_deg_world_xyz": {
+     "tail_01": [
+      4.42,
+      8.034,
+      13.984
+     ],
+     "tail_02": [
+      2.549,
+      4.73,
+      -1.968
+     ],
+     "tail_03": [
+      -1.768,
+      -13.7,
+      -7.516
+     ],
+     "tail_04": [
+      -0.184,
+      -15.869,
+      -10.137
+     ],
+     "tail_05": [
+      -4.426,
+      -0.459,
+      -1.327
+     ]
+    }
+   },
+   "low": {
+    "points": [
+     [
+      -0.14,
+      0.27,
+      0.13
+     ],
+     [
+      -0.25,
+      0.32,
+      0.08
+     ],
+     [
+      -0.36,
+      0.31,
+      0.06
+     ],
+     [
+      -0.43,
+      0.25,
+      0.06
+     ],
+     [
+      -0.45,
+      0.16,
+      0.08
+     ]
+    ],
+    "rot_deg_world_xyz": {
+     "tail_01": [
+      -5.42,
+      -3.599,
+      2.837
+     ],
+     "tail_02": [
+      -2.015,
+      -26.343,
+      -15.198
+     ],
+     "tail_03": [
+      15.576,
+      -20.645,
+      -6.572
+     ],
+     "tail_04": [
+      27.661,
+      10.655,
+      -13.382
+     ],
+     "tail_05": [
+      -4.776,
+      38.525,
+      -16.746
+     ]
+    }
+   },
+   "level": {
+    "points": [
+     [
+      -0.14,
+      0.27,
+      0.13
+     ],
+     [
+      -0.25,
+      0.31,
+      0.085
+     ],
+     [
+      -0.35,
+      0.3,
+      0.075
+     ],
+     [
+      -0.43,
+      0.25,
+      0.13
+     ],
+     [
+      -0.45,
+      0.19,
+      0.25
+     ]
+    ],
+    "rot_deg_world_xyz": {
+     "tail_01": [
+      -5.42,
+      -3.599,
+      2.837
+     ],
+     "tail_02": [
+      -1.919,
+      -25.286,
+      -11.352
+     ],
+     "tail_03": [
+      13.552,
+      -17.398,
+      -6.984
+     ],
+     "tail_04": [
+      3.832,
+      23.825,
+      -3.069
+     ],
+     "tail_05": [
+      -16.017,
+      13.997,
+      3.569
+     ]
+    }
+   },
+   "puffed": {
+    "points": [
+     [
+      -0.13,
+      0.23,
+      0.27
+     ],
+     [
+      -0.22,
+      0.22,
+      0.37
+     ],
+     [
+      -0.28,
+      0.2,
+      0.48
+     ],
+     [
+      -0.31,
+      0.18,
+      0.6
+     ],
+     [
+      -0.32,
+      0.16,
+      0.72
+     ]
+    ],
+    "rot_deg_world_xyz": {
+     "tail_01": [
+      45.921,
+      30.356,
+      26.897
+     ],
+     "tail_02": [
+      -23.713,
+      1.178,
+      -5.786
+     ],
+     "tail_03": [
+      -9.695,
+      -20.434,
+      -14.637
+     ],
+     "tail_04": [
+      -11.795,
+      -15.226,
+      -6.626
+     ],
+     "tail_05": [
+      -4.872,
+      -16.358,
+      -2.544
+     ]
+    }
+   },
+   "question": {
+    "points": [
+     [
+      -0.16,
+      0.25,
+      0.21
+     ],
+     [
+      -0.28,
+      0.24,
+      0.29
+     ],
+     [
+      -0.36,
+      0.21,
+      0.4
+     ],
+     [
+      -0.37,
+      0.17,
+      0.53
+     ],
+     [
+      -0.28,
+      0.13,
+      0.55
+     ]
+    ],
+    "rot_deg_world_xyz": {
+     "tail_01": [
+      17.947,
+      16.929,
+      16.929
+     ],
+     "tail_02": [
+      -6.371,
+      4.582,
+      -1.214
+     ],
+     "tail_03": [
+      -5.873,
+      -14.681,
+      -12.237
+     ],
+     "tail_04": [
+      -9.219,
+      -2.727,
+      -3.002
+     ],
+     "tail_05": [
+      18.045,
+      19.242,
+      23.421
+     ]
+    }
+   },
+   "nose": {
+    "points": [
+     [
+      -0.17,
+      0.23,
+      0.22
+     ],
+     [
+      -0.29,
+      0.22,
+      0.31
+     ],
+     [
+      -0.36,
+      0.13,
+      0.41
+     ],
+     [
+      -0.33,
+      0.0,
+      0.5
+     ],
+     [
+      -0.2,
+      -0.22,
+      0.5
+     ]
+    ],
+    "rot_deg_world_xyz": {
+     "tail_01": [
+      21.245,
+      19.316,
+      26.851
+     ],
+     "tail_02": [
+      -4.944,
+      2.008,
+      -9.846
+     ],
+     "tail_03": [
+      0.743,
+      -17.753,
+      5.023
+     ],
+     "tail_04": [
+      10.937,
+      1.375,
+      -2.476
+     ],
+     "tail_05": [
+      21.445,
+      6.803,
+      -5.891
+     ]
+    }
+   },
+   "down": {
+    "points": [
+     [
+      -0.1,
+      0.22,
+      0.08
+     ],
+     [
+      -0.14,
+      0.26,
+      -0.04
+     ],
+     [
+      -0.17,
+      0.28,
+      -0.16
+     ],
+     [
+      -0.19,
+      0.28,
+      -0.28
+     ],
+     [
+      -0.2,
+      0.27,
+      -0.4
+     ]
+    ],
+    "rot_deg_world_xyz": {
+     "tail_01": [
+      -32.121,
+      -22.022,
+      11.504
+     ],
+     "tail_02": [
+      12.004,
+      -39.677,
+      -38.609
+     ],
+     "tail_03": [
+      29.159,
+      -31.069,
+      -35.849
+     ],
+     "tail_04": [
+      32.09,
+      21.314,
+      -60.64
+     ],
+     "tail_05": [
+      -22.387,
+      25.039,
+      -97.763
+     ]
+    }
+   },
+   "strut": {
+    "points": [
+     [
+      -0.17,
+      0.25,
+      0.22
+     ],
+     [
+      -0.29,
+      0.24,
+      0.31
+     ],
+     [
+      -0.38,
+      0.21,
+      0.43
+     ],
+     [
+      -0.42,
+      0.17,
+      0.56
+     ],
+     [
+      -0.36,
+      0.13,
+      0.67
+     ]
+    ],
+    "rot_deg_world_xyz": {
+     "tail_01": [
+      20.778,
+      18.722,
+      19.828
+     ],
+     "tail_02": [
+      -7.531,
+      3.266,
+      -5.77
+     ],
+     "tail_03": [
+      -6.866,
+      -17.935,
+      -11.392
+     ],
+     "tail_04": [
+      -7.462,
+      -12.701,
+      -6.369
+     ],
+     "tail_05": [
+      -2.709,
+      3.393,
+      7.415
+     ]
+    }
+   },
+   "hang": {
+    "points": [
+     [
+      -0.12,
+      0.25,
+      0.08
+     ],
+     [
+      -0.2,
+      0.28,
+      0.0
+     ],
+     [
+      -0.29,
+      0.28,
+      -0.03
+     ],
+     [
+      -0.37,
+      0.24,
+      0.02
+     ],
+     [
+      -0.4,
+      0.19,
+      0.11
+     ]
+    ],
+    "rot_deg_world_xyz": {
+     "tail_01": [
+      -22.008,
+      -17.203,
+      5.565
+     ],
+     "tail_02": [
+      8.522,
+      -29.553,
+      -19.023
+     ],
+     "tail_03": [
+      14.02,
+      -7.38,
+      -12.917
+     ],
+     "tail_04": [
+      0.95,
+      39.323,
+      1.267
+     ],
+     "tail_05": [
+      -9.938,
+      7.354,
+      1.587
+     ]
+    }
+   },
+   "crouch": {
+    "points": [
+     [
+      -0.15,
+      0.22,
+      0.12
+     ],
+     [
+      -0.27,
+      0.2,
+      0.07
+     ],
+     [
+      -0.37,
+      0.12,
+      0.07
+     ],
+     [
+      -0.41,
+      0.02,
+      0.12
+     ],
+     [
+      -0.4,
+      -0.06,
+      0.23
+     ]
+    ],
+    "rot_deg_world_xyz": {
+     "tail_01": [
+      -15.806,
+      -3.009,
+      20.188
+     ],
+     "tail_02": [
+      6.74,
+      -27.225,
+      -2.107
+     ],
+     "tail_03": [
+      27.37,
+      -6.203,
+      -11.304
+     ],
+     "tail_04": [
+      2.719,
+      16.37,
+      -20.971
+     ],
+     "tail_05": [
+      -27.882,
+      5.618,
+      -9.676
+     ]
+    }
+   },
+   "behind": {
+    "points": [
+     [
+      -0.08,
+      0.29,
+      0.21
+     ],
+     [
+      -0.12,
+      0.4,
+      0.24
+     ],
+     [
+      -0.14,
+      0.5,
+      0.3
+     ],
+     [
+      -0.15,
+      0.56,
+      0.39
+     ],
+     [
+      -0.14,
+      0.59,
+      0.5
+     ]
+    ],
+    "rot_deg_world_xyz": {
+     "tail_01": [
+      20.604,
+      15.524,
+      -20.604
+     ],
+     "tail_02": [
+      -19.814,
+      -15.066,
+      -29.982
+     ],
+     "tail_03": [
+      -40.955,
+      -8.791,
+      1.088
+     ],
+     "tail_04": [
+      -10.713,
+      -22.676,
+      28.266
+     ],
+     "tail_05": [
+      9.558,
+      -19.828,
+      9.721
+     ]
+    }
+   },
+   "stream": {
+    "points": [
+     [
+      -0.15,
+      0.24,
+      0.18
+     ],
+     [
+      -0.26,
+      0.24,
+      0.2
+     ],
+     [
+      -0.36,
+      0.18,
+      0.25
+     ],
+     [
+      -0.41,
+      0.1,
+      0.33
+     ],
+     [
+      -0.42,
+      0.02,
+      0.43
+     ]
+    ],
+    "rot_deg_world_xyz": {
+     "tail_01": [
+      7.192,
+      10.24,
+      15.664
+     ],
+     "tail_02": [
+      -3.94,
+      -8.559,
+      1.855
+     ],
+     "tail_03": [
+      11.966,
+      -13.651,
+      -0.486
+     ],
+     "tail_04": [
+      -2.129,
+      1.343,
+      -14.462
+     ],
+     "tail_05": [
+      -8.635,
+      -4.184,
+      -7.637
+     ]
+    }
+   },
+   "wrap": {
+    "points": [
+     [
+      -0.15,
+      0.22,
+      0.14
+     ],
+     [
+      -0.28,
+      0.14,
+      0.11
+     ],
+     [
+      -0.33,
+      0.01,
+      0.1
+     ],
+     [
+      -0.29,
+      -0.12,
+      0.1
+     ],
+     [
+      -0.18,
+      -0.21,
+      0.1
+     ]
+    ],
+    "rot_deg_world_xyz": {
+     "tail_01": [
+      -9.469,
+      1.415,
+      20.776
+     ],
+     "tail_02": [
+      3.101,
+      -24.144,
+      25.402
+     ],
+     "tail_03": [
+      34.757,
+      -17.804,
+      -15.185
+     ],
+     "tail_04": [
+      20.469,
+      19.71,
+      -25.241
+     ],
+     "tail_05": [
+      -13.123,
+      19.965,
+      -27.398
+     ]
+    }
+   }
+  },
+  "secondary": {
+   "note": "the clips bake the tail's follow-through (each bone lags the one before, a spring of about 2.6 Hz, damping 0.32); a runtime swish over it should be a wave down the chain, each bone a quarter cycle later and a fifth wider, scaled by ctrl_tail.x",
+   "freq_hz": 2.6,
+   "damping": 0.32,
+   "phase_step_rad": 0.9
+  }
+ },
+ "masks": {
+  "file": "tiggy_masks.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "format": "RGBA 8-bit, non-colour, an atlas sampled with TEXCOORD_0 of every furry part (tiggy_body with M_body; tiggy_ears, tiggy_arms, tiggy_legs, tiggy_tail with M_feet), linear filtering",
+  "channels": {
+   "R": "stripes, palette slot stripe: bands round the back and flanks tapering toward the front, round the back of the head, three strokes down the forehead, a stroke from each temple, two across each cheek ruff; rings round the tail and its dark tip; two bands on each arm's back, one on each leg's; the backs of the ears",
+   "G": "cheeks: two soft ellipses 0.062 x 0.036 m at x = +-0.160, z = 0.512 (front), the blush, palette slot cheek, scaled by ctrl_fx.x (the body only)",
+   "B": "cream, palette slot cream: the muzzle and chin, the cheek ruffs' fluff, the throat, bib and belly, two brow spots over the eyes; the paws' undersides, the feet (soles 0.85, toes 0.55), a fringe round each inner ear and the spot on the back of each ear",
+   "A": "skin, palette slot skin: the inner ears, the paw pads (a palm pad and four toe beans) and the foot pads (a heel pad and four toe beans)",
+   "base": "where R, B and A are 0: the fur colour (palette slot fur); a mask's edge has a little fur wobble painted in"
+  },
+  "tiles": {
+   "body": [
+    0.0,
+    0.0,
+    1.0,
+    0.5
+   ],
+   "tail": [
+    0.0,
+    0.5,
+    0.5,
+    0.75
+   ],
+   "arm": [
+    0.5,
+    0.5,
+    0.75,
+    0.75
+   ],
+   "paw": [
+    0.75,
+    0.5,
+    1.0,
+    0.75
+   ],
+   "leg": [
+    0.0,
+    0.75,
+    0.25,
+    1.0
+   ],
+   "foot": [
+    0.25,
+    0.75,
+    0.5,
+    1.0
+   ],
+   "ear": [
+    0.5,
+    0.75,
+    0.75,
+    1.0
+   ],
+   "spare": [
+    0.75,
+    0.75,
+    1.0,
+    1.0
+   ]
+  },
+  "uv0": "an atlas (tiles in Blender UV, V 0 at the bottom row): the body in the lower half, U = ((theta - 270deg) mod 360)/360 with theta the angle round +X (0 at +Y, 90 at +Z, 270 at -Z: the seam under the belly) from (0, 0, 0.36), V = phi/180 / 2 with phi the angle from +X; the tail, arms, paws, legs, feet and ears in their tiles (tubes: u round, v along; the round parts: u the angle, v the latitude)",
+  "uv1": "TEXCOORD_1 of tiggy_body = front planar projection in meters, origin at the mouth: (x, z - 0.468)",
+  "color_0_body": {
+   "R": "AO (16 BVH rays, 0.15 m)",
+   "G": "convexity, 0.5 flat, 1 a ridge, 0 a crease",
+   "B": "height over the body, 0 at its bottom (z 0.060), 1 at its top (z 0.796)",
+   "A": "face: 1 on the face plate round the eyes and over the muzzle (fur kept smooth there)"
+  },
+  "color_0_parts": "(AO, thickness, part id, along): part id 0.125 the arms, 0.375 the legs, 0.625 the tail, 0.875 the ears; along 0 at the tail's root to 1 at its tip (the puff of ctrl_tail.y grows toward the tip), 0 at the ear's base to 1 at its tip (where light shows through it)",
+  "color_0_other": "eyes (1, thickness, 0, 1); nose and whiskers (1, 1, 0, 1); the pebble (shade, 0.5, 0, 1)"
+ },
+ "files": {
+  "glb": "tiggy.glb",
+  "masks": "tiggy_masks.png",
+  "meta": "tiggy.meta.json"
+ },
+ "walk": {
+  "clip": "walk_waddle",
+  "stride_m": 0.1,
+  "steps_per_loop": 2,
+  "speed_m_s": 0.25,
+  "note": "its everyday walk: a confident bouncy trot, the tail up; the runtime adds the yaw"
+ },
+ "gaits": {
+  "walk_waddle": {
+   "frames": 24,
+   "stride_m": 0.1,
+   "steps_per_loop": 2,
+   "speed_m_s": 0.25,
+   "note": "its everyday walk: a confident bouncy trot, the tail up"
+  },
+  "strut": {
+   "frames": 32,
+   "stride_m": 0.1,
+   "steps_per_loop": 2,
+   "speed_m_s": 0.1875,
+   "note": "showing off: chest out, chin up, eyes half shut, a swagger, the tail high and curled"
+  },
+  "prowl": {
+   "frames": 40,
+   "stride_m": 0.07,
+   "steps_per_loop": 2,
+   "speed_m_s": 0.105,
+   "note": "sneaking: low, on tiptoe, each paw set down slowly, the tail level, eyes on its prey"
+  },
+  "stalk_crouch": {
+   "frames": 40,
+   "stride_m": 0.05,
+   "steps_per_loop": 2,
+   "speed_m_s": 0.075,
+   "note": "creeping at the pointer, belly low (the pounce game)"
+  },
+  "gallop": {
+   "frames": 14,
+   "stride_m": 0.42,
+   "steps_per_loop": 1,
+   "speed_m_s": 0.9,
+   "note": "in a hurry, on all fours: a half bound, one stride a loop (in place of a roll); the clip turns the body 18 degrees into its travel on top of the runtime's"
+  },
+  "gallop_drop": {
+   "frames": 14,
+   "speed_m_s": 0.9,
+   "note": "onto all fours, played at the pace of its travel as the gallop is"
+  },
+  "gallop_rise": {
+   "frames": 20,
+   "speed_m_s": 0.3,
+   "note": "back up onto its hind legs, played at the pace of its travel (a slowing walk at 1x)"
+  }
+ },
+ "roll": {
+  "clip": "roll_loop",
+  "radius_m": 0.32,
+  "note": "a fuzzy ball tumbling, limbs tucked and the tail wrapped round; Tiggy would rather gallop on all fours when it hurries (gaits.gallop)"
+ },
+ "squash": {
+  "limits": [
+   0.86,
+   1.14
+  ],
+  "hole_counter_fraction": 0.0,
+  "eye_counter_fraction": 0.3,
+  "note": "a soft cub: a little squash into landings and stretch into leaps, livelier than the stone, less than the jelly"
+ },
+ "eye_units": "lens half-width, UV 0..1 -> -1..1",
+ "face": {
+  "eye_lens": {
+   "width": 0.118,
+   "height": 0.136,
+   "centers": [
+    [
+     0.106,
+     0.592
+    ],
+    [
+     -0.106,
+     0.592
+    ]
+   ],
+   "protrude": 0.01
+  },
+  "mouth": {
+   "center_z": 0.468,
+   "width": 0.06,
+   "socket": "socket_mouth",
+   "texcoord_1_origin": [
+    0.0,
+    0.468
+   ]
+  },
+  "nose": {
+   "center": [
+    0.0,
+    -0.286,
+    0.516
+   ],
+   "width": 0.052,
+   "height": 0.034
+  },
+  "cheeks": {
+   "x": 0.16,
+   "z": 0.512,
+   "width": 0.062,
+   "height": 0.036
+  },
+  "whiskers": [
+   {
+    "root": [
+     0.074,
+     -0.262,
+     0.492
+    ],
+    "tip": [
+     0.222,
+     -0.24,
+     0.522
+    ]
+   },
+   {
+    "root": [
+     0.078,
+     -0.262,
+     0.476
+    ],
+    "tip": [
+     0.236,
+     -0.238,
+     0.476
+    ]
+   },
+   {
+    "root": [
+     0.074,
+     -0.258,
+     0.46
+    ],
+    "tip": [
+     0.218,
+     -0.232,
+     0.43
+    ]
+   }
+  ],
+  "eye_shading": "as the jelly's (jelly.meta.json face.eye_shading), the lids in the fur colour"
+ },
+ "director_slots": {
+  "fall_brace": "Brace: falling, the last 0.2 s before the floor (already played where the asset has it)",
+  "land_cat": "LandHeavy: a landing at 6 m/s or more, on its feet in a superhero pose",
+  "land_overdo": "after land_cat now and then (1 in 3), and always at 10 m/s or more (DustOff's place)",
+  "grabbed_cool": "GrabbedDangle's place: held, carried slowly (it plays it cool)",
+  "grabbed_flail": "Panic (GrabbedPanicLoop's place): carried fast or shaken, until carried slowly for 0.8 s",
+  "sleep_curl": "SleepTurn: asleep 40 s, then every 35 to 80 s (starts and ends in sleep_loop's pose)",
+  "wake_up": "WakeUp (WakeShy's place): waking, from sleep_loop's pose",
+  "stalk_crouch": "the pounce game (docs/creature.md, Chase the pointer): creeping at the jiggling pointer",
+  "butt_wiggle": "the pounce game: the wiggle before the leap, 0.4 to 1.2 s",
+  "pounce": "the pounce game: the leap, its launch on the event `pounce`, the root carried toward the pointer",
+  "pounce_catch": "the pounce game in Catch mode: from the pounce's landing, when it landed holding the pointer (starts in the pounce's landing pose, its frame 16)",
+  "strut": "a walk now and then when it is pleased (Done, petted): gaits.strut",
+  "prowl": "a walk toward the pointer before the stalk, or at night: gaits.prowl",
+  "gallop": "in a hurry, on all fours, in place of the roll: gaits.gallop",
+  "gallop_drop": "onto all fours from its walk or its rest, into the gallop (ends in its frame 4): gaits.gallop_drop",
+  "gallop_rise": "back up onto its hind legs as the gallop slows to a walk (ends in the walk's first frame): gaits.gallop_rise",
+  "gallop_skid": "stopped dead in a gallop: a skid on four paws, then up, turned back to you",
+  "tiny_roar": "an antic: Sneeze's other act (66 frames)",
+  "ear_twitch": "an overlay fidget, idle or asleep (ears only)",
+  "tail_chase": "an antic: Trip's other act (78 frames)",
+  "groom_paw": "an idle fidget (IdlePolish's place)",
+  "knock_off": "an antic: Balance's other act (90 frames), staring at you as it pushes the pebble off",
+  "flex": "an antic: Wave's other act (60 frames), at the pointer",
+  "stretch_cat": "an antic: Stretch's other act (75 frames)",
+  "strut_lap": "an antic: PeekAround's other act (84 frames)",
+  "swat": "the pounce game: the pointer in reach of its paw while it waits coiled",
+  "watch_glance": "the MeetingSoon reaction, on the overlay (already played where the asset has it)",
+  "yawn_big": "SleepyYawn's partner, and the Sleepy reaction",
+  "snub_turn": "an idle scene among the fidgets: the snub, its head turned away from you, an eye peeking back",
+  "sniff_stink": "an idle scene among the fidgets: its own paw sniffed, the stink face, a suspicious look at you",
+  "crab_hop": "an idle scene among the fidgets: spooked by nothing, two sideways bounces and a stamp (dust_puff)",
+  "knead_biscuits": "an idle scene among the fidgets: kneading in bliss, caught, turned into a boxer's one-two",
+  "fly_snap": "an idle scene among the fidgets: a fly only it sees, a clap (pat) that misses, a snap that does not",
+  "loaf_doze": "an idle scene among the fidgets: settled into a loaf, nodding off, jerked awake twice; not under a focus or a call (it shuts its eyes)",
+  "tail_scold": "an idle scene among the fidgets: its tail acting up, a glare, a tickle, grabbed and told off"
+ },
+ "events": {
+  "known": [
+   "impact",
+   "push_off",
+   "land",
+   "snap",
+   "launch",
+   "through_hoop",
+   "film_formed",
+   "branch",
+   "berry_grab",
+   "berry_toss",
+   "berry_in_mouth",
+   "swallow",
+   "film_flash",
+   "burp_bubble",
+   "hiccup",
+   "foam_drop",
+   "bubble_grow",
+   "proud_bubble_spawn",
+   "drip",
+   "knock",
+   "film_pop",
+   "jump",
+   "beat",
+   "wipe_start",
+   "shake",
+   "bat",
+   "through_hole",
+   "on_loop",
+   "drop",
+   "chase",
+   "sneeze",
+   "tada"
+  ],
+  "new": {
+   "dust_puff": "a small puff of dust at its feet (a pounce's landing, a superhero landing): at the ground under the cog",
+   "squeak": "the tiny roar comes out as a squeak (a sound; none yet): socket_mouth",
+   "roar": "the fierce pose after the squeak, all show (a sound; none yet)",
+   "pounce": "it leaves the floor at the pointer (pounce): the runtime may carry its root toward the pointer while its feet are off the floor",
+   "tap": "a paw taps something (the pebble in knock_off, the pointer): socket_hand_L",
+   "pebble_drop": "the pebble goes over the edge (knock_off): the runtime may let it fall on",
+   "lick": "a lick of its paw (groom_paw)",
+   "snore": "a tiny snore in its sleep: a small z over its head (socket_bubble)",
+   "sparkle": "a few sparkles over its head (socket_bubble): a flex, a ta-da",
+   "chomp": "it catches its own tail (tail_chase)"
+  },
+  "film_events": "the jelly's film_* events keep their frames so the engine's timing holds; Tiggy has no film: film_flash is a glint of its fur, film_pop a pop, film_formed nothing"
+ },
+ "clip_roles": {
+  "idle_breathe": "shared",
+  "idle_lookaround": "shared",
+  "walk_waddle": "shared",
+  "roll_loop": "shared",
+  "dizzy": "shared",
+  "sleep_enter": "shared",
+  "sleep_loop": "shared",
+  "sleepy_yawn": "shared",
+  "pet_loop": "shared",
+  "grabbed_kick": "shared",
+  "grabbed_dangle": "shared",
+  "fall_tumble": "shared",
+  "land_bounce": "shared",
+  "cling_wall_loop": "shared",
+  "wall_hop_down": "shared",
+  "hang_top_loop": "shared",
+  "hang_snap_drop": "shared",
+  "chase_hoop_jump": "shared",
+  "eat_berry": "shared",
+  "play_marble": "shared",
+  "suds_hiccup": "shared",
+  "think_loop": "shared",
+  "proud_bubble": "shared",
+  "sad_droop": "shared",
+  "nudge_knock": "shared",
+  "surprised_pop": "shared",
+  "dance_loop": "shared",
+  "quiet_call_loop": "shared",
+  "focus_loop": "shared",
+  "recolor_wash": "shared",
+  "idle_stretch": "shared",
+  "idle_wave": "shared",
+  "idle_sneeze": "shared",
+  "idle_peek": "shared",
+  "idle_hop": "shared",
+  "idle_hum": "shared",
+  "idle_trip": "shared",
+  "idle_balance": "shared",
+  "idle_slow_blink": "shared",
+  "idle_check_time": "shared",
+  "come_back_tada": "shared",
+  "hide_burrow": "shared",
+  "hide_dive": "shared",
+  "peek_loop": "shared",
+  "peek_side_loop": "shared",
+  "stalk_crouch": "tiggy",
+  "butt_wiggle": "tiggy",
+  "pounce": "tiggy",
+  "pounce_catch": "tiggy",
+  "strut": "tiggy",
+  "prowl": "tiggy",
+  "tiny_roar": "tiggy",
+  "land_cat": "tiggy",
+  "land_overdo": "tiggy",
+  "grabbed_cool": "tiggy",
+  "grabbed_flail": "tiggy",
+  "sleep_curl": "tiggy",
+  "ear_twitch": "tiggy",
+  "tail_chase": "tiggy",
+  "groom_paw": "tiggy",
+  "knock_off": "tiggy",
+  "flex": "tiggy",
+  "stretch_cat": "tiggy",
+  "yawn_big": "tiggy",
+  "fall_brace": "tiggy",
+  "wake_up": "tiggy",
+  "strut_lap": "tiggy",
+  "swat": "tiggy",
+  "watch_glance": "tiggy",
+  "snub_turn": "tiggy",
+  "sniff_stink": "tiggy",
+  "crab_hop": "tiggy",
+  "knead_biscuits": "tiggy",
+  "fly_snap": "tiggy",
+  "loaf_doze": "tiggy",
+  "tail_scold": "tiggy",
+  "gallop": "tiggy",
+  "gallop_drop": "tiggy",
+  "gallop_rise": "tiggy",
+  "gallop_skid": "tiggy",
+  "yarn_notice": "tiggy",
+  "yarn_pounce": "tiggy",
+  "yarn_bat": "tiggy",
+  "yarn_kick": "tiggy",
+  "yarn_done": "tiggy",
+  "feather_notice": "tiggy",
+  "feather_leap": "tiggy",
+  "feather_swats": "tiggy",
+  "feather_sneeze": "tiggy",
+  "feather_trophy": "tiggy"
+ },
+ "build": {
+  "blender": "5.3.0",
+  "vertex_color_stats": {
+   "tiggy_body": {
+    "ao_min": 0.0008797284772299463,
+    "ao_mean": 0.9406291171993004,
+    "convexity_min": 0.0,
+    "convexity_max": 1.0
+   },
+   "tiggy_ears": {
+    "ao_min": 0.33337178517328736,
+    "ao_mean": 0.9428838488288059
+   },
+   "tiggy_arms": {
+    "ao_min": 0.013966127810110418,
+    "ao_mean": 0.7264496740171874
+   },
+   "tiggy_legs": {
+    "ao_min": 0.013992939501703439,
+    "ao_mean": 0.7798867476080523
+   },
+   "tiggy_tail": {
+    "ao_min": 0.23345842888617574,
+    "ao_mean": 0.9819491018696509
+   }
+  }
+ }
+}

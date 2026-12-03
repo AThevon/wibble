@@ -1,0 +1,671 @@
+{
+ "glb": {
+  "joints": 24,
+  "sockets": 11,
+  "animations": 83,
+  "durations_ok": true,
+  "loop_seam_max": 0.0,
+  "enum_channels_integral": true,
+  "hold_ok": true,
+  "height": 0.8075,
+  "materials": [
+   "M_body",
+   "M_crystal",
+   "M_eye_L",
+   "M_eye_R",
+   "M_feet"
+  ],
+  "morph_targets": 0,
+  "size_bytes": 7785692
+ },
+ "ctrl_round_trip": {
+  "ctrl_gaze": [
+   0.37,
+   -0.52,
+   0.11
+  ],
+  "ctrl_lid_L": [
+   0.8,
+   0.25,
+   3.0
+  ],
+  "ctrl_lid_R": [
+   0.15,
+   0.6,
+   5.0
+  ],
+  "ctrl_mouth": [
+   4.0,
+   0.7,
+   -0.35
+  ],
+  "ctrl_fx": [
+   0.9,
+   1.25,
+   0.4
+  ],
+  "ctrl_geode": [
+   -0.6,
+   0.8,
+   2.0
+  ],
+  "max_error": 1.1920928955078125e-07
+ },
+ "readability": {
+  "pupil_luminance": 0.0189,
+  "stone_luminance": 0.2107,
+  "eye_stone_contrast": 3.78,
+  "crystal_px_over_shell_64": 28
+ },
+ "motion": {
+  "shell_scale_range": {
+   "idle_breathe": [
+    1.0,
+    1.0
+   ],
+   "walk_waddle": [
+    0.985,
+    1.0076
+   ],
+   "roll_loop": [
+    1.0,
+    1.0
+   ],
+   "sleep_enter": [
+    0.98,
+    1.0102
+   ],
+   "sleep_loop": [
+    1.0,
+    1.0
+   ],
+   "pet_loop": [
+    1.0,
+    1.0
+   ],
+   "grabbed_kick": [
+    1.0,
+    1.0
+   ],
+   "grabbed_dangle": [
+    1.0,
+    1.0
+   ],
+   "fall_tumble": [
+    1.0,
+    1.0
+   ],
+   "land_bounce": [
+    0.97,
+    1.0153
+   ],
+   "cling_wall_loop": [
+    1.0,
+    1.0
+   ],
+   "wall_hop_down": [
+    0.975,
+    1.0127
+   ],
+   "hang_top_loop": [
+    1.0,
+    1.0
+   ],
+   "hang_snap_drop": [
+    1.0,
+    1.0
+   ],
+   "chase_hoop_jump": [
+    0.97,
+    1.0153
+   ],
+   "eat_berry": [
+    1.0,
+    1.0
+   ],
+   "suds_hiccup": [
+    1.0,
+    1.0
+   ],
+   "think_loop": [
+    1.0,
+    1.0
+   ],
+   "proud_bubble": [
+    0.975,
+    1.0127
+   ],
+   "sad_droop": [
+    1.0,
+    1.0
+   ],
+   "nudge_knock": [
+    1.0,
+    1.0
+   ],
+   "surprised_pop": [
+    0.98,
+    1.0102
+   ],
+   "dance_loop": [
+    0.97,
+    1.0153
+   ],
+   "focus_loop": [
+    1.0,
+    1.0
+   ],
+   "hide_burrow": [
+    1.0,
+    1.0
+   ],
+   "hide_dive": [
+    1.0,
+    1.0
+   ],
+   "peek_loop": [
+    1.0,
+    1.0
+   ],
+   "peek_side_loop": [
+    1.0,
+    1.0
+   ],
+   "roll_start": [
+    1.0,
+    1.0
+   ],
+   "roll_stop": [
+    0.975,
+    1.0127
+   ],
+   "stumble_catch": [
+    1.0,
+    1.0
+   ],
+   "fall_brace": [
+    1.0,
+    1.0
+   ],
+   "land_heavy": [
+    0.97,
+    1.0153
+   ],
+   "shy_peek": [
+    1.0,
+    1.0
+   ],
+   "shy_hide_loop": [
+    1.0,
+    1.0
+   ],
+   "dare_touch": [
+    1.0,
+    1.0
+   ],
+   "delighted_bristle": [
+    1.0,
+    1.0
+   ],
+   "grabbed_panic_loop": [
+    1.0,
+    1.0
+   ],
+   "wake_shy": [
+    1.0,
+    1.0
+   ],
+   "watch_glance": [
+    1.0,
+    1.0
+   ],
+   "idle_lookaround": [
+    1.0,
+    1.0
+   ],
+   "dizzy": [
+    1.0,
+    1.0
+   ],
+   "sleepy_yawn": [
+    1.0,
+    1.0
+   ],
+   "play_marble": [
+    1.0,
+    1.0
+   ],
+   "quiet_call_loop": [
+    1.0,
+    1.0
+   ],
+   "recolor_wash": [
+    1.0,
+    1.0
+   ],
+   "idle_stretch": [
+    0.98,
+    1.0102
+   ],
+   "idle_wave": [
+    1.0,
+    1.0
+   ],
+   "idle_sneeze": [
+    0.975,
+    1.0127
+   ],
+   "idle_peek": [
+    0.975,
+    1.0127
+   ],
+   "idle_hop": [
+    0.97,
+    1.0153
+   ],
+   "idle_hum": [
+    1.0,
+    1.0
+   ],
+   "idle_trip": [
+    0.975,
+    1.0127
+   ],
+   "idle_balance": [
+    1.0,
+    1.0
+   ],
+   "idle_slow_blink": [
+    1.0,
+    1.0
+   ],
+   "idle_check_time": [
+    1.0,
+    1.0
+   ],
+   "come_back_tada": [
+    1.0,
+    1.0
+   ],
+   "happy_glow": [
+    1.0,
+    1.0
+   ],
+   "blush_shy": [
+    1.0,
+    1.0
+   ],
+   "dust_off": [
+    1.0,
+    1.0
+   ],
+   "sleep_turn": [
+    1.0,
+    1.0
+   ],
+   "idle_polish": [
+    1.0,
+    1.0
+   ],
+   "idle_rock_back": [
+    1.0,
+    1.0
+   ],
+   "idle_juggle": [
+    0.975,
+    1.0127
+   ],
+   "idle_roll_fun": [
+    0.975,
+    1.0127
+   ],
+   "pebble_notice": [
+    1.0,
+    1.0
+   ],
+   "pebble_poke": [
+    1.0,
+    1.0
+   ],
+   "pebble_roll": [
+    1.0,
+    1.0
+   ],
+   "pebble_polish": [
+    1.0,
+    1.0
+   ],
+   "pebble_cuddle": [
+    1.0,
+    1.0
+   ],
+   "pebble_bye": [
+    1.0,
+    1.0
+   ],
+   "toy_sigh": [
+    1.0,
+    1.0
+   ],
+   "shards_notice": [
+    0.975,
+    1.0127
+   ],
+   "shard_nibble": [
+    1.0,
+    1.0
+   ],
+   "shard_light": [
+    1.0,
+    1.0
+   ],
+   "shard_secret": [
+    1.0,
+    1.0
+   ],
+   "shards_glow": [
+    1.0,
+    1.0
+   ],
+   "idle_crystal_count": [
+    1.0,
+    1.0
+   ],
+   "idle_nod_off": [
+    0.978,
+    1.0112
+   ],
+   "idle_rumble_blame": [
+    0.978,
+    1.0112
+   ],
+   "idle_wave_mistake": [
+    1.0,
+    1.0
+   ],
+   "idle_growth_spurt": [
+    0.978,
+    1.0112
+   ],
+   "idle_just_a_rock": [
+    0.975,
+    1.0127
+   ]
+  },
+  "planted_foot_skate_max_m": {
+   "idle_breathe": 0.0,
+   "sleep_enter": 0.0001,
+   "sleep_loop": 0.0,
+   "pet_loop": 0.0,
+   "land_bounce": 0.0002,
+   "chase_hoop_jump": 0.0006,
+   "eat_berry": 0.0,
+   "suds_hiccup": 0.0,
+   "think_loop": 0.0,
+   "proud_bubble": 0.0003,
+   "sad_droop": 0.0,
+   "nudge_knock": 0.0,
+   "surprised_pop": 0.0003,
+   "dance_loop": 0.0032,
+   "focus_loop": 0.0,
+   "peek_loop": 0.0,
+   "land_heavy": 0.0,
+   "shy_peek": 0.0,
+   "shy_hide_loop": 0.0,
+   "dare_touch": 0.0,
+   "delighted_bristle": 0.0,
+   "wake_shy": 0.0,
+   "watch_glance": 0.0,
+   "idle_lookaround": 0.0,
+   "dizzy": 0.0,
+   "sleepy_yawn": 0.0,
+   "play_marble": 0.002,
+   "quiet_call_loop": 0.0,
+   "recolor_wash": 0.0,
+   "idle_stretch": 0.0004,
+   "idle_wave": 0.0,
+   "idle_sneeze": 0.0002,
+   "idle_peek": 0.0007,
+   "idle_hop": 0.0004,
+   "idle_hum": 0.0,
+   "idle_balance": 0.0,
+   "idle_slow_blink": 0.0049,
+   "idle_check_time": 0.0,
+   "come_back_tada": 0.0,
+   "happy_glow": 0.0,
+   "blush_shy": 0.0,
+   "dust_off": 0.0,
+   "sleep_turn": 0.0,
+   "idle_polish": 0.0,
+   "idle_juggle": 0.0003,
+   "pebble_notice": 0.0,
+   "pebble_poke": 0.0,
+   "pebble_roll": 0.0,
+   "pebble_polish": 0.0,
+   "pebble_cuddle": 0.0,
+   "pebble_bye": 0.0,
+   "toy_sigh": 0.0,
+   "shards_notice": 0.0002,
+   "shard_nibble": 0.0,
+   "shard_light": 0.0,
+   "shard_secret": 0.0,
+   "shards_glow": 0.0,
+   "idle_crystal_count": 0.0,
+   "idle_nod_off": 0.0041,
+   "idle_rumble_blame": 0.0005,
+   "idle_wave_mistake": 0.0,
+   "idle_growth_spurt": 0.0001,
+   "idle_just_a_rock": 0.0
+  },
+  "lowest_point_m": {
+   "idle_breathe": 0.003,
+   "walk_waddle": 0.0022,
+   "sleep_enter": 0.0005,
+   "sleep_loop": 0.003,
+   "pet_loop": 0.003,
+   "land_bounce": 0.0029,
+   "chase_hoop_jump": 0.0029,
+   "eat_berry": 0.003,
+   "suds_hiccup": 0.003,
+   "think_loop": 0.003,
+   "proud_bubble": 0.0029,
+   "sad_droop": 0.003,
+   "nudge_knock": 0.003,
+   "surprised_pop": 0.0029,
+   "dance_loop": 0.0026,
+   "focus_loop": 0.003,
+   "peek_loop": 0.1784,
+   "roll_stop": 0.0021,
+   "stumble_catch": 0.003,
+   "land_heavy": 0.0029,
+   "shy_peek": 0.003,
+   "shy_hide_loop": 0.003,
+   "dare_touch": 0.003,
+   "delighted_bristle": 0.003,
+   "wake_shy": 0.0029,
+   "watch_glance": 0.003,
+   "idle_lookaround": 0.003,
+   "dizzy": 0.003,
+   "sleepy_yawn": 0.003,
+   "play_marble": 0.003,
+   "quiet_call_loop": 0.003,
+   "recolor_wash": 0.003,
+   "idle_stretch": 0.0029,
+   "idle_wave": 0.003,
+   "idle_sneeze": 0.003,
+   "idle_peek": 0.0029,
+   "idle_hop": 0.0029,
+   "idle_hum": 0.003,
+   "idle_trip": 0.0002,
+   "idle_balance": 0.003,
+   "idle_slow_blink": 0.0,
+   "idle_check_time": 0.003,
+   "come_back_tada": 0.003,
+   "happy_glow": 0.003,
+   "blush_shy": 0.003,
+   "dust_off": 0.003,
+   "sleep_turn": 0.0029,
+   "idle_polish": 0.003,
+   "idle_rock_back": 0.0009,
+   "idle_juggle": 0.0029,
+   "idle_roll_fun": 0.0028,
+   "pebble_notice": 0.003,
+   "pebble_poke": 0.003,
+   "pebble_roll": 0.003,
+   "pebble_polish": 0.003,
+   "pebble_cuddle": 0.003,
+   "pebble_bye": 0.003,
+   "toy_sigh": 0.003,
+   "shards_notice": 0.003,
+   "shard_nibble": 0.003,
+   "shard_light": 0.003,
+   "shard_secret": 0.003,
+   "shards_glow": 0.003,
+   "idle_crystal_count": 0.003,
+   "idle_nod_off": 0.0025,
+   "idle_rumble_blame": 0.0029,
+   "idle_wave_mistake": 0.003,
+   "idle_growth_spurt": 0.003,
+   "idle_just_a_rock": 0.0025
+  },
+  "hand_depth_max_m": {
+   "idle_breathe": 0.0,
+   "walk_waddle": 0.0,
+   "roll_loop": 0.0,
+   "sleep_enter": 0.0,
+   "sleep_loop": 0.0,
+   "pet_loop": 0.0047,
+   "grabbed_kick": 0.0139,
+   "grabbed_dangle": 0.0,
+   "fall_tumble": 0.0,
+   "land_bounce": 0.0,
+   "cling_wall_loop": 0.0112,
+   "wall_hop_down": 0.0,
+   "hang_top_loop": 0.0047,
+   "hang_snap_drop": 0.0015,
+   "chase_hoop_jump": 0.0,
+   "eat_berry": 0.0108,
+   "suds_hiccup": 0.0,
+   "think_loop": 0.0112,
+   "proud_bubble": 0.0117,
+   "sad_droop": 0.0,
+   "nudge_knock": 0.0097,
+   "surprised_pop": 0.0,
+   "dance_loop": 0.0103,
+   "focus_loop": 0.0,
+   "hide_burrow": 0.0,
+   "hide_dive": 0.009,
+   "peek_loop": 0.0118,
+   "peek_side_loop": 0.0,
+   "roll_start": 0.0125,
+   "roll_stop": 0.0133,
+   "stumble_catch": 0.0,
+   "fall_brace": 0.0061,
+   "land_heavy": 0.0053,
+   "shy_peek": 0.0,
+   "shy_hide_loop": 0.0,
+   "dare_touch": 0.0034,
+   "delighted_bristle": 0.0008,
+   "grabbed_panic_loop": 0.0112,
+   "wake_shy": 0.0,
+   "watch_glance": 0.0,
+   "idle_lookaround": 0.0,
+   "dizzy": 0.0,
+   "sleepy_yawn": 0.0104,
+   "play_marble": 0.0,
+   "quiet_call_loop": 0.0062,
+   "recolor_wash": 0.0,
+   "idle_stretch": 0.0,
+   "idle_wave": 0.0,
+   "idle_sneeze": 0.0092,
+   "idle_peek": 0.0,
+   "idle_hop": 0.0,
+   "idle_hum": 0.0,
+   "idle_trip": 0.013,
+   "idle_balance": 0.013,
+   "idle_slow_blink": 0.0,
+   "idle_check_time": 0.0021,
+   "come_back_tada": 0.0,
+   "happy_glow": 0.0,
+   "blush_shy": 0.0027,
+   "dust_off": 0.0115,
+   "sleep_turn": 0.0,
+   "idle_polish": 0.0,
+   "idle_rock_back": 0.0,
+   "idle_juggle": 0.0148,
+   "idle_roll_fun": 0.007,
+   "pebble_notice": 0.0,
+   "pebble_poke": 0.0103,
+   "pebble_roll": 0.0103,
+   "pebble_polish": 0.0,
+   "pebble_cuddle": 0.0059,
+   "pebble_bye": 0.0,
+   "toy_sigh": 0.0,
+   "shards_notice": 0.0,
+   "shard_nibble": 0.0,
+   "shard_light": 0.0094,
+   "shard_secret": 0.0017,
+   "shards_glow": 0.008,
+   "idle_crystal_count": 0.0109,
+   "idle_nod_off": 0.0,
+   "idle_rumble_blame": 0.0151,
+   "idle_wave_mistake": 0.0044,
+   "idle_growth_spurt": 0.011,
+   "idle_just_a_rock": 0.0102
+  },
+  "summary": {
+   "shell_scale": [
+    0.97,
+    1.0153
+   ],
+   "planted_foot_skate_max_m": 0.0049,
+   "lowest_point_m": 0.0,
+   "hand_depth_max_m": 0.0151,
+   "limits": {
+    "shell_scale": [
+     0.97,
+     1.03
+    ],
+    "skate": 0.005,
+    "floor": -0.001,
+    "hand_depth": 0.016
+   }
+  }
+ },
+ "reimport": {
+  "bones": 24,
+  "sockets": 11,
+  "actions": 83,
+  "materials": 5
+ },
+ "weights": {
+  "caillou_body": {
+   "max_sum_error": 0.0,
+   "max_influences": 1
+  },
+  "caillou_crystals": {
+   "max_sum_error": 0.0,
+   "max_influences": 1
+  },
+  "caillou_eye_L": {
+   "max_sum_error": 0.0,
+   "max_influences": 1
+  },
+  "caillou_eye_R": {
+   "max_sum_error": 0.0,
+   "max_influences": 1
+  },
+  "caillou_arms": {
+   "max_sum_error": 2.9802322387695312e-08,
+   "max_influences": 2
+  },
+  "caillou_legs": {
+   "max_sum_error": 2.9802322387695312e-08,
+   "max_influences": 2
+  },
+  "caillou_pebble": {
+   "max_sum_error": 0.0,
+   "max_influences": 1
+  }
+ }
+}

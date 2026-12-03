@@ -1,0 +1,325 @@
+{
+ "glb": {
+  "joints": 31,
+  "sockets": 9,
+  "animations": 51,
+  "durations_ok": true,
+  "loop_seam_max": 0.0,
+  "enum_channels_integral": true,
+  "hold_ok": true,
+  "height": 0.997,
+  "materials": [
+   "M_antenna_loop",
+   "M_antenna_stem",
+   "M_body",
+   "M_eye_L",
+   "M_eye_R",
+   "M_feet",
+   "M_film"
+  ],
+  "morph_targets": 0,
+  "size_bytes": 5634256
+ },
+ "ctrl_round_trip": {
+  "ctrl_gaze": [
+   0.37,
+   -0.52,
+   0.11
+  ],
+  "ctrl_lid_L": [
+   0.8,
+   0.25,
+   3.0
+  ],
+  "ctrl_lid_R": [
+   0.15,
+   0.6,
+   5.0
+  ],
+  "ctrl_mouth": [
+   4.0,
+   0.7,
+   -0.35
+  ],
+  "ctrl_fx": [
+   0.9,
+   1.25,
+   0.4
+  ],
+  "ctrl_film": [
+   0.66,
+   -0.8,
+   6.0
+  ],
+  "max_error": 1.1920928955078125e-07
+ },
+ "readability": {
+  "hole_px_300_yaw+0": 3057,
+  "hole_px_300_yaw+30": 1567,
+  "hole_px_300_yaw-30": 1566,
+  "hole_px_64_yaw+0": 108,
+  "pupil_luminance": 0.0067,
+  "body_luminance": 0.3381,
+  "eye_body_contrast": 6.85
+ },
+ "squash": {
+  "squash_0.55": {
+   "aperture_ratio": 0.648,
+   "self_intersections": 0
+  },
+  "reverse": {
+   "aperture_ratio": 0.661,
+   "self_intersections": 0
+  },
+  "stretch_1.35": {
+   "aperture_ratio": 0.901,
+   "self_intersections": 0
+  }
+ },
+ "motion": {
+  "loop_facing_min": {
+   "idle_breathe": 1.0,
+   "walk_waddle": 1.0,
+   "roll_loop": 1.0,
+   "sleep_enter": 1.0,
+   "sleep_loop": 1.0,
+   "pet_loop": 1.0,
+   "grabbed_kick": 0.999,
+   "grabbed_dangle": 0.999,
+   "fall_tumble": 1.0,
+   "land_bounce": 0.998,
+   "cling_wall_loop": 1.0,
+   "wall_hop_down": 0.999,
+   "hang_top_loop": 1.0,
+   "hang_snap_drop": 0.993,
+   "chase_hoop_jump": 0.995,
+   "eat_berry": 1.0,
+   "suds_hiccup": 1.0,
+   "think_loop": 0.945,
+   "proud_bubble": 1.0,
+   "sad_droop": 0.999,
+   "nudge_knock": 0.998,
+   "surprised_pop": 0.998,
+   "dance_loop": 0.996,
+   "focus_loop": 1.0,
+   "hide_burrow": 1.0,
+   "hide_dive": 0.999,
+   "peek_loop": 1.0,
+   "peek_side_loop": 1.0,
+   "idle_lookaround": 1.0,
+   "dizzy": 1.0,
+   "sleepy_yawn": 1.0,
+   "play_marble": 1.0,
+   "quiet_call_loop": 1.0,
+   "recolor_wash": 1.0,
+   "idle_stretch": 0.999,
+   "idle_wave": 1.0,
+   "idle_sneeze": 0.998,
+   "idle_peek": 1.0,
+   "idle_hop": 0.997,
+   "idle_hum": 1.0,
+   "idle_trip": 1.0,
+   "idle_balance": 1.0,
+   "idle_slow_blink": 1.0,
+   "idle_check_time": 1.0,
+   "come_back_tada": 0.999,
+   "film_poke": 1.0,
+   "speck_catch": 1.0,
+   "antenna_propeller": 0.997,
+   "freckle_piano": 1.0,
+   "melt_puddle": 0.987,
+   "jiggle_startle": 1.0
+  },
+  "nub_tip_depth_max_m": {
+   "idle_breathe": 0.0,
+   "walk_waddle": 0.0,
+   "roll_loop": 0.0,
+   "sleep_enter": 0.0,
+   "sleep_loop": 0.0,
+   "pet_loop": 0.0,
+   "grabbed_kick": 0.0,
+   "grabbed_dangle": 0.0,
+   "fall_tumble": 0.0,
+   "land_bounce": 0.0,
+   "cling_wall_loop": 0.0,
+   "wall_hop_down": 0.0,
+   "hang_top_loop": 0.0,
+   "hang_snap_drop": 0.0,
+   "chase_hoop_jump": 0.0006,
+   "eat_berry": 0.0005,
+   "suds_hiccup": 0.0,
+   "think_loop": 0.0,
+   "proud_bubble": 0.0,
+   "sad_droop": 0.0,
+   "nudge_knock": 0.0,
+   "surprised_pop": 0.0,
+   "dance_loop": 0.0003,
+   "focus_loop": 0.0,
+   "hide_burrow": 0.0,
+   "hide_dive": 0.0,
+   "peek_loop": 0.0,
+   "peek_side_loop": 0.0,
+   "idle_lookaround": 0.0,
+   "dizzy": 0.0,
+   "sleepy_yawn": 0.0,
+   "play_marble": 0.0,
+   "quiet_call_loop": 0.0,
+   "recolor_wash": 0.0,
+   "idle_stretch": 0.0,
+   "idle_wave": 0.0,
+   "idle_sneeze": 0.0,
+   "idle_peek": 0.0,
+   "idle_hop": 0.0009,
+   "idle_hum": 0.0,
+   "idle_trip": 0.0,
+   "idle_balance": 0.0,
+   "idle_slow_blink": 0.0,
+   "idle_check_time": 0.0,
+   "come_back_tada": 0.0,
+   "film_poke": 0.0,
+   "speck_catch": 0.0,
+   "antenna_propeller": 0.0,
+   "freckle_piano": 0.0017,
+   "melt_puddle": 0.0,
+   "jiggle_startle": 0.0
+  },
+  "planted_foot_skate_max_m": {
+   "idle_breathe": 0.0,
+   "sleep_enter": 0.0038,
+   "sleep_loop": 0.0002,
+   "pet_loop": 0.0005,
+   "land_bounce": 0.0,
+   "chase_hoop_jump": 0.0011,
+   "eat_berry": 0.0002,
+   "suds_hiccup": 0.0,
+   "think_loop": 0.0,
+   "proud_bubble": 0.0,
+   "sad_droop": 0.0004,
+   "nudge_knock": 0.0011,
+   "surprised_pop": 0.0,
+   "dance_loop": 0.0042,
+   "focus_loop": 0.0001,
+   "peek_loop": 0.0,
+   "idle_lookaround": 0.0,
+   "dizzy": 0.0,
+   "sleepy_yawn": 0.0001,
+   "play_marble": 0.0009,
+   "quiet_call_loop": 0.0,
+   "recolor_wash": 0.0,
+   "idle_stretch": 0.0003,
+   "idle_wave": 0.0002,
+   "idle_sneeze": 0.0005,
+   "idle_peek": 0.0005,
+   "idle_hop": 0.0006,
+   "idle_hum": 0.0002,
+   "idle_trip": 0.0031,
+   "idle_balance": 0.0012,
+   "idle_slow_blink": 0.0,
+   "idle_check_time": 0.0,
+   "come_back_tada": 0.0002,
+   "film_poke": 0.0011,
+   "speck_catch": 0.0006,
+   "antenna_propeller": 0.0033,
+   "freckle_piano": 0.0006,
+   "melt_puddle": 0.0009,
+   "jiggle_startle": 0.0008
+  },
+  "lowest_point_m": {
+   "idle_breathe": 0.003,
+   "walk_waddle": 0.0014,
+   "sleep_enter": -0.0005,
+   "sleep_loop": 0.0033,
+   "pet_loop": -0.0005,
+   "land_bounce": 0.003,
+   "chase_hoop_jump": 0.0024,
+   "eat_berry": 0.0028,
+   "suds_hiccup": 0.003,
+   "think_loop": 0.0024,
+   "proud_bubble": 0.003,
+   "sad_droop": 0.0027,
+   "nudge_knock": 0.0023,
+   "surprised_pop": 0.003,
+   "dance_loop": 0.0003,
+   "focus_loop": 0.0033,
+   "peek_loop": 0.003,
+   "idle_lookaround": 0.003,
+   "dizzy": 0.003,
+   "sleepy_yawn": 0.0029,
+   "play_marble": 0.0025,
+   "quiet_call_loop": 0.0033,
+   "recolor_wash": 0.003,
+   "idle_stretch": 0.0026,
+   "idle_wave": 0.0028,
+   "idle_sneeze": 0.0026,
+   "idle_peek": 0.0026,
+   "idle_hop": 0.003,
+   "idle_hum": 0.0029,
+   "idle_trip": 0.002,
+   "idle_balance": 0.0016,
+   "idle_slow_blink": 0.003,
+   "idle_check_time": 0.003,
+   "come_back_tada": 0.0029,
+   "film_poke": 0.0026,
+   "speck_catch": 0.0025,
+   "antenna_propeller": 0.0029,
+   "freckle_piano": 0.0025,
+   "melt_puddle": 0.0027,
+   "jiggle_startle": 0.0026
+  },
+  "summary": {
+   "loop_facing_min": 0.945,
+   "nub_tip_depth_max_m": 0.0017,
+   "planted_foot_skate_max_m": 0.0042,
+   "lowest_point_m": -0.0005,
+   "limits": {
+    "loop_facing": 0.9,
+    "loop_facing_per_clip": {
+     "think_loop": 0.94
+    },
+    "nub_tip_depth": 0.002,
+    "skate": 0.005,
+    "floor": -0.001
+   }
+  }
+ },
+ "reimport": {
+  "bones": 31,
+  "sockets": 9,
+  "actions": 51,
+  "materials": 7
+ },
+ "weights": {
+  "jelly_body": {
+   "max_sum_error": 4.842877388000488e-08,
+   "max_influences": 4
+  },
+  "jelly_eye_L": {
+   "max_sum_error": 0.0,
+   "max_influences": 1
+  },
+  "jelly_eye_R": {
+   "max_sum_error": 0.0,
+   "max_influences": 1
+  },
+  "jelly_feet": {
+   "max_sum_error": 2.9802322387695312e-08,
+   "max_influences": 2
+  },
+  "jelly_nubs": {
+   "max_sum_error": 2.9802322387695312e-08,
+   "max_influences": 2
+  },
+  "jelly_antenna_stem": {
+   "max_sum_error": 2.9802322387695312e-08,
+   "max_influences": 2
+  },
+  "jelly_antenna_loop": {
+   "max_sum_error": 0.0,
+   "max_influences": 1
+  },
+  "jelly_film": {
+   "max_sum_error": 2.9802322387695312e-08,
+   "max_influences": 2
+  }
+ }
+}

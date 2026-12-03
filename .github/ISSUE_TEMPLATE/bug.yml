@@ -1,0 +1,49 @@
+name: Bug report
+description: Something Wibble does wrong, or does not do.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what the wibble did instead.
+      placeholder: |
+        I threw the jelly at the left edge of my second display, and it fell through the bottom of the screen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+      description: The steps, if you know them. "Once, I don't know how" is fine too.
+      placeholder: |
+        1. ...
+        2. ...
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Your wibble
+      options:
+        - Jelly
+        - Caillou
+        - Tiggy
+        - Melow
+        - Sprig
+        - Not about the creature
+  - type: textarea
+    id: report
+    attributes:
+      label: The report
+      description: |
+        Right-click the wibble, **Report a problem…**, then **Copy the report**, and paste it here.
+        It has your versions and the last lines of the log, with no name, no file and no key. Read it first.
+      render: text
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: A screenshot or a screen recording helps a lot when something moves wrong.
+  - type: markdown
+    attributes:
+      value: |
+        Something that sends anything off your Mac, shows a key, or runs without your yes is a security problem: please write to hello@wibble.pet instead ([SECURITY.md](https://github.com/AThevon/wibble/blob/main/SECURITY.md)).

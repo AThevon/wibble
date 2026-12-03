@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A security problem
+    url: https://github.com/AThevon/wibble/blob/main/SECURITY.md
+    about: Please do not open a public issue. Write to hello@wibble.pet.
+  - name: Anything else
+    url: https://wibble.pet
+    about: A question, a word, press - write to hello@wibble.pet.

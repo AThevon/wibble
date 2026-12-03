@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template: scripts/bundle.sh fills __VERSION__, __BUILD__ and __COMMIT__.
+     SUPublicEDKey: the public half of Wibble's own update key, which
+     `generate_keys --account wibble` prints (docs/releasing.md). -->
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>Wibble</string>
+	<key>CFBundleDisplayName</key>
+	<string>Wibble</string>
+	<key>CFBundleIdentifier</key>
+	<string>pet.wibble.app</string>
+	<key>CFBundleExecutable</key>
+	<string>wibble</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleShortVersionString</key>
+	<string>__VERSION__</string>
+	<key>CFBundleVersion</key>
+	<string>__BUILD__</string>
+	<key>WibbleCommit</key>
+	<string>__COMMIT__</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>fr</string>
+	</array>
+	<key>LSUIElement</key>
+	<true/>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSArchitecturePriority</key>
+	<array>
+		<string>arm64</string>
+	</array>
+	<key>NSSupportsAutomaticGraphicsSwitching</key>
+	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Wibble asks Music the tempo of the song playing, so it can dance in time. It only asks when "Ask Music the tempo" is on in its settings.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Wibble shows your next event on a card, and looks up at you a few minutes before it starts. It only looks when Agenda is turned on in its settings, and nothing leaves your Mac.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Wibble shows what is due on a card, and ticks a reminder off when you press Done. It only looks when Reminders is turned on in its settings, and nothing leaves your Mac.</string>
+	<key>SUFeedURL</key>
+	<string>https://wibble.pet/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>ImAqu3iIzrhRGZjIXDPiLr7LjKa/LWkkMORRtPAxfsk=</string>
+	<key>SUEnableSystemProfiling</key>
+	<false/>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 Adrien Thevon</string>
+</dict>
+</plist>

@@ -1,0 +1,915 @@
+{
+ "glb": {
+  "joints": 46,
+  "sockets": 15,
+  "animations": 91,
+  "durations_ok": true,
+  "loop_seam_max": 0.0,
+  "enum_channels_integral": true,
+  "hold_ok": true,
+  "height": 0.8565,
+  "materials": [
+   "M_body",
+   "M_bud",
+   "M_eye_L",
+   "M_eye_R",
+   "M_feet",
+   "M_leaf",
+   "M_petal",
+   "M_soil",
+   "M_stem"
+  ],
+  "morph_targets": 0,
+  "size_bytes": 15173316
+ },
+ "ctrl_round_trip": {
+  "ctrl_gaze": [
+   0.37,
+   -0.52,
+   0.11
+  ],
+  "ctrl_lid_L": [
+   0.8,
+   0.25,
+   3.0
+  ],
+  "ctrl_lid_R": [
+   0.15,
+   0.6,
+   5.0
+  ],
+  "ctrl_mouth": [
+   7.0,
+   0.7,
+   -0.35
+  ],
+  "ctrl_fx": [
+   0.9,
+   0.75,
+   0.6
+  ],
+  "ctrl_bloom": [
+   0.8,
+   0.45,
+   0.0
+  ],
+  "ctrl_light": [
+   -0.7,
+   0.4,
+   1.0
+  ],
+  "max_error": 1.1920928955078125e-07
+ },
+ "readability": {
+  "leaf_luminance": 0.4025,
+  "pot_luminance": 0.1006,
+  "leaf_pot_contrast": 3.0,
+  "plant_px_over_pot_64": 218,
+  "arm_px_beside_body_64": 11
+ },
+ "motion": {
+  "cog_scale_range": {
+   "idle_breathe": [
+    0.9931,
+    1.014
+   ],
+   "idle_lookaround": [
+    1.0,
+    1.0
+   ],
+   "roll_loop": [
+    0.98,
+    1.0102
+   ],
+   "dizzy": [
+    0.97,
+    1.0203
+   ],
+   "sleep_enter": [
+    0.95,
+    1.026
+   ],
+   "sleep_loop": [
+    0.99,
+    1.02
+   ],
+   "sleepy_yawn": [
+    0.97,
+    1.04
+   ],
+   "pet_loop": [
+    0.9829,
+    1.035
+   ],
+   "grabbed_kick": [
+    0.9759,
+    1.05
+   ],
+   "grabbed_dangle": [
+    1.0,
+    1.0
+   ],
+   "fall_tumble": [
+    0.9853,
+    1.03
+   ],
+   "land_bounce": [
+    0.935,
+    1.04
+   ],
+   "cling_wall_loop": [
+    1.0,
+    1.0
+   ],
+   "wall_hop_down": [
+    0.94,
+    1.05
+   ],
+   "hang_top_loop": [
+    1.0,
+    1.0
+   ],
+   "hang_snap_drop": [
+    0.9759,
+    1.05
+   ],
+   "chase_hoop_jump": [
+    0.94,
+    1.06
+   ],
+   "eat_berry": [
+    0.9853,
+    1.03
+   ],
+   "play_marble": [
+    0.97,
+    1.02
+   ],
+   "suds_hiccup": [
+    0.9759,
+    1.05
+   ],
+   "think_loop": [
+    1.0,
+    1.0
+   ],
+   "proud_bubble": [
+    0.96,
+    1.05
+   ],
+   "sad_droop": [
+    0.97,
+    1.0153
+   ],
+   "nudge_knock": [
+    1.0,
+    1.0
+   ],
+   "surprised_pop": [
+    0.95,
+    1.06
+   ],
+   "dance_loop": [
+    0.935,
+    1.05
+   ],
+   "quiet_call_loop": [
+    0.995,
+    1.01
+   ],
+   "focus_loop": [
+    0.996,
+    1.008
+   ],
+   "recolor_wash": [
+    1.0,
+    1.0
+   ],
+   "idle_stretch": [
+    0.95,
+    1.065
+   ],
+   "idle_wave": [
+    0.99,
+    1.02
+   ],
+   "idle_sneeze": [
+    0.93,
+    1.04
+   ],
+   "idle_peek": [
+    0.9853,
+    1.03
+   ],
+   "idle_hop": [
+    0.93,
+    1.06
+   ],
+   "idle_hum": [
+    1.0,
+    1.0
+   ],
+   "idle_trip": [
+    1.0,
+    1.0
+   ],
+   "idle_balance": [
+    1.0,
+    1.0
+   ],
+   "idle_slow_blink": [
+    0.9941,
+    1.012
+   ],
+   "idle_check_time": [
+    1.0,
+    1.0
+   ],
+   "come_back_tada": [
+    0.95,
+    1.05
+   ],
+   "hide_burrow": [
+    0.94,
+    1.05
+   ],
+   "hide_dive": [
+    0.94,
+    1.05
+   ],
+   "peek_loop": [
+    1.0,
+    1.0
+   ],
+   "peek_side_loop": [
+    1.0,
+    1.0
+   ],
+   "walk_waddle": [
+    0.988,
+    1.0061
+   ],
+   "walk_start": [
+    0.955,
+    1.035
+   ],
+   "jog": [
+    0.9568,
+    1.0287
+   ],
+   "walk_stop": [
+    0.9549,
+    1.0233
+   ],
+   "walk_turn": [
+    0.9838,
+    1.02
+   ],
+   "fall_brace": [
+    0.9806,
+    1.04
+   ],
+   "wake_up": [
+    0.95,
+    1.05
+   ],
+   "watch_glance": [
+    0.9782,
+    1.045
+   ],
+   "puff_notice": [
+    0.96,
+    1.05
+   ],
+   "puff_blow": [
+    0.96,
+    1.03
+   ],
+   "puff_toss_catch": [
+    0.96,
+    1.04
+   ],
+   "puff_sneeze": [
+    0.93,
+    1.04
+   ],
+   "puff_flick": [
+    0.97,
+    1.04
+   ],
+   "puff_done": [
+    0.98,
+    1.035
+   ],
+   "can_notice": [
+    0.9806,
+    1.04
+   ],
+   "can_water": [
+    1.0,
+    1.0
+   ],
+   "can_drink": [
+    0.9829,
+    1.035
+   ],
+   "can_shower": [
+    1.0,
+    1.0
+   ],
+   "can_done": [
+    1.0,
+    1.0
+   ],
+   "bask_loop": [
+    0.9911,
+    1.018
+   ],
+   "lean_to_light": [
+    0.9853,
+    1.03
+   ],
+   "bloom": [
+    0.96,
+    1.06
+   ],
+   "droop": [
+    0.97,
+    1.02
+   ],
+   "perk_up": [
+    0.97,
+    1.06
+   ],
+   "morning_stretch": [
+    0.9759,
+    1.05
+   ],
+   "pollen_sneeze": [
+    0.93,
+    1.04
+   ],
+   "leaf_shake": [
+    0.97,
+    1.03
+   ],
+   "leaf_wave": [
+    1.0,
+    1.0
+   ],
+   "hug_rim": [
+    0.975,
+    1.0127
+   ],
+   "parachute_fall": [
+    0.9877,
+    1.025
+   ],
+   "plop_land": [
+    0.93,
+    1.05
+   ],
+   "sleep_fold": [
+    0.9877,
+    1.025
+   ],
+   "leaf_count": [
+    0.9853,
+    1.03
+   ],
+   "breeze_sway": [
+    0.95,
+    1.05
+   ],
+   "ladybug_peek": [
+    1.0,
+    1.0
+   ],
+   "sun_soak": [
+    0.9812,
+    1.0385
+   ],
+   "bloom_show": [
+    0.95,
+    1.05
+   ],
+   "remark_leaf": [
+    1.0,
+    1.0
+   ],
+   "leaf_high_five": [
+    0.965,
+    1.045
+   ],
+   "sun_hop": [
+    0.93,
+    1.07
+   ],
+   "stem_twirl": [
+    0.9853,
+    1.03
+   ],
+   "leaf_flop": [
+    0.955,
+    1.05
+   ],
+   "soil_check": [
+    0.975,
+    1.025
+   ],
+   "leaf_fan": [
+    0.975,
+    1.02
+   ],
+   "bud_sniff": [
+    0.975,
+    1.0484
+   ],
+   "root_wiggle": [
+    0.935,
+    1.06
+   ],
+   "leaf_polish": [
+    0.98,
+    1.025
+   ]
+  },
+  "planted_foot_skate_max_m": {
+   "idle_breathe": 0.0002,
+   "sleepy_yawn": 0.0005,
+   "sad_droop": 0.0007,
+   "quiet_call_loop": 0.0002,
+   "focus_loop": 0.0005,
+   "idle_slow_blink": 0.0002,
+   "idle_check_time": 0.0,
+   "puff_flick": 0.0007,
+   "leaf_count": 0.0004,
+   "ladybug_peek": 0.0,
+   "remark_leaf": 0.0,
+   "stem_twirl": 0.0004,
+   "leaf_flop": 0.0007,
+   "soil_check": 0.0004,
+   "leaf_fan": 0.0004,
+   "bud_sniff": 0.0006,
+   "root_wiggle": 0.0011,
+   "leaf_polish": 0.0003
+  },
+  "lowest_point_m": {
+   "idle_breathe": 0.003,
+   "idle_lookaround": 0.003,
+   "dizzy": 0.0029,
+   "sleep_enter": 0.0018,
+   "sleep_loop": 0.0021,
+   "sleepy_yawn": 0.0029,
+   "pet_loop": 0.0029,
+   "land_bounce": 0.0026,
+   "chase_hoop_jump": 0.0022,
+   "eat_berry": 0.0029,
+   "play_marble": 0.0028,
+   "suds_hiccup": 0.0028,
+   "think_loop": 0.003,
+   "proud_bubble": 0.0028,
+   "sad_droop": 0.0028,
+   "nudge_knock": 0.003,
+   "surprised_pop": 0.0028,
+   "dance_loop": -0.0014,
+   "quiet_call_loop": 0.003,
+   "focus_loop": 0.003,
+   "recolor_wash": 0.003,
+   "idle_stretch": 0.0027,
+   "idle_wave": 0.0029,
+   "idle_sneeze": 0.0022,
+   "idle_peek": 0.0029,
+   "idle_hop": 0.0027,
+   "idle_hum": 0.0006,
+   "idle_trip": 0.003,
+   "idle_balance": 0.0023,
+   "idle_slow_blink": 0.003,
+   "idle_check_time": 0.003,
+   "come_back_tada": 0.0028,
+   "walk_waddle": 0.0029,
+   "walk_start": 0.0027,
+   "jog": 0.0024,
+   "walk_stop": 0.0027,
+   "walk_turn": 0.0029,
+   "wake_up": -0.0014,
+   "watch_glance": 0.0029,
+   "puff_notice": 0.0028,
+   "puff_blow": 0.0027,
+   "puff_toss_catch": 0.0026,
+   "puff_sneeze": 0.0024,
+   "puff_flick": 0.0028,
+   "puff_done": 0.0029,
+   "can_notice": 0.003,
+   "can_water": 0.003,
+   "can_drink": 0.0029,
+   "can_shower": 0.003,
+   "can_done": 0.003,
+   "bask_loop": 0.0029,
+   "lean_to_light": 0.0029,
+   "bloom": 0.003,
+   "droop": 0.0028,
+   "perk_up": 0.0028,
+   "morning_stretch": 0.0029,
+   "pollen_sneeze": 0.0024,
+   "leaf_shake": 0.0029,
+   "leaf_wave": 0.003,
+   "plop_land": 0.0025,
+   "sleep_fold": 0.0021,
+   "leaf_count": 0.0029,
+   "breeze_sway": 0.0001,
+   "ladybug_peek": 0.003,
+   "sun_soak": 0.003,
+   "bloom_show": 0.0028,
+   "remark_leaf": 0.003,
+   "leaf_high_five": 0.003,
+   "sun_hop": 0.0027,
+   "stem_twirl": 0.0029,
+   "leaf_flop": 0.0028,
+   "soil_check": 0.0029,
+   "leaf_fan": 0.0029,
+   "bud_sniff": 0.0029,
+   "root_wiggle": 0.0021,
+   "leaf_polish": 0.0029
+  },
+  "hand_depth_max_m": {
+   "idle_breathe": 0.0,
+   "idle_lookaround": 0.0,
+   "roll_loop": 0.0196,
+   "dizzy": 0.0,
+   "sleep_enter": 0.0217,
+   "sleep_loop": 0.0216,
+   "sleepy_yawn": 0.0187,
+   "pet_loop": 0.0,
+   "grabbed_kick": 0.0151,
+   "grabbed_dangle": 0.0135,
+   "fall_tumble": 0.0,
+   "land_bounce": 0.0,
+   "cling_wall_loop": 0.0196,
+   "wall_hop_down": 0.0189,
+   "hang_top_loop": 0.0,
+   "hang_snap_drop": 0.0,
+   "chase_hoop_jump": 0.0,
+   "eat_berry": 0.0,
+   "play_marble": 0.0,
+   "suds_hiccup": 0.0,
+   "think_loop": 0.0146,
+   "proud_bubble": 0.0,
+   "sad_droop": 0.0,
+   "nudge_knock": 0.0,
+   "surprised_pop": 0.0,
+   "dance_loop": 0.0245,
+   "quiet_call_loop": 0.0062,
+   "focus_loop": 0.0,
+   "recolor_wash": 0.0,
+   "idle_stretch": 0.0224,
+   "idle_wave": 0.0,
+   "idle_sneeze": 0.0,
+   "idle_peek": 0.0185,
+   "idle_hop": 0.0,
+   "idle_hum": 0.0,
+   "idle_trip": 0.0,
+   "idle_balance": 0.0226,
+   "idle_slow_blink": 0.0,
+   "idle_check_time": 0.0173,
+   "come_back_tada": 0.0,
+   "hide_burrow": 0.0155,
+   "hide_dive": 0.017,
+   "peek_loop": 0.0056,
+   "peek_side_loop": 0.0,
+   "walk_waddle": 0.0,
+   "walk_start": 0.0,
+   "jog": 0.0179,
+   "walk_stop": 0.0,
+   "walk_turn": 0.0,
+   "fall_brace": 0.0,
+   "wake_up": 0.0229,
+   "watch_glance": 0.0184,
+   "puff_notice": 0.0183,
+   "puff_blow": 0.0,
+   "puff_toss_catch": 0.0217,
+   "puff_sneeze": 0.0225,
+   "puff_flick": 0.0185,
+   "puff_done": 0.0187,
+   "can_notice": 0.0179,
+   "can_water": 0.0119,
+   "can_drink": 0.0121,
+   "can_shower": 0.0119,
+   "can_done": 0.0273,
+   "bask_loop": 0.0018,
+   "lean_to_light": 0.0016,
+   "bloom": 0.0002,
+   "droop": 0.0,
+   "perk_up": 0.0,
+   "morning_stretch": 0.0196,
+   "pollen_sneeze": 0.0229,
+   "leaf_shake": 0.0,
+   "leaf_wave": 0.0,
+   "hug_rim": 0.0235,
+   "parachute_fall": 0.0,
+   "plop_land": 0.0264,
+   "sleep_fold": 0.0217,
+   "leaf_count": 0.0,
+   "breeze_sway": 0.0,
+   "ladybug_peek": 0.0212,
+   "sun_soak": 0.0,
+   "bloom_show": 0.018,
+   "remark_leaf": 0.0,
+   "leaf_high_five": 0.0,
+   "sun_hop": 0.0211,
+   "stem_twirl": 0.0201,
+   "leaf_flop": 0.0144,
+   "soil_check": 0.0217,
+   "leaf_fan": 0.0,
+   "bud_sniff": 0.0206,
+   "root_wiggle": 0.0,
+   "leaf_polish": 0.0108
+  },
+  "leaf_depth_max_m": {
+   "idle_breathe": 0.0,
+   "idle_lookaround": 0.0,
+   "roll_loop": 0.0,
+   "dizzy": 0.0,
+   "sleep_enter": 0.0,
+   "sleep_loop": 0.0,
+   "sleepy_yawn": 0.0,
+   "pet_loop": 0.0,
+   "grabbed_kick": 0.0,
+   "grabbed_dangle": 0.0,
+   "fall_tumble": 0.0,
+   "land_bounce": 0.0,
+   "cling_wall_loop": 0.0,
+   "wall_hop_down": 0.0,
+   "hang_top_loop": 0.0,
+   "hang_snap_drop": 0.0,
+   "chase_hoop_jump": 0.0,
+   "eat_berry": 0.0,
+   "play_marble": 0.0,
+   "suds_hiccup": 0.0,
+   "think_loop": 0.0,
+   "proud_bubble": 0.0,
+   "sad_droop": 0.0,
+   "nudge_knock": 0.0,
+   "surprised_pop": 0.0,
+   "dance_loop": 0.0,
+   "quiet_call_loop": 0.0,
+   "focus_loop": 0.0,
+   "recolor_wash": 0.0,
+   "idle_stretch": 0.0,
+   "idle_wave": 0.0,
+   "idle_sneeze": 0.0,
+   "idle_peek": 0.0,
+   "idle_hop": 0.0,
+   "idle_hum": 0.0,
+   "idle_trip": 0.0,
+   "idle_balance": 0.0,
+   "idle_slow_blink": 0.0,
+   "idle_check_time": 0.0,
+   "come_back_tada": 0.0,
+   "hide_burrow": 0.0,
+   "hide_dive": 0.0,
+   "peek_loop": 0.0,
+   "peek_side_loop": 0.0,
+   "walk_waddle": 0.0,
+   "walk_start": 0.0,
+   "jog": 0.0,
+   "walk_stop": 0.0,
+   "walk_turn": 0.0,
+   "fall_brace": 0.0,
+   "wake_up": 0.0,
+   "watch_glance": 0.0,
+   "puff_notice": 0.0,
+   "puff_blow": 0.0,
+   "puff_toss_catch": 0.0,
+   "puff_sneeze": 0.0,
+   "puff_flick": 0.0,
+   "puff_done": 0.0,
+   "can_notice": 0.0,
+   "can_water": 0.0,
+   "can_drink": 0.0,
+   "can_shower": 0.0,
+   "can_done": 0.0,
+   "bask_loop": 0.0,
+   "lean_to_light": 0.0,
+   "bloom": 0.0,
+   "droop": 0.0,
+   "perk_up": 0.0,
+   "morning_stretch": 0.0,
+   "pollen_sneeze": 0.0,
+   "leaf_shake": 0.0,
+   "leaf_wave": 0.0,
+   "hug_rim": 0.0,
+   "parachute_fall": 0.0,
+   "plop_land": 0.0,
+   "sleep_fold": 0.0,
+   "leaf_count": 0.0,
+   "breeze_sway": 0.0,
+   "ladybug_peek": 0.0,
+   "sun_soak": 0.0,
+   "bloom_show": 0.0,
+   "remark_leaf": 0.0,
+   "leaf_high_five": 0.0003,
+   "sun_hop": 0.0,
+   "stem_twirl": 0.0,
+   "leaf_flop": 0.0,
+   "soil_check": 0.0,
+   "leaf_fan": 0.0,
+   "bud_sniff": 0.0,
+   "root_wiggle": 0.0,
+   "leaf_polish": 0.0
+  },
+  "reach_m": {
+   "idle_breathe": 0.3672,
+   "idle_lookaround": 0.3652,
+   "roll_loop": 0.3213,
+   "dizzy": 0.3811,
+   "sleep_enter": 0.3638,
+   "sleep_loop": 0.321,
+   "sleepy_yawn": 0.3719,
+   "pet_loop": 0.3668,
+   "grabbed_kick": 0.397,
+   "grabbed_dangle": 0.2896,
+   "fall_tumble": 0.3739,
+   "land_bounce": 0.4088,
+   "cling_wall_loop": 0.3663,
+   "wall_hop_down": 0.3785,
+   "hang_top_loop": 0.3315,
+   "hang_snap_drop": 0.3471,
+   "chase_hoop_jump": 0.4422,
+   "eat_berry": 0.4484,
+   "play_marble": 0.4127,
+   "suds_hiccup": 0.3663,
+   "think_loop": 0.3638,
+   "proud_bubble": 0.4088,
+   "sad_droop": 0.3638,
+   "nudge_knock": 0.3669,
+   "surprised_pop": 0.4083,
+   "dance_loop": 0.4992,
+   "quiet_call_loop": 0.3647,
+   "focus_loop": 0.3463,
+   "recolor_wash": 0.3663,
+   "idle_stretch": 0.3857,
+   "idle_wave": 0.3675,
+   "idle_sneeze": 0.401,
+   "idle_peek": 0.3652,
+   "idle_hop": 0.4148,
+   "idle_hum": 0.3652,
+   "idle_trip": 0.4102,
+   "idle_balance": 0.3902,
+   "idle_slow_blink": 0.3638,
+   "idle_check_time": 0.3639,
+   "come_back_tada": 0.4485,
+   "hide_burrow": 0.3671,
+   "hide_dive": 0.4335,
+   "peek_loop": 0.2948,
+   "peek_side_loop": 0.5306,
+   "walk_waddle": 0.3842,
+   "walk_start": 0.3867,
+   "jog": 0.3341,
+   "walk_stop": 0.3795,
+   "walk_turn": 0.3896,
+   "fall_brace": 0.3718,
+   "wake_up": 0.3775,
+   "watch_glance": 0.3842,
+   "puff_notice": 0.3664,
+   "puff_blow": 0.4139,
+   "puff_toss_catch": 0.4425,
+   "puff_sneeze": 0.3784,
+   "puff_flick": 0.3638,
+   "puff_done": 0.3663,
+   "can_notice": 0.3639,
+   "can_water": 0.4422,
+   "can_drink": 0.4415,
+   "can_shower": 0.4415,
+   "can_done": 0.3679,
+   "bask_loop": 0.3332,
+   "lean_to_light": 0.382,
+   "bloom": 0.4156,
+   "droop": 0.3638,
+   "perk_up": 0.4248,
+   "morning_stretch": 0.386,
+   "pollen_sneeze": 0.3787,
+   "leaf_shake": 0.3697,
+   "leaf_wave": 0.364,
+   "hug_rim": 0.2904,
+   "parachute_fall": 0.3303,
+   "plop_land": 0.4137,
+   "sleep_fold": 0.3246,
+   "leaf_count": 0.3699,
+   "breeze_sway": 0.3999,
+   "ladybug_peek": 0.3648,
+   "sun_soak": 0.3669,
+   "bloom_show": 0.3696,
+   "remark_leaf": 0.3638,
+   "leaf_high_five": 0.3861,
+   "sun_hop": 0.3814,
+   "stem_twirl": 0.3666,
+   "leaf_flop": 0.372,
+   "soil_check": 0.3638,
+   "leaf_fan": 0.3685,
+   "bud_sniff": 0.4333,
+   "root_wiggle": 0.3862,
+   "leaf_polish": 0.3685
+  },
+  "summary": {
+   "cog_scale": [
+    0.93,
+    1.07
+   ],
+   "planted_foot_skate_max_m": 0.0011,
+   "lowest_point_m": -0.0014,
+   "hand_depth_max_m": 0.0273,
+   "leaf_depth_max_m": 0.0003,
+   "reach_max_m": 0.4992,
+   "limits": {
+    "cog_scale": [
+     0.93,
+     1.07
+    ],
+    "skate": 0.005,
+    "floor": -0.004,
+    "hand_depth": 0.028,
+    "leaf_depth": 0.002,
+    "reach": 0.56
+   }
+  }
+ },
+ "light": {
+  "leaf_depth_max_m": 0.0,
+  "frames": 31,
+  "grid": {
+   "dx": [
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0
+   ],
+   "dy": [
+    0.15,
+    0.35,
+    0.7,
+    1.0
+   ],
+   "droop": [
+    0.0,
+    0.6,
+    0.8
+   ]
+  },
+  "worst": null,
+  "depth_by_light": {}
+ },
+ "reimport": {
+  "bones": 46,
+  "sockets": 15,
+  "actions": 91,
+  "materials": 9
+ },
+ "weights": {
+  "sprig_body": {
+   "max_sum_error": 2.9802322387695312e-08,
+   "max_influences": 2
+  },
+  "sprig_soil": {
+   "max_sum_error": 0.0,
+   "max_influences": 1
+  },
+  "sprig_eye_L": {
+   "max_sum_error": 0.0,
+   "max_influences": 1
+  },
+  "sprig_eye_R": {
+   "max_sum_error": 0.0,
+   "max_influences": 1
+  },
+  "sprig_stem": {
+   "max_sum_error": 2.9802322387695312e-08,
+   "max_influences": 2
+  },
+  "sprig_leaves": {
+   "max_sum_error": 2.9802322387695312e-08,
+   "max_influences": 2
+  },
+  "sprig_bud": {
+   "max_sum_error": 0.0,
+   "max_influences": 1
+  },
+  "sprig_petals": {
+   "max_sum_error": 0.0,
+   "max_influences": 1
+  },
+  "sprig_arms": {
+   "max_sum_error": 2.9802322387695312e-08,
+   "max_influences": 2
+  },
+  "sprig_hands": {
+   "max_sum_error": 0.0,
+   "max_influences": 1
+  },
+  "sprig_legs": {
+   "max_sum_error": 2.9802322387695312e-08,
+   "max_influences": 2
+  }
+ }
+}

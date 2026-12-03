@@ -1,0 +1,283 @@
+{
+ "about": "Caillou's own play with its pebble and its crystal shards (docs/caillou.md, Its play), written by tools/blender/build_caillou.py",
+ "toys": {
+  "pebble": {
+   "notice": {
+    "name": "sees a little stone like itself, a shy wave",
+    "clip": "pebble_notice"
+   },
+   "approach": {
+    "stand_m": 0.4,
+    "face": "toward"
+   },
+   "acts": [
+    {
+     "name": "a shy poke",
+     "clip": "pebble_poke",
+     "cues": [
+      {
+       "frame": 25,
+       "release_m_s": [
+        0.5,
+        0.0
+       ],
+       "at_m": [
+        0.4,
+        0.056,
+        -0.0
+       ]
+      }
+     ],
+     "weight": 2.0,
+     "repeat": [
+      1,
+      1
+     ],
+     "needs": "free"
+    },
+    {
+     "name": "a careful roll",
+     "clip": "pebble_roll",
+     "cues": [
+      {
+       "frame": 41,
+       "release_m_s": [
+        0.9,
+        0.0
+       ],
+       "at_m": [
+        0.4,
+        0.056,
+        -0.0
+       ]
+      }
+     ],
+     "weight": 2.0,
+     "repeat": [
+      1,
+      1
+     ],
+     "needs": "free"
+    },
+    {
+     "name": "polished",
+     "clip": "pebble_polish",
+     "cues": [
+      {
+       "frame": 20,
+       "hold": "socket_palm_L",
+       "offset_m": [
+        -0.0171,
+        -0.0743,
+        0.0284
+       ],
+       "at_m": [
+        0.4,
+        0.056,
+        0.0
+       ]
+      },
+      {
+       "frame": 128,
+       "release_m_s": [
+        0.0,
+        0.0
+       ],
+       "at_m": [
+        0.4,
+        0.056,
+        0.0
+       ]
+      }
+     ],
+     "weight": 1.5,
+     "repeat": [
+      1,
+      1
+     ],
+     "needs": "free"
+    },
+    {
+     "name": "a cuddle",
+     "clip": "pebble_cuddle",
+     "cues": [
+      {
+       "frame": 20,
+       "hold": "socket_palm_L",
+       "offset_m": [
+        -0.017,
+        -0.0742,
+        0.0284
+       ],
+       "at_m": [
+        0.4,
+        0.056,
+        0.0
+       ]
+      },
+      {
+       "frame": 106,
+       "release_m_s": [
+        0.0,
+        0.0
+       ],
+       "at_m": [
+        0.4001,
+        0.056,
+        -0.0
+       ]
+      }
+     ],
+     "weight": 1.5,
+     "repeat": [
+      1,
+      1
+     ],
+     "needs": "free"
+    }
+   ],
+   "rounds": [
+    3,
+    4
+   ],
+   "finish": {
+    "name": "a contented sigh, a wave to it",
+    "clip": "pebble_bye"
+   },
+   "give_up": {
+    "name": "a sigh, a scuff of its foot",
+    "clip": "toy_sigh"
+   }
+  },
+  "crystals": {
+   "notice": {
+    "name": "its crystals spring open, a hop of joy",
+    "clip": "shards_notice"
+   },
+   "approach": {
+    "stand_m": 0.36,
+    "face": "toward"
+   },
+   "acts": [
+    {
+     "name": "a shy nibble",
+     "clip": "shard_nibble",
+     "cues": [
+      {
+       "frame": 18,
+       "hold": "socket_palm_L",
+       "offset_m": [
+        -0.04,
+        0.016,
+        0.022
+       ],
+       "at_m": [
+        0.3509,
+        0.0632,
+        0.0541
+       ]
+      },
+      {
+       "frame": 64,
+       "eat": true,
+       "at_m": [
+        0.0306,
+        0.3425,
+        0.3129
+       ]
+      }
+     ],
+     "weight": 2.0,
+     "repeat": [
+      1,
+      1
+     ],
+     "needs": "any"
+    },
+    {
+     "name": "held up to the light",
+     "clip": "shard_light",
+     "cues": [
+      {
+       "frame": 18,
+       "hold": "socket_palm_L",
+       "offset_m": [
+        -0.04,
+        0.016,
+        0.022
+       ],
+       "spin_rad_s": 2.5,
+       "at_m": [
+        0.3509,
+        0.0632,
+        0.0541
+       ]
+      },
+      {
+       "frame": 68,
+       "eat": true,
+       "at_m": [
+        0.0306,
+        0.3563,
+        0.3146
+       ]
+      }
+     ],
+     "weight": 2.0,
+     "repeat": [
+      1,
+      1
+     ],
+     "needs": "any"
+    },
+    {
+     "name": "a secret crunch",
+     "clip": "shard_secret",
+     "cues": [
+      {
+       "frame": 18,
+       "hold": "socket_palm_L",
+       "offset_m": [
+        -0.04,
+        0.016,
+        0.022
+       ],
+       "at_m": [
+        0.3509,
+        0.0632,
+        0.0541
+       ]
+      },
+      {
+       "frame": 64,
+       "eat": true,
+       "at_m": [
+        -0.2249,
+        0.2883,
+        0.2377
+       ]
+      }
+     ],
+     "weight": 1.0,
+     "repeat": [
+      1,
+      1
+     ],
+     "needs": "any"
+    }
+   ],
+   "rounds": [
+    3,
+    3
+   ],
+   "finish": {
+    "name": "a pat of its belly, its geode aglow",
+    "clip": "shards_glow"
+   },
+   "give_up": {
+    "name": "a sigh, a scuff of its foot",
+    "clip": "toy_sigh"
+   }
+  }
+ }
+}

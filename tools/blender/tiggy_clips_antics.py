@@ -1,0 +1,885 @@
+"""Tiggy's antics, its ta-da and its hiding clips: the jelly's names and lengths, acted as a cocky cub."""
+
+from tiggy_clips import (CLOSED, FLAT, HAPPY, LASH, LOW, O, OPEN, OPEN_SMILE, POUT, PROUD, PUFFED, RELAXED,  # noqa: F401
+                         ROAR, SMILE, SPARKLE, SWISH, WIDE, WOBBLY, WRAPPED, YAWN, Clip, arm, arm_to, arms_up, arms,
+                         blink, body, floor_z, sit,
+                         crouch_pose, decay, ear, ear_flick, ears, flex_pose, follow, fx, gaze, hands_on_hips, head,
+                         hop, jump, keen, leg, legs, lids, look, mood, mouth, osc, plant_both, puff, rest_face,
+                         shoulder, smug, squash, squash_track, stand, tail_mood, tail_swish, tail_to, tiptoe, tuck,
+                         whiskers)
+
+
+def idle_stretch():
+    c = Clip("idle_stretch", 75, False, 2, "S B F",
+             "A big stretch up: onto its toes, arms high, a squeaky yawn, the tail straight up and quivering; it "
+             "drops back down and gives itself a good shake from ears to tail (shake)")
+    stand(c)
+    rest_face(c)
+    tail_mood(c, 0, "rest")
+    squash_track(c, [(0, 1.0, "ease"), (8, 0.95, "ease"), (22, 1.10, "ease"), (40, 1.09, "ease"), (46, 0.94, "out"),
+                     (52, 1.0, "ease")])
+    tiptoe(c, 0, 0.0)
+    tiptoe(c, 22, 28.0)
+    tiptoe(c, 40, 28.0)
+    tiptoe(c, 46, 0.0)
+    body(c, 8, lean=4.0)
+    body(c, 22, lean=-8.0)
+    body(c, 40, lean=-6.0)
+    body(c, 46, lean=2.0)
+    body(c, 56, lean=0.0)
+    arms_up(c, 22, curl=20.0, z=0.54, x=0.39)
+    arms_up(c, 40, curl=30.0, z=0.56, x=0.38)
+    arms(c, 47, raise_=-8.0)
+    arms(c, 64, raise_=0.0)
+    head(c, 22, down=-18.0)
+    head(c, 40, down=-16.0)
+    head(c, 48, down=4.0)
+    head(c, 60, down=0.0)
+    osc(c, "cog", "rot", 2, 12.0, 4, f0=52, f1=64, env=decay(52, 12), layer="shake")
+    osc(c, "crown", "rot", 2, 18.0, 4, f0=51, f1=63, env=decay(51, 12), layer="shake")
+    for b in ("cog", "crown"):
+        c.k(b, 0, rot=(0, 0, 0), layer="shake")
+    osc(c, "tail_05", "rot", 2, 10.0, 3, f0=24, f1=40, layer="quiver")
+    c.k("tail_05", 0, rot=(0, 0, 0), layer="quiver")
+    c.k("tail_05", 42, rot=(0, 0, 0), layer="quiver")
+    tail_mood(c, 20, "puffed")
+    tail_mood(c, 44, "puffed")
+    tail_mood(c, 56, "swish")
+    tail_mood(c, 72, "happy")
+    ears(c, 20, "back", k=0.6)
+    ears(c, 44, "up")
+    lids(c, 18, up=1.0, shape=CLOSED, i="const")
+    lids(c, 44, shape=OPEN, up=0.4, i="const")
+    lids(c, 52, shape=CLOSED, up=1.0, i="const")
+    lids(c, 64, shape=OPEN, up=0.15, i="const")
+    mouth(c, 20, shape=ROAR, open_=0.8, i="const")
+    mouth(c, 42, shape=SMILE, open_=0.0, width=0.3, i="const")
+    smug(c, 66)
+    follow(c, tail_gain=1.0, ear_gain=1.4, limb_gain=0.4)
+    return c
+
+
+def idle_wave():
+    c = Clip("idle_wave", 60, False, 2, "L S B F",
+             "Spots you: a cool two-paw-flick salute off its brow, a wink and a click of its tongue, then a cheeky "
+             "wiggle of the paw; the tail flicks hello")
+    stand(c)
+    rest_face(c)
+    tail_mood(c, 0, "rest")
+    look(c, 2, 0.0, 0.1)
+    head(c, 6, tilt=8.0, down=-6.0)
+    arm(c, "L", 0)
+    arm_to(c, "L", 10, (0.12, -0.31, 0.62), root=shoulder(0.06, 0.05, 0.03), curl=-10.0, bend=-30.0, clamp=True)
+    arm_to(c, "L", 16, (0.30, -0.20, 0.62), root=shoulder(0.03, 0.05, 0.0), curl=-20.0, bend=10.0, i="snap",
+           clamp=True)
+    for k, f in enumerate((26, 31, 36, 41)):
+        arm_to(c, "L", f, (0.30, -0.20, 0.56), root=shoulder(0.03, 0.05, 0.0), bend=25.0 if k % 2 else -25.0,
+               curl=-10.0, clamp=True)
+    arm(c, "L", 52, raise_=0.0)
+    body(c, 10, tilt=-4.0, lean=-4.0)
+    body(c, 50, tilt=0.0, lean=0.0)
+    lids(c, 14, side="L", up=0.0, shape=HAPPY, i="const")
+    lids(c, 24, side="L", shape=OPEN, up=0.1, i="const")
+    lids(c, 14, side="R", up=0.15, low=0.05, brow=-6.0, i="const")
+    mouth(c, 14, shape=SMILE, open_=0.0, width=0.9, i="const")
+    mouth(c, 40, shape=OPEN_SMILE, open_=0.3, width=0.6, i="const")
+    mouth(c, 50, shape=SMILE, width=0.4, i="const")
+    tail_mood(c, 12, "happy")
+    tail_swish(c, 14, 46, amp=12.0, period=10)
+    ears(c, 14, "smug")
+    fx(c, 16, glint=0.4)
+    fx(c, 30, glint=0.0)
+    mood(c, 12, mode=SWISH, swish=0.7)
+    follow(c, tail_gain=0.8, ear_gain=0.8, limb_gain=0.0)
+    return c
+
+
+def idle_sneeze():
+    c = Clip("idle_sneeze", 66, False, 2, "S B",
+             "The whiskers twitch, the nose wrinkles, ah... ah..., a tiny kitten sneeze (sneeze) that startles it: it "
+             "jumps off its feet, tail puffed, ears flat, and lands crouched with its claws up, glaring round for "
+             "whoever did that, behind it one way, then the other; nobody; it works it out, a sheepish rub of its "
+             "nose, then chin up, as if it had been on guard all along")
+    stand(c)
+    rest_face(c)
+    tail_mood(c, 0, "rest")
+    # the tickle
+    for f, u in ((3, 10.0), (6, -6.0), (9, 12.0), (12, -4.0), (15, 0.0)):
+        whiskers(c, f, up=u, fwd=0.5 * u, i="snap")
+    head(c, 8, down=-6.0)
+    head(c, 16, down=-16.0)
+    head(c, 24, down=-28.0, i="in")
+    head(c, 26, down=18.0, i="snap")
+    body(c, 16, lean=-6.0)
+    body(c, 24, lean=-12.0, i="in")
+    body(c, 26, lean=10.0, i="snap")
+    squash_track(c, [(0, 1.0, "ease"), (24, 1.09, "in"), (26, 0.9, "snap"), (28, 1.1, "out"), (36, 0.88, "out"),
+                     (40, 1.0, "ease")])
+    lids(c, 8, up=0.45, low=0.3, i="const")
+    lids(c, 18, up=0.8, low=0.45, i="const")
+    lids(c, 26, up=1.0, shape=CLOSED, i="const")
+    mouth(c, 8, shape=O, open_=0.15, i="const")
+    mouth(c, 16, shape=O, open_=0.45, i="const")
+    mouth(c, 22, shape=O, open_=0.7, i="const")
+    mouth(c, 26, shape=FLAT, open_=0.0, width=-0.3, i="const")
+    # startled by its own sneeze: a jump, everything bristling
+    jump(c, 27, 31, 36, 0.10)
+    plant_both(c, 26, w=1.0)
+    plant_both(c, 28, w=0.0)
+    plant_both(c, 35, w=0.0)
+    plant_both(c, 36, w=1.0, off=(0.0, 0.0, 0.0))
+    legs(c, 26)
+    legs(c, 30, out=22.0, kick=8.0, foot_up=-20.0)
+    legs(c, 35)
+    arms(c, 26, raise_=0.0)
+    arms_up(c, 29, curl=-60.0, i="snap", z=0.52, x=0.42)
+    lids(c, 28, shape=WIDE, up=0.0, low=0.0, brow=10.0, i="const")
+    mouth(c, 28, shape=O, open_=0.8, i="const")
+    ears(c, 28, "flat", i="snap")
+    puff(c, 27, 0.0)
+    puff(c, 28, 1.0, i="snap")
+    puff(c, 50, 0.6)
+    puff(c, 58, 0.0)
+    tail_mood(c, 28, "puffed", i="snap")
+    head(c, 30, down=-10.0)
+    # down in a crouch, claws up, glaring round for the culprit
+    for side in ("L", "R"):
+        arm_to(c, side, 33, (0.36, -0.20, 0.50), root=shoulder(0.03, 0.07, 0.0), curl=-70.0, bend=-10.0, clamp=True)
+    G = dict(lean=8.0, z=-0.06)
+    body(c, 36, i="out", **G)
+    body(c, 50, **G)
+    for side, z in (("L", 0.50), ("R", 0.44)):
+        arm_to(c, side, 37, (0.31, -0.30, z), root=shoulder(0.04, 0.06, 0.0), curl=-75.0, bend=-20.0, i="out",
+               clamp=True)
+        arm_to(c, side, 50, (0.31, -0.30, z), root=shoulder(0.04, 0.06, 0.0), curl=-75.0, bend=-20.0, clamp=True)
+    look(c, 37, -0.9, 0.0, turn=-34.0, tilt=-6.0, i="snap")
+    body(c, 38, turn=-14.0, layer="glare")
+    look(c, 43, 0.9, 0.0, turn=34.0, tilt=6.0, i="snap")
+    body(c, 44, turn=14.0, layer="glare")
+    look(c, 49, 0.0, 0.0, turn=0.0, tilt=0.0)
+    body(c, 0, turn=0.0, layer="glare")
+    body(c, 50, turn=0.0, layer="glare")
+    lids(c, 37, shape=OPEN, up=0.3, low=0.25, brow=-14.0, i="const")
+    mouth(c, 37, shape=ROAR, open_=0.35, width=0.1, i="const")
+    whiskers(c, 37, up=12.0, fwd=10.0, i="snap")
+    # it works it out: a blink, a sheepish rub of its nose
+    blink(c, 50, base=0.1, dur=6)
+    lids(c, 51, shape=OPEN, up=0.1, low=0.0, brow=8.0, i="const")
+    mouth(c, 51, shape=WOBBLY, open_=0.0, width=0.2, i="const")
+    whiskers(c, 51, up=0.0, fwd=0.0)
+    ears(c, 51, "back", k=0.6)
+    arm_to(c, "L", 54, (0.03, -0.34, 0.50), root=shoulder(0.09, 0.03, 0.06), curl=30.0, clamp=True)
+    arm_to(c, "L", 56, (-0.03, -0.34, 0.50), root=shoulder(0.09, 0.03, 0.07), curl=30.0, clamp=True)
+    arm_to(c, "L", 58, (0.03, -0.34, 0.50), root=shoulder(0.09, 0.03, 0.06), curl=30.0, clamp=True)
+    arm(c, "L", 64)
+    arm(c, "R", 58)
+    body(c, 56, lean=-6.0, z=0.0)
+    body(c, 66, lean=0.0)
+    head(c, 52, down=8.0)
+    head(c, 60, down=-12.0, tilt=6.0)
+    head(c, 66, down=-4.0, tilt=0.0)
+    gaze(c, 52, 0.1, -0.5)
+    smug(c, 60, side_glance=0.3)
+    ears(c, 60, "smug")
+    tail_mood(c, 54, "rest")
+    tail_mood(c, 62, "proud")
+    fx(c, 51, blush=0.8)
+    fx(c, 66, blush=0.35)
+    mood(c, 28, mode=PUFFED, puff_=1.0, i="const")
+    mood(c, 52, mode=RELAXED, puff_=0.0, i="const")
+    mood(c, 60, mode=PROUD, swish=0.4, i="const")
+    c.event("sneeze", 26)
+    c.event("jump", 27)
+    c.event("land", 36)
+    follow(c, tail_gain=1.0, ear_gain=1.2, limb_gain=0.5)
+    return c
+
+
+def idle_peek():
+    c = Clip("idle_peek", 84, False, 2, "S B F",
+             "An ambush from behind nothing: it ducks low behind a wall only it can see, paws hooked over its top, "
+             "eyes just over it; a sly peek round one side, back; a butt wiggle, the tail lashing, eyes huge; then "
+             "RAWR, it springs out over it, claws up (jump, roar), lands in its fiercest pose (land), holds it, and "
+             "checks you jumped: hands on hips, very pleased")
+    stand(c)
+    rest_face(c)
+    tail_mood(c, 0, "rest")
+    # down behind its wall
+    W = dict(lean=6.0, z=-0.10, y=0.0)
+    look(c, 2, -0.6, 0.0, turn=-16.0)
+    look(c, 6, 0.6, 0.0, turn=16.0)
+    body(c, 8, i="out", **W)
+    body(c, 22, **W)
+    head(c, 8, down=10.0, turn=0.0)
+    edge = (0.13, -0.38, 0.40)
+    for side in ("L", "R"):
+        arm_to(c, side, 9, edge, root=shoulder(0.10, 0.05, 0.05), curl=55.0, bend=-20.0, body=W, clamp=True)
+        arm_to(c, side, 44, edge, root=shoulder(0.10, 0.05, 0.05), curl=55.0, bend=-20.0, body=W, clamp=True)
+    gaze(c, 9, 0.0, 0.1, pupil=1.3)
+    lids(c, 9, up=0.3, low=0.2, brow=-10.0)
+    mouth(c, 9, shape=SMILE, open_=0.0, width=0.6, i="const")
+    ears(c, 9, "flat", k=0.5)
+    tail_mood(c, 10, "crouch")
+    osc(c, "tail_05", "rot", 2, 14.0, 8, f0=10, f1=46, layer="tip")
+    c.k("tail_05", 0, rot=(0, 0, 0), layer="tip")
+    c.k("tail_05", 48, rot=(0, 0, 0), layer="tip")
+    # the peek round its side, and back
+    body(c, 24, tilt=-14.0, turn=-8.0, x=0.0, i="out", layer="peek")
+    body(c, 30, tilt=-14.0, turn=-8.0, x=0.0, layer="peek")
+    body(c, 33, tilt=0.0, turn=0.0, x=0.0, i="snap", layer="peek")
+    body(c, 0, tilt=0.0, turn=0.0, x=0.0, layer="peek")
+    head(c, 24, down=-8.0, turn=-20.0, tilt=-10.0)
+    head(c, 30, down=-8.0, turn=-20.0, tilt=-10.0)
+    head(c, 33, down=10.0, turn=0.0, tilt=0.0, i="snap")
+    gaze(c, 24, -0.5, 0.0)
+    gaze(c, 33, 0.0, 0.1)
+    # coiled: a butt wiggle, eyes huge
+    body(c, 36, lean=12.0, z=-0.12, i="out")
+    body(c, 44, lean=12.0, z=-0.12)
+    osc(c, "cog", "rot", 2, 7.0, 4, f0=36, f1=44, layer="wiggle")
+    c.k("cog", 0, rot=(0, 0, 0), layer="wiggle")
+    c.k("cog", 45, rot=(0, 0, 0), layer="wiggle")
+    gaze(c, 36, 0.0, 0.05, pupil=1.6)
+    fx(c, 36, shine=0.7)
+    mood(c, 10, mode=LASH, swish=0.6, i="const")
+    squash_track(c, [(0, 1.0, "ease"), (8, 0.95, "ease"), (44, 0.88, "in"), (46, 1.13, "snap"), (52, 1.04, "ease"),
+                     (56, 0.93, "out"), (61, 1.02, "ease"), (66, 1.0, "ease")])
+    # RAWR: up and over it
+    jump(c, 45, 50, 56, 0.16)
+    plant_both(c, 44, w=1.0)
+    plant_both(c, 46, w=0.0)
+    plant_both(c, 55, w=0.0)
+    plant_both(c, 56, w=1.0, off=(0.0, 0.0, 0.0))
+    legs(c, 44)
+    legs(c, 50, out=24.0, kick=-10.0, foot_up=-25.0)
+    legs(c, 55)
+    body(c, 47, lean=-10.0, z=0.0, i="snap")
+    arms_up(c, 47, curl=-75.0, i="snap", z=0.56, x=0.40)
+    head(c, 47, down=-16.0, i="snap")
+    lids(c, 47, shape=OPEN, up=0.25, low=0.2, brow=-16.0, i="const")
+    mouth(c, 47, shape=ROAR, open_=1.0, width=0.2, i="const")
+    ears(c, 47, "perk", k=1.3, i="snap")
+    puff(c, 46, 0.0)
+    puff(c, 47, 1.0, i="snap")
+    tail_mood(c, 47, "puffed", i="snap")
+    fx(c, 47, shine=0.9, i="snap")
+    whiskers(c, 47, up=14.0, fwd=12.0, i="snap")
+    # the fierce pose, held
+    F = dict(lean=10.0, z=-0.05, tilt=-4.0)
+    body(c, 56, i="out", **F)
+    body(c, 66, **F)
+    for side, z in (("L", 0.52), ("R", 0.46)):
+        arm_to(c, side, 53, (0.36, -0.20, z), root=shoulder(0.03, 0.07, 0.0), curl=-70.0, bend=-10.0, clamp=True)
+        arm_to(c, side, 57, (0.30, -0.28, z), root=shoulder(0.04, 0.06, 0.0), curl=-75.0, bend=-20.0, clamp=True)
+        arm_to(c, side, 66, (0.30, -0.28, z + 0.01), root=shoulder(0.04, 0.06, 0.0), curl=-75.0, bend=-20.0,
+               clamp=True)
+    head(c, 56, down=10.0, tilt=-8.0)
+    head(c, 66, down=8.0, tilt=-8.0)
+    mouth(c, 56, shape=ROAR, open_=0.6, width=0.2, i="const")
+    ears(c, 56, "flat")
+    puff(c, 66, 0.8)
+    # did you jump? very pleased
+    body(c, 72, lean=-6.0, z=0.0, tilt=0.0, i="out")
+    body(c, 84, lean=-2.0, z=0.0)
+    hands_on_hips(c, 72, i="out")
+    hands_on_hips(c, 80)
+    arms(c, 84, raise_=0.0)
+    head(c, 72, down=-14.0, tilt=8.0)
+    head(c, 84, down=-4.0, tilt=0.0)
+    puff(c, 72, 0.0)
+    whiskers(c, 72, up=0.0, fwd=0.0)
+    smug(c, 70, side_glance=0.0)
+    ears(c, 70, "smug")
+    tail_mood(c, 72, "proud")
+    fx(c, 70, shine=0.0, glint=0.5, blush=0.3)
+    fx(c, 84, glint=0.0)
+    mood(c, 47, mode=PUFFED, puff_=1.0, i="const")
+    mood(c, 70, mode=PROUD, puff_=0.0, swish=0.5, i="const")
+    c.event("jump", 46)
+    c.event("roar", 47)
+    c.event("land", 56)
+    c.event("dust_puff", 56)
+    follow(c, tail_gain=1.0, ear_gain=1.1, limb_gain=0.4)
+    return c
+
+
+def idle_hop():
+    c = Clip("idle_hop", 36, False, 2, "S Q",
+             "Batting at a sparkle: a twinkle over its head (sparkle) catches its eye, pupils huge, a wiggle, a hop "
+             "up after it (jump), a swat with one paw then the other, a pop (tap); down on its feet (land), it "
+             "looks at its empty paw, then up, pleased anyway")
+    stand(c)
+    rest_face(c)
+    tail_mood(c, 0, "rest")
+    gaze(c, 2, 0.15, 0.85, pupil=1.6, i="snap")
+    ears(c, 2, "perk")
+    head(c, 3, down=-22.0)
+    fx(c, 2, shine=0.8)
+    crouch_pose(c, 6, depth=0.45, lean=4.0, paws=False, tail_=None, head_down=-26.0)
+    osc(c, "cog", "rot", 1, 3.0, 2, f0=3, f1=7, layer="wiggle")
+    c.k("cog", 0, rot=(0, 0, 0), layer="wiggle")
+    c.k("cog", 8, rot=(0, 0, 0), layer="wiggle")
+    squash_track(c, [(0, 1.0, "ease"), (7, 0.9, "ease"), (9, 1.12, "snap"), (14, 1.06, "ease"), (19, 0.88, "out"),
+                     (24, 1.03, "ease"), (30, 1.0, "ease")])
+    jump(c, 8, 13, 19, 0.14)
+    body(c, 9, lean=-10.0, z=0.0, y=0.0, i="snap")
+    body(c, 19, lean=8.0, z=-0.03)
+    body(c, 25, lean=-4.0, z=0.0)
+    body(c, 36, lean=0.0)
+    plant_both(c, 8, w=1.0)
+    plant_both(c, 10, w=0.0)
+    plant_both(c, 17, w=0.0)
+    plant_both(c, 18, w=1.0)
+    legs(c, 8)
+    legs(c, 13, kick=-12.0, foot_up=-30.0)
+    legs(c, 17)
+    # the sparkle is over its head: each paw swats up past its brow to the top of its head, the shoulder slid up
+    # the body and the little arm at full stretch (it cannot reach over the head), clear of its eyes
+    hi = (0.18, -0.26, 0.82)
+    up = shoulder(0.04, 0.16, 0.02)
+    arm_to(c, "L", 9, (0.30, -0.22, 0.56), root=shoulder(0.04, 0.12, 0.02), curl=-60.0, i="snap", clamp=True)
+    arm_to(c, "L", 12, hi, root=up, curl=-20.0, bend=-30.0, i="snap", clamp=True)
+    arm_to(c, "L", 16, (0.30, -0.22, 0.48), root=shoulder(0.03, 0.08, 0.0), curl=-50.0, clamp=True)
+    arm_to(c, "R", 10, (0.30, -0.22, 0.52), root=shoulder(0.04, 0.10, 0.02), curl=-60.0, clamp=True)
+    arm_to(c, "R", 14, hi, root=up, curl=-20.0, bend=-30.0, i="snap", clamp=True)
+    arm(c, "R", 20, raise_=10.0, fwd=20.0)
+    # the empty paw
+    arm_to(c, "L", 21, (0.10, -0.34, 0.38), root=shoulder(0.08, 0.03, 0.04), curl=-40.0, bend=-30.0)
+    arm_to(c, "L", 29, (0.10, -0.34, 0.38), root=shoulder(0.08, 0.03, 0.04), curl=-40.0, bend=-30.0)
+    arm(c, "L", 35)
+    arm(c, "R", 30)
+    head(c, 9, down=-26.0, i="snap")
+    head(c, 19, down=6.0)
+    head(c, 22, down=14.0, tilt=8.0)
+    head(c, 30, down=-12.0, tilt=-6.0)
+    head(c, 36, down=0.0, tilt=0.0)
+    gaze(c, 9, 0.1, 0.9)
+    gaze(c, 21, 0.3, -0.65)
+    gaze(c, 29, 0.1, 0.6)
+    gaze(c, 33, 0.0, 0.0)
+    lids(c, 9, up=0.0, low=0.1, brow=-6.0)
+    lids(c, 22, shape=OPEN, up=0.15, brow=8.0, i="const")
+    lids(c, 30, shape=HAPPY, up=0.0, i="const")
+    mouth(c, 9, shape=OPEN_SMILE, open_=0.5, width=0.4, i="const")
+    mouth(c, 21, shape=O, open_=0.25, i="const")
+    mouth(c, 29, shape=OPEN_SMILE, open_=0.3, width=0.6, i="const")
+    ears(c, 22, "alert")
+    ears(c, 30, "smug")
+    tail_mood(c, 8, "level")
+    tail_mood(c, 13, "question")
+    tail_mood(c, 20, "puffed")
+    tail_mood(c, 30, "happy")
+    fx(c, 20, shine=0.2)
+    fx(c, 30, shine=0.0, blush=0.4)
+    mood(c, 4, mode=LASH, swish=0.7, i="const")
+    mood(c, 26, mode=SWISH, swish=0.5, i="const")
+    c.event("sparkle", 2)
+    c.event("tap", 13)
+    c.event("dust_puff", 19)
+    follow(c, tail_gain=1.0, ear_gain=1.0, limb_gain=0.3)
+    return c
+
+
+def idle_hum():
+    c = Clip("idle_hum", 120, False, 2, "S F",
+             "Humming to itself, eyes closed: its head and hips sway, a foot taps, the tail conducting the tune; "
+             "at the end it opens one eye to see if you were listening")
+    stand(c)
+    rest_face(c)
+    tail_mood(c, 0, "rest")
+    for k, f in enumerate(range(8, 104, 16)):
+        s = 1.0 if k % 2 == 0 else -1.0
+        body(c, f, tilt=4.0 * s, turn=3.0 * s, i="smooth")
+        head(c, f + 2, tilt=-8.0 * s, down=-4.0, i="smooth")
+        tail_mood(c, f + 4, "happy" if s > 0 else "proud", i="smooth")
+    body(c, 112, tilt=0.0, turn=0.0)
+    head(c, 114, tilt=6.0, down=-4.0)
+    for f in range(10, 100, 16):
+        c.plant("R", f, w=1.0, off=(0.0, 0.0, 0.0))
+        c.plant("R", f + 4, off=(-0.01, -0.02, 0.03), i="out")
+        c.plant("R", f + 8, off=(0.0, 0.0, 0.0), i="in")
+    c.plant("L", 0, w=1.0, off=(0, 0, 0))
+    c.plant("R", 0, w=1.0, off=(0, 0, 0))
+    for side in ("L", "R"):
+        arm_to(c, side, 8, (0.12, -0.30, 0.27), root=shoulder(0.05, 0.0, 0.03), curl=30.0)
+        arm_to(c, side, 104, (0.12, -0.30, 0.27), root=shoulder(0.05, 0.0, 0.03), curl=30.0)
+    arms(c, 114, raise_=0.0)
+    lids(c, 6, up=1.0, shape=HAPPY, i="const")
+    lids(c, 106, side="L", shape=OPEN, up=0.3, i="const")
+    lids(c, 112, shape=OPEN, up=0.2, i="const")
+    for f in range(8, 104, 8):
+        mouth(c, f, shape=O, open_=0.15 if (f // 8) % 2 else 0.05, i="smooth")
+    mouth(c, 106, shape=SMILE, open_=0.0, width=0.6, i="const")
+    gaze(c, 106, 0.0, 0.0)
+    ears(c, 8, "smug")
+    ears(c, 110, "perk")
+    fx(c, 20, blush=0.4)
+    fx(c, 110, blush=0.6)
+    fx(c, 120, blush=0.2)
+    mood(c, 8, mode=SWISH, swish=0.5)
+    follow(c, tail_gain=0.7, ear_gain=0.7, limb_gain=0.2)
+    return c
+
+
+def idle_trip():
+    c = Clip("idle_trip", 78, False, 2, "S B",
+             "Strutting a step, it treads on its own tail: a yelp, the tail bristling, a pitch forward and a flop "
+             "flat on its tummy (dust_puff), paws out; up quick, a look round: did anyone see? It sits and grooms a "
+             "paw with great care (lick), eyes half shut, as if it had meant to sit down there; one eye slides to "
+             "you; chin up, and it gets up")
+    stand(c)
+    rest_face(c)
+    tail_mood(c, 0, "rest")
+    # a strutting step, chin up, the tail low behind its foot
+    body(c, 6, lean=-10.0, tilt=4.0, z=0.01)
+    head(c, 6, down=-18.0)
+    smug(c, 2, side_glance=0.3)
+    tail_mood(c, 6, "low")
+    c.plant("R", 0, w=1.0, off=(0, 0, 0))
+    c.plant("R", 5, off=(-0.02, -0.03, 0.06))
+    c.plant("R", 10, off=(-0.02, 0.04, 0.0), i="in")
+    c.plant("L", 0, w=1.0, off=(0, 0, 0))
+    c.plant("L", 10, off=(0, 0, 0))
+    # on its tail: the yelp
+    puff(c, 10, 0.0)
+    puff(c, 11, 1.0, i="snap")
+    puff(c, 34, 0.0)
+    tail_mood(c, 11, "puffed", i="snap")
+    tail_mood(c, 15, "behind")
+    lids(c, 11, shape=WIDE, up=0.0, low=0.0, brow=10.0, i="const")
+    mouth(c, 11, shape=O, open_=0.8, i="const")
+    ears(c, 11, "flat", i="snap")
+    squash_track(c, [(0, 1.0, "ease"), (10, 1.0, "ease"), (11, 1.1, "snap"), (14, 1.0, "ease"), (19, 0.86, "out"),
+                     (23, 1.0, "ease")])
+    # the pitch forward and the flop
+    body(c, 12, lean=0.0, tilt=0.0, z=0.02)
+    body(c, 15, lean=36.0, tilt=-6.0, z=0.0, i="in")
+    flat = 58.0
+    body(c, 19, lean=flat, tilt=0.0, z=floor_z(lean=flat) + 0.01, y=-0.04, i="in")
+    body(c, 27, lean=flat - 4.0, tilt=0.0, z=floor_z(lean=flat - 4.0) + 0.01, y=-0.04)
+    for side in ("L", "R"):
+        arm_to(c, side, 15, (0.24, -0.36, 0.42), root=shoulder(0.08, 0.04, 0.0), curl=-30.0, clamp=True)
+        arm_to(c, side, 19, (0.28, -0.40, 0.06), root=shoulder(0.10, 0.0, 0.0), curl=-20.0, bend=-20.0,
+               body=dict(lean=flat, z=floor_z(lean=flat) + 0.01, y=-0.04), clamp=True)
+        arm_to(c, side, 26, (0.28, -0.40, 0.06), root=shoulder(0.10, 0.0, 0.0), curl=-20.0, bend=-20.0,
+               body=dict(lean=flat - 4.0, z=floor_z(lean=flat - 4.0) + 0.01, y=-0.04), clamp=True)
+    c.plant("L", 14, w=1.0)
+    c.plant("L", 16, w=0.0)
+    c.plant("R", 14, w=1.0)
+    c.plant("R", 16, w=0.0)
+    legs(c, 14)
+    legs(c, 19, kick=-50.0, out=8.0, foot_up=-30.0)
+    legs(c, 27, kick=-46.0, out=10.0, foot_up=-26.0)
+    head(c, 16, down=-10.0)
+    head(c, 19, down=-30.0)
+    head(c, 27, down=-30.0)
+    lids(c, 19, shape=CLOSED, up=1.0, i="const")
+    mouth(c, 19, shape=WOBBLY, open_=0.1, width=0.3, i="const")
+    tail_mood(c, 19, "behind")
+    # up quick: did anyone see?
+    sit(c, 32, lean=-2.0, i="out")
+    legs(c, 31)
+    c.plant("L", 30, w=0.0)
+    c.plant("R", 30, w=0.0)
+    arms(c, 32, raise_=6.0)
+    head(c, 32, down=0.0)
+    look(c, 33, -0.85, 0.0, turn=-24.0, i="snap")
+    look(c, 37, 0.85, 0.0, turn=24.0, i="snap")
+    look(c, 41, 0.0, -0.2, turn=0.0)
+    lids(c, 32, shape=OPEN, up=0.0, low=0.0, brow=8.0, i="const")
+    mouth(c, 32, shape=FLAT, open_=0.0, i="const")
+    ears(c, 32, "alert")
+    fx(c, 32, blush=0.9)
+    # grooming, very calmly
+    sit(c, 64, lean=-4.0)
+    tail_mood(c, 31, "behind")
+    tail_mood(c, 35, "rest")
+    tail_mood(c, 41, "wrap")
+    arm_to(c, "L", 44, (0.03, -0.34, 0.47), root=shoulder(0.09, 0.04, 0.06), curl=40.0)
+    arm_to(c, "L", 64, (0.03, -0.34, 0.47), root=shoulder(0.09, 0.04, 0.06), curl=40.0)
+    for f in (46, 52, 58):
+        mouth(c, f, shape=OPEN_SMILE, open_=0.3, i="const")
+        mouth(c, f + 3, shape=FLAT, open_=0.0, i="const")
+        head(c, f, down=10.0, layer="lick")
+        head(c, f + 3, down=0.0, layer="lick")
+    head(c, 0, down=0.0, tilt=0.0, turn=0.0, layer="lick")
+    head(c, 44, down=-6.0, tilt=8.0)
+    lids(c, 44, shape=OPEN, up=0.75, low=0.15, brow=-6.0, i="const")
+    lids(c, 56, side="R", shape=OPEN, up=0.35, low=0.1, brow=-6.0, i="const")
+    gaze(c, 56, 0.4, 0.05)
+    lids(c, 62, side="R", shape=OPEN, up=0.75, low=0.15, brow=-6.0, i="const")
+    fx(c, 50, blush=0.4)
+    ears(c, 44, "smug")
+    # chin up, and up it gets
+    arm(c, "L", 70)
+    body(c, 72, lean=-8.0, tilt=0.0, z=0.0, x=0.0, i="out")
+    body(c, 78, lean=-2.0, z=0.0)
+    plant_both(c, 71, w=1.0, off=(0.0, 0.0, 0.0), i="out")
+    for side in ("L", "R"):
+        c.k("foot_" + side, 71, rot=(0.0, 0.0, 0.0), i="out")
+    head(c, 68, down=-14.0, tilt=6.0)
+    head(c, 78, down=-4.0, tilt=0.0)
+    smug(c, 66, side_glance=0.0)
+    tail_mood(c, 70, "proud")
+    mood(c, 11, mode=PUFFED, puff_=1.0, i="const")
+    mood(c, 40, mode=WRAPPED, puff_=0.0, i="const")
+    mood(c, 70, mode=PROUD, swish=0.4, i="const")
+    c.event("dust_puff", 19)
+    c.event("lick", 46)
+    follow(c, tail_gain=1.0, ear_gain=1.0, limb_gain=0.4)
+    return c
+
+
+def idle_balance():
+    c = Clip("idle_balance", 90, False, 2, "S B",
+             "Shows off its balance: up on one foot, arms out, the tail as its balancing pole swinging against each "
+             "wobble; a big wobble saved at the last moment; both feet down, a ta-da")
+    stand(c)
+    rest_face(c)
+    tail_mood(c, 0, "rest")
+    c.plant("L", 0, w=1.0, off=(0, 0, 0))
+    c.plant("R", 0, w=1.0, off=(0, 0, 0))
+    c.plant("R", 8, w=1.0, off=(0, 0, 0))
+    c.plant("R", 12, w=0.0)
+    c.plant("R", 70, w=0.0)
+    c.plant("R", 74, w=1.0, off=(0, 0, 0))
+    leg(c, "R", 0)
+    leg(c, "R", 10)
+    leg(c, "R", 14, out=26.0, kick=10.0, lift=0.03, foot_up=-20.0)
+    leg(c, "R", 70, out=26.0, kick=10.0, lift=0.03, foot_up=-20.0)
+    leg(c, "R", 74)
+    body(c, 10, tilt=6.0, x=0.03)
+    for f, t in ((20, 3.0), (30, 10.0), (38, 1.0), (48, 14.0), (52, -4.0), (60, 5.0), (68, 4.0), (76, 0.0)):
+        body(c, f, tilt=t, x=0.03 if f < 72 else 0.0, i="smooth")
+        tail_mood(c, f + 2, "swish" if t > 6 else "happy", i="smooth")
+    arms(c, 12, raise_=80.0, hand=10.0)
+    osc(c, "arm_L_01", "rot", 1, -14.0, 12, f0=20, f1=68, layer="bal")
+    osc(c, "arm_R_01", "rot", 1, -14.0, 12, f0=20, f1=68, layer="bal", phase=1.0)
+    c.k("arm_L_01", 0, rot=(0, 0, 0), layer="bal")
+    c.k("arm_R_01", 0, rot=(0, 0, 0), layer="bal")
+    arms(c, 68, raise_=80.0)
+    arms_up(c, 78)
+    arms_up(c, 90)
+    head(c, 48, tilt=-10.0)
+    head(c, 60, tilt=0.0)
+    head(c, 78, down=-12.0)
+    keen(c, 14, 0.0, -0.2)
+    lids(c, 48, shape=WIDE, up=0.0, i="const")
+    mouth(c, 48, shape=O, open_=0.4, i="const")
+    lids(c, 54, shape=OPEN, up=0.2, brow=-6.0, i="const")
+    mouth(c, 54, shape=FLAT, i="const")
+    lids(c, 78, shape=HAPPY, up=0.0, i="const")
+    mouth(c, 78, shape=OPEN_SMILE, open_=0.5, width=0.7, i="const")
+    tail_mood(c, 80, "proud")
+    fx(c, 78, glint=0.7)
+    fx(c, 90, glint=0.2)
+    mood(c, 14, mode=SWISH, swish=0.6)
+    mood(c, 78, mode=PROUD, swish=0.4)
+    follow(c, tail_gain=1.0, ear_gain=1.0, limb_gain=0.3)
+    return c
+
+
+def idle_slow_blink():
+    c = Clip("idle_slow_blink", 54, False, 2, "L S B F",
+             "A cat's I-trust-you: a long look at you, a slow, slow blink, eyes held shut a moment, opened soft; a "
+             "small purr of a smile, the tail tip curling")
+    stand(c)
+    rest_face(c)
+    tail_mood(c, 0, "rest")
+    gaze(c, 4, 0.0, 0.05, pupil=1.25)
+    head(c, 8, tilt=8.0, down=-4.0)
+    lids(c, 10, up=0.15)
+    lids(c, 24, up=1.0, shape=OPEN, i="ease")
+    lids(c, 26, up=1.0, shape=HAPPY, i="const")
+    lids(c, 36, up=1.0, shape=HAPPY, i="const")
+    lids(c, 37, up=0.9, shape=OPEN, i="const")
+    lids(c, 48, up=0.3, low=0.1)
+    head(c, 30, tilt=10.0, down=6.0)
+    head(c, 48, tilt=6.0, down=0.0)
+    mouth(c, 26, shape=SMILE, width=0.5)
+    ears(c, 20, "smug", k=0.7)
+    tail_mood(c, 20, "happy")
+    tail_mood(c, 46, "question")
+    fx(c, 26, blush=0.5)
+    fx(c, 54, blush=0.3)
+    follow(c, tail_gain=0.6, ear_gain=0.6, limb_gain=0.0)
+    return c
+
+
+def idle_check_time():
+    c = Clip("idle_check_time", 72, False, 2, "S B F",
+             "A meeting soon: it glances at its paw as at a watch, looks away, and the double take: oh! Ears up, a "
+             "jolt, the tail bristling; it sees you saw, and plays it cool: buffs its claws on its chest, blows on "
+             "them, a slow knowing nod, chin up, as if it had known all along")
+    stand(c)
+    rest_face(c)
+    tail_mood(c, 0, "rest")
+    arm(c, "L", 0)
+    W = (0.10, -0.33, 0.36)
+    kw = dict(root=shoulder(0.08, 0.03, 0.04), curl=-40.0, bend=-30.0)
+    arm_to(c, "L", 8, W, i="out", **kw)
+    arm_to(c, "L", 26, W, **kw)
+    head(c, 8, down=14.0, turn=6.0)
+    gaze(c, 8, 0.3, -0.7, i="snap")
+    lids(c, 8, up=0.4, low=0.1, brow=-4.0, i="const")
+    # it looks away, casually... and the double take
+    head(c, 14, down=-6.0, turn=-14.0)
+    gaze(c, 14, -0.6, 0.2)
+    head(c, 18, down=-6.0, turn=-14.0)
+    head(c, 20, down=18.0, turn=6.0, i="snap")
+    gaze(c, 20, 0.3, -0.75, i="snap")
+    body(c, 20, lean=-8.0, z=0.015, i="snap")
+    body(c, 27, lean=0.0, z=0.0)
+    lids(c, 20, shape=WIDE, up=0.0, low=0.0, brow=12.0, i="const")
+    mouth(c, 20, shape=O, open_=0.6, i="const")
+    ears(c, 20, "perk", k=1.4, i="snap")
+    puff(c, 19, 0.0)
+    puff(c, 20, 0.7, i="snap")
+    puff(c, 36, 0.0)
+    tail_mood(c, 20, "puffed", i="snap")
+    # it sees you saw
+    head(c, 26, down=0.0, turn=0.0)
+    gaze(c, 26, 0.0, 0.0, i="snap")
+    lids(c, 26, shape=OPEN, up=0.0, low=0.0, brow=6.0, i="const")
+    mouth(c, 26, shape=FLAT, open_=0.0, width=0.0, i="const")
+    fx(c, 26, blush=0.8)
+    # cool: claws buffed on its chest, a blow on them, a slow knowing nod
+    chest = (0.02, -0.37, 0.32)
+    kc = dict(root=shoulder(0.09, 0.02, 0.06), curl=-60.0, bend=20.0, clamp=True)
+    arm_to(c, "L", 31, chest, **kc)
+    for f in (33, 37, 41):
+        arm_to(c, "L", f, (chest[0] + 0.05, chest[1], chest[2] + 0.02), **kc)
+        arm_to(c, "L", f + 2, chest, **kc)
+    arm_to(c, "L", 48, (0.08, -0.35, 0.46), root=shoulder(0.09, 0.04, 0.06), curl=-60.0, bend=10.0, clamp=True)
+    arm_to(c, "L", 54, (0.08, -0.35, 0.46), root=shoulder(0.09, 0.04, 0.06), curl=-60.0, bend=10.0, clamp=True)
+    arm(c, "L", 62)
+    hands_on_hips(c, 62)
+    arm(c, "R", 56)
+    arm_to(c, "R", 62, (0.292, -0.110, 0.238), root=shoulder(0.0, 0.0, 0.0), bend=30.0, curl=-40.0)
+    arms(c, 72, raise_=0.0)
+    body(c, 32, lean=-8.0)
+    body(c, 66, lean=-8.0)
+    body(c, 72, lean=0.0)
+    head(c, 32, down=-14.0, tilt=8.0, turn=-6.0)
+    head(c, 46, down=-14.0, tilt=8.0, turn=-6.0)
+    head(c, 50, down=6.0, tilt=0.0, turn=0.0)
+    mouth(c, 50, shape=O, open_=0.3, i="const")
+    mouth(c, 54, shape=SMILE, open_=0.0, width=0.6, i="const")
+    for f in (58, 64):
+        head(c, f, down=-12.0, tilt=4.0)
+        head(c, f + 3, down=6.0, tilt=4.0)
+    head(c, 72, down=0.0, tilt=0.0)
+    gaze(c, 32, -0.4, 0.2, pupil=0.85)
+    gaze(c, 56, 0.0, 0.0)
+    lids(c, 32, shape=OPEN, up=0.55, low=0.1, brow=-8.0, i="const")
+    lids(c, 70, shape=OPEN, up=0.15, low=0.0, brow=0.0)
+    ears(c, 32, "smug")
+    ears(c, 70, "up")
+    tail_mood(c, 36, "happy")
+    tail_mood(c, 56, "proud")
+    fx(c, 40, blush=0.4, glint=0.4)
+    fx(c, 72, blush=0.2, glint=0.0)
+    mood(c, 20, mode=PUFFED, puff_=0.7, i="const")
+    mood(c, 36, mode=PROUD, puff_=0.0, swish=0.4, i="const")
+    follow(c, tail_gain=0.8, ear_gain=1.0, limb_gain=0.2)
+    return c
+
+
+def come_back_tada():
+    c = Clip("come_back_tada", 40, False, 2, "S Q",
+             "Back with a flourish: lands, springs up into its ta-da (tada) with paws flung up, chin high, tail "
+             "proudly curled, a glint over its fur and a wink; then a little bow of its head")
+    stand(c)
+    rest_face(c)
+    tail_mood(c, 0, "puffed")
+    squash_track(c, [(0, 0.88, "ease"), (4, 0.94, "ease"), (8, 1.1, "snap"), (14, 1.0, "ease"), (32, 0.97, "ease"),
+                     (40, 1.0, "ease")])
+    crouch_pose(c, 0, depth=0.5, lean=10.0, paws=False, tail_=None)
+    body(c, 8, lean=-8.0, z=0.0, y=0.0, i="snap")
+    body(c, 30, lean=-6.0)
+    body(c, 36, lean=8.0)
+    body(c, 40, lean=0.0)
+    arms_up(c, 9, curl=-30.0, i="snap", z=0.54)
+    arms_up(c, 28, curl=-30.0, z=0.53)
+    arms(c, 36, raise_=-6.0, fwd=10.0)
+    arms(c, 40, raise_=0.0)
+    head(c, 9, down=-16.0, tilt=8.0)
+    head(c, 30, down=-14.0, tilt=8.0)
+    head(c, 35, down=20.0)
+    head(c, 40, down=0.0)
+    tail_mood(c, 9, "proud", i="snap")
+    tail_mood(c, 40, "proud")
+    ears(c, 0, "flat", k=0.5)
+    ears(c, 9, "perk", i="snap")
+    lids(c, 0, up=0.2, i="const")
+    lids(c, 9, shape=HAPPY, up=0.0, i="const")
+    lids(c, 18, side="L", shape=OPEN, up=0.05, i="const")
+    lids(c, 18, side="R", shape=HAPPY, i="const")
+    lids(c, 26, shape=OPEN, up=0.05, i="const")
+    mouth(c, 9, shape=OPEN_SMILE, open_=0.6, width=0.6, i="const")
+    mouth(c, 26, shape=SMILE, open_=0.0, width=0.8, i="const")
+    fx(c, 8, glint=1.0, i="linear")
+    fx(c, 20, glint=1.99, i="linear")
+    fx(c, 21, glint=0.2, i="const")
+    fx(c, 40, glint=0.0)
+    mood(c, 9, mode=PROUD, swish=0.5)
+    c.event("sparkle", 9)
+    follow(c, tail_gain=1.0, ear_gain=1.0, limb_gain=0.3)
+    return c
+
+
+def hide_burrow():
+    c = Clip("hide_burrow", 30, False, 1, "S",
+             "Into the floor: a crouch with a mischievous grin and a butt wiggle, a pounce up and over, and it "
+             "dives head first into the floor, paws together, the tail last with a flick")
+    rest_face(c)
+    tail_mood(c, 0, "rest")
+    plant_both(c, 0, w=1.0, off=(0, 0, 0))
+    crouch_pose(c, 6, depth=0.7, lean=14.0, paws=False, tail_="level")
+    osc(c, "cog", "rot", 1, 4.0, 2, f0=4, f1=9, layer="wiggle")
+    c.k("cog", 0, rot=(0, 0, 0), layer="wiggle")
+    c.k("cog", 10, rot=(0, 0, 0), layer="wiggle")
+    plant_both(c, 9, w=1.0)
+    plant_both(c, 11, w=0.0)
+    body(c, 11, lean=-6.0, z=0.02, y=0.0, i="snap")
+    body(c, 15, lean=40.0, z=0.0)
+    body(c, 30, lean=70.0, z=0.0)
+    body(c, 0, z=0.0, layer="plunge")
+    body(c, 12, z=0.0, layer="plunge", i="in")
+    body(c, 18, z=-0.10, layer="plunge", i="in")
+    body(c, 24, z=-0.32, layer="plunge", i="linear")
+    body(c, 30, z=-0.48, layer="plunge")
+    for side in ("L", "R"):
+        arm_to(c, side, 13, (0.08, -0.32, 0.56), root=shoulder(0.06, 0.06, 0.05), curl=-20.0, clamp=True)
+        arm_to(c, side, 30, (0.06, -0.30, 0.62), root=shoulder(0.06, 0.06, 0.05), curl=-20.0, clamp=True)
+    legs(c, 0)
+    legs(c, 11)
+    legs(c, 16, kick=-30.0, foot_up=-30.0)
+    legs(c, 30, kick=-30.0, foot_up=-30.0)
+    tail_mood(c, 14, "puffed")
+    tail_mood(c, 24, "proud")
+    tail_mood(c, 30, "level")
+    ears(c, 12, "back")
+    gaze(c, 2, 0.4, -0.2, i="snap")
+    gaze(c, 8, 0.0, -0.6)
+    lids(c, 2, up=0.3, low=0.15, brow=-10.0)
+    lids(c, 13, up=1.0, shape=CLOSED, brow=0.0, i="const")
+    mouth(c, 2, shape=OPEN_SMILE, open_=0.3, width=0.5, i="const")
+    mouth(c, 13, shape=FLAT, open_=0.0, i="const")
+    mood(c, 4, mode=LASH, swish=0.6)
+    follow(c, tail_gain=1.0, ear_gain=1.0, limb_gain=0.0)
+    return c
+
+
+def hide_dive():
+    c = Clip("hide_dive", 24, False, 1, "S",
+             "A backflip of a hop off the edge: a crouch, a spring back, arms flung up, a wink as it goes")
+    rest_face(c)
+    tail_mood(c, 0, "rest")
+    body(c, 0, z=0.0, tilt=0.0)
+    body(c, 6, z=-0.03, tilt=4.0)
+    body(c, 9, z=0.0, tilt=-14.0, i="snap")
+    body(c, 24, z=0.0, tilt=-34.0)
+    squash_track(c, [(0, 1.0, "ease"), (6, 0.9, "ease"), (9, 1.1, "snap"), (16, 1.0, "ease")])
+    jump(c, 7, 12, 24, 0.06)
+    plant_both(c, 0, w=1.0, off=(0, 0, 0))
+    plant_both(c, 6, w=1.0)
+    plant_both(c, 8, w=0.0)
+    legs(c, 7)
+    legs(c, 13, out=18.0, kick=10.0, foot_up=-20.0)
+    legs(c, 24, out=20.0, kick=10.0, foot_up=-20.0)
+    arms(c, 6, raise_=-14.0)
+    arms_up(c, 10, curl=-30.0, i="snap", z=0.54)
+    arms_up(c, 24, curl=-30.0, z=0.55)
+    tail_mood(c, 9, "puffed", i="snap")
+    tail_mood(c, 24, "swish")
+    ears(c, 9, "flat")
+    lids(c, 4, side="L", up=0.0, shape=HAPPY, i="const")
+    lids(c, 4, side="R", up=0.2, brow=-8.0, i="const")
+    mouth(c, 4, shape=OPEN_SMILE, open_=0.5, width=0.4, i="const")
+    fx(c, 9, blush=0.5)
+    mood(c, 9, mode=SWISH, swish=0.6)
+    follow(c, tail_gain=1.0, ear_gain=1.0, limb_gain=0.5)
+    return c
+
+
+PEEK_LIFT = 0.30
+
+
+def peek_loop():
+    c = Clip("peek_loop", 120, True, 1, "L S B",
+             "Burrowed, its ears and its eyes first: it rides 0.30 m up in the floor, so its ears and the tops of its "
+             "eyes show over it, narrowed and sly, sliding one way then the other under brows down, the eyes "
+             "catching the light; the ears swivel and twitch, flatten as if it were stalking, perk again; risen to "
+             "look, its paws grip the floor's edge and a mischievous grin shows")
+    plant_both(c, 0, w=0.0, off=(0, 0, 0))
+    body(c, 0, z=PEEK_LIFT, layer="lift")
+    for f, a in ((0, -4.0), (30, 4.0), (60, 5.0), (90, -4.0)):
+        body(c, f, tilt=a, turn=1.5 * a, i="smooth")
+        head(c, f, turn=2.0 * a, down=-6.0, i="smooth")
+    for f, tw in ((0, -20.0), (30, 24.0), (90, -24.0)):
+        ear(c, "L", f, twist=tw, i="smooth")
+        ear(c, "R", f + 3, twist=-tw * 0.8, i="smooth")
+    # a stalker's beat: the ears flatten, the eyes go wide and shine, then it settles back to sly
+    ear(c, "L", 52, back=30.0, out=36.0, twist=10.0, i="smooth")
+    ear(c, "R", 52, back=30.0, out=36.0, twist=-8.0, i="smooth")
+    ear(c, "L", 66, twist=20.0, i="smooth")
+    ear(c, "R", 69, twist=-16.0, i="smooth")
+    for f0 in (24, 84):
+        ear_flick(c, "L" if f0 == 24 else "R", f0, amp=18.0)
+    ear(c, "L", 0, layer="flick")
+    ear(c, "R", 0, layer="flick")
+    for f, x in ((0, -0.6), (22, -0.6), (32, 0.65), (50, 0.65), (58, 0.0), (68, 0.0), (80, 0.7), (100, -0.6)):
+        gaze(c, f, x, 0.3, i="smooth")
+    gaze(c, 0, pupil=1.0)
+    gaze(c, 52, pupil=1.5, i="smooth")
+    gaze(c, 68, pupil=1.0, i="smooth")
+    lids(c, 0, up=0.35, low=0.15, shape=OPEN, brow=-10.0)
+    lids(c, 50, up=0.35, low=0.15, shape=OPEN, brow=-10.0)
+    lids(c, 54, up=0.05, low=0.05, shape=OPEN, brow=-6.0)
+    lids(c, 66, up=0.05, low=0.05, shape=OPEN, brow=-6.0)
+    lids(c, 72, up=0.35, low=0.15, shape=OPEN, brow=-10.0)
+    blink(c, 40, base=0.35)
+    blink(c, 104, base=0.35)
+    mouth(c, 0, shape=SMILE, open_=0.0, width=0.7)
+    for side in ("L", "R"):
+        arm_to(c, side, 0, (0.15, -0.30, 0.50), root=shoulder(0.06, 0.06, 0.03), bend=-35.0, curl=-50.0,
+               body=dict(z=PEEK_LIFT), clamp=True)
+    tail_mood(c, 0, "rest")
+    fx(c, 0, blush=0.25, glint=0.0, shine=0.4)
+    fx(c, 54, shine=0.8)
+    fx(c, 68, shine=0.4)
+    mood(c, 0, mode=SWISH, swish=0.4, puff_=0.0)
+    return c
+
+
+def peek_side_loop():
+    c = Clip("peek_side_loop", 90, True, 1, "L S B",
+             "Round a side edge (on its left): leant far over, a paw holding the edge, one eye and an ear round it, "
+             "the ear twitching; a sly grin and slow blinks")
+    stand(c)
+    osc(c, "cog", "rot", 1, 2.0, 45, base=24.0, layer="bob")
+    body(c, 0, turn=6.0, z=0.0, x=0.10)
+    body(c, 45, turn=6.0, z=0.004, x=0.10)
+    head(c, 0, tilt=10.0, turn=10.0)
+    arm_to(c, "L", 0, (0.34, -0.10, 0.54), root=shoulder(0.0, 0.07, 0.0), curl=40.0, clamp=True)
+    arm(c, "R", 0, raise_=-6.0, hand=-2.0)
+    ear(c, "L", 0, twist=10.0)
+    ear_flick(c, "L", 50, amp=16.0)
+    ear(c, "L", 0, layer="flick")
+    for f, x in ((0, 0.55), (40, 0.4), (60, 0.65)):
+        gaze(c, f, x, 0.1, i="smooth")
+    gaze(c, 0, pupil=1.15)
+    lids(c, 0, up=0.2, low=0.05, shape=OPEN, brow=-6.0)
+    blink(c, 28, base=0.2, dur=8)
+    blink(c, 72, base=0.2, dur=8)
+    mouth(c, 0, shape=SMILE, open_=0.0, width=0.6)
+    tail_mood(c, 0, "swish")
+    tail_swish(c, 0, 90, amp=8.0, period=45, loop=True)
+    fx(c, 0, blush=0.3, glint=0.0, shine=0.2)
+    mood(c, 0, mode=SWISH, swish=0.5, puff_=0.0)
+    return c
+
+
+ANTICS = [idle_stretch, idle_wave, idle_sneeze, idle_peek, idle_hop, idle_hum, idle_trip, idle_balance,
+          idle_slow_blink, idle_check_time, come_back_tada, hide_burrow, hide_dive, peek_loop, peek_side_loop]

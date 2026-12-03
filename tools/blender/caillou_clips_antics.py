@@ -1,0 +1,951 @@
+"""Caillou's antics and hiding clips: the jelly's names and lengths (the behaviour times them), acted as a
+shy, clumsy stone."""
+
+from caillou_clips import (BREATHE, CALM, DIM, FLASH, FLICKER, TWINKLE, Clip, arm, arms, arms_up,  # noqa: F401
+                           blink, body, cover_eyes, crystal_follow, crystals, decay, flail, fx, gaze,
+                           geode, hop, jump, leg, legs, lids, limb_follow, mouth, osc, paddle,
+                           plant_both, rattle, reach, rest_face, rock, sit, stand, thud, thud_track, tiptoe, tuck)
+
+
+def _hips(c, f, i="ease"):
+    """Mittens on its hips: proud."""
+    for side in ("L", "R"):
+        arm(c, side, f, raise_=-24.0, hand=-45.0, fwd=-8.0, slide=(0, 0, 0), ls=1.0, hls=1.0, i=i)
+
+
+def _pats(c, f0, sides=("L", "R", "L"), every=7):
+    """Brisk pats on its flanks, a little puff of dust each, the stone tipping to the patting side."""
+    body(c, f0 - 4, tilt=0.0, layer="pat")
+    for k, side in enumerate(sides):
+        f = f0 + k * every
+        sg = 1.0 if side == "L" else -1.0
+        arm(c, side, f - 3, raise_=30.0, fwd=10.0, hand=34.0, slide=(0, 0, 0), ls=1.0, hls=1.0)
+        arm(c, side, f, raise_=-8.0, fwd=30.0, hand=-22.0, slide=(0, 0, 0), ls=1.0, hls=1.0, i="snap")
+        arm(c, side, f + 4, raise_=2.0, fwd=10.0, hand=0.0, slide=(0, 0, 0), ls=1.0, hls=1.0)
+        body(c, f, tilt=5.0 * sg, layer="pat")
+        c.event("pat_%d" % (k + 1), f)
+    body(c, f0 + len(sides) * every, tilt=0.0, layer="pat")
+
+
+def _get_up(c, f0):
+    """From sitting on its bottom (sit) back onto its feet over 10 frames: a lean over its feet, mittens
+    pushing on the floor, the feet hop in under it, up with a heave and a heavy settle."""
+    sit(c, f0, lean=8.0)
+    sit(c, f0 + 2, lean=11.0)
+    plant_both(c, f0 + 2, w=1.0, off=(0.015, -0.05, 0.035), i="out")
+    plant_both(c, f0 + 4, w=1.0, off=(0, 0, 0), i="in")
+    body(c, f0 + 7, z=0.006, lean=-2.5, tilt=0.0, x=0.0, y=0.0, i="out")
+    for side in ("L", "R"):
+        c.k("foot_" + side, f0 + 2, rot=(-8.0, 0.0, 0.0))
+        c.k("foot_" + side, f0 + 4, rot=(0.0, 0.0, 0.0), i="in")
+    body(c, f0 + 9, z=-0.003, lean=1.0)
+    body(c, f0 + 10, z=0.0, lean=0.0)
+    arms(c, f0, raise_=-28.0, fwd=22.0, hand=-20.0)
+    arms(c, f0 + 5, raise_=26.0, fwd=0.0, hand=12.0, i="snap")
+
+
+def idle_stretch():
+    c = Clip("idle_stretch", 75, False, 2, "S B F",
+             "A big stretch: up on its toes, arms up in a V, leaning back with a squeak, then a heavy flop back "
+             "down that rattles the crystals and a happy little shake")
+    stand(c)
+    rest_face(c)
+    body(c, 0, lean=0.0, z=0.0)
+    body(c, 8, lean=3.0, z=-0.010)
+    body(c, 26, lean=-8.0, z=0.022, i="ease")        # on tiptoe, leaning back
+    body(c, 42, lean=-9.0, z=0.024)
+    body(c, 48, lean=4.0, z=-0.010, i="in")          # the flop
+    body(c, 52, lean=-1.5, z=0.0, i="out")
+    body(c, 58, lean=0.5)
+    body(c, 66, lean=0.0)
+    thud_track(c, [(0, 1.0, "ease"), (48, 1.0, "in"), (49, 0.98, "out"), (53, 1.0, "ease")])
+    plant_both(c, 0, w=1.0, off=(0, 0, 0))
+    tiptoe(c, 0, 0.0)
+    tiptoe(c, 8, 0.0)
+    tiptoe(c, 26, 18.0)                              # heels up
+    tiptoe(c, 42, 20.0)
+    tiptoe(c, 48, 0.0, i="in")
+    arms(c, 0, raise_=0.0, hand=0.0)
+    arms(c, 8, raise_=-12.0, hand=-8.0)
+    arms_up(c, 26, raise_=112.0, hand=-20.0, ls=1.4, up=0.10)
+    arms_up(c, 40, raise_=118.0, hand=-26.0, ls=1.45, up=0.11)
+    arm(c, "L", 49, raise_=-16.0, hand=-10.0, slide=(0, 0, 0), ls=1.0, hls=1.0, i="snap")
+    arm(c, "R", 49, raise_=-16.0, hand=-10.0, slide=(0, 0, 0), ls=1.0, hls=1.0, i="snap")
+    arms(c, 60, raise_=0.0, hand=0.0)
+    osc(c, "cog", "rot", 2, 5.0, 4, f0=52, f1=64, env=decay(52, 12))
+    lids(c, 8, up=0.2)
+    lids(c, 20, up=1.0, shape=2, i="const")
+    lids(c, 47, up=0.0, shape=4, i="const")
+    lids(c, 52, shape=1, i="const")
+    lids(c, 66, shape=0, i="const")
+    mouth(c, 18, shape=4, open_=0.5, i="const")
+    mouth(c, 30, open_=0.9)
+    mouth(c, 44, open_=0.3)
+    mouth(c, 47, shape=1, open_=0.4, i="const")
+    mouth(c, 52, shape=3, open_=0.4, width=0.3, i="const")
+    mouth(c, 66, shape=0, open_=0.0, width=0.2, i="const")
+    fx(c, 48, light=0.12)
+    fx(c, 49, light=0.6, i="snap")
+    fx(c, 64, light=0.2, blush=0.4)
+    geode(c, 26, bristle=0.4)
+    geode(c, 46, bristle=0.4)
+    geode(c, 49, bristle=0.0, i="snap")
+    rattle(c, 49, 12, amp=3.0)
+    c.event("clunk", 49)
+    c.event("shake", 52)
+    limb_follow(c, 0.8)
+    crystal_follow(c)
+    return c
+
+
+def idle_wave():
+    c = Clip("idle_wave", 60, False, 2, "L S B F",
+             "A shy little wave at the pointer: half hidden behind its other mitten, three small waves, then a "
+             "blush and a look away")
+    stand(c)
+    rest_face(c)
+    body(c, 0, turn=0.0, tilt=0.0, lean=0.0)
+    body(c, 8, turn=8.0, tilt=2.0, lean=2.0)
+    body(c, 40, turn=9.0, tilt=3.0, lean=3.0)
+    body(c, 50, turn=-4.0, tilt=-1.0, lean=4.0)
+    body(c, 60, turn=0.0, tilt=0.0, lean=0.0)
+    gaze(c, 0, 0.0, 0.0)
+    gaze(c, 5, 0.6, 0.35, i="snap")
+    gaze(c, 44, 0.6, 0.3)
+    gaze(c, 47, -0.4, -0.4, i="snap")
+    gaze(c, 58, 0.0, 0.0)
+    reach(c, "R", 8, 0.10, 0.36, out=0.05, bend=-20.0)
+    reach(c, "R", 42, 0.10, 0.36, out=0.05, bend=-20.0)
+    arm(c, "R", 52, raise_=0.0, hand=0.0, slide=(0, 0, 0), ls=1.0, hls=1.0)
+    arm(c, "L", 0, raise_=0.0, hand=0.0)
+    arms_up(c, 10, raise_=82.0, hand=10.0, ls=1.15, up=0.05, side="L")
+    for k, f in enumerate((14, 20, 26)):
+        arms_up(c, f, raise_=96.0, hand=-30.0, ls=1.2, up=0.06, side="L", i="smooth")
+        arms_up(c, f + 3, raise_=84.0, hand=30.0, ls=1.2, up=0.06, side="L", i="smooth")
+    arms_up(c, 34, raise_=80.0, hand=10.0, ls=1.15, up=0.05, side="L")
+    arm(c, "L", 46, raise_=0.0, hand=0.0, slide=(0, 0, 0), ls=1.0, hls=1.0)
+    lids(c, 5, up=0.0, brow=6.0)
+    lids(c, 14, shape=1, i="const")
+    lids(c, 34, shape=0, i="const")
+    lids(c, 46, up=0.25, brow=10.0)
+    lids(c, 58, up=0.05, brow=0.0)
+    mouth(c, 12, shape=0, open_=0.0, width=0.35)
+    mouth(c, 46, shape=7, open_=0.0, i="const")
+    mouth(c, 58, shape=0, width=0.0, i="const")
+    fx(c, 12, blush=0.4, light=0.2)
+    fx(c, 46, blush=1.0, light=0.45)
+    fx(c, 60, blush=0.5, light=0.15)
+    geode(c, 46, mode=TWINKLE, i="const")
+    geode(c, 58, mode=CALM, i="const")
+    limb_follow(c, 0.5)
+    return c
+
+
+def idle_sneeze():
+    c = Clip("idle_sneeze", 66, False, 2, "S B",
+             "Dust tickles: its nose twitches, ah... ah... it rises on its toes, eyes squeezed, the crystals "
+             "bristling; ATCHOO, a puff of dust blown out in front and a jolt that hops the whole stone; dazed, it "
+             "rubs its nose with a mitten and sniffs")
+    stand(c)
+    rest_face(c)
+    body(c, 0, lean=0.0, tilt=0.0, z=0.0)
+    body(c, 8, tilt=-3.0, z=0.004)
+    body(c, 12, tilt=0.0, z=0.0)
+    body(c, 20, tilt=3.0, lean=-5.0, z=0.016)             # ah... up on its toes
+    body(c, 25, tilt=4.0, lean=-7.0, z=0.022)
+    body(c, 27, tilt=-2.0, lean=8.0, z=-0.012, i="snap")  # CHOO
+    body(c, 32, tilt=1.0, lean=-2.0, z=0.0)
+    body(c, 38, tilt=0.0, lean=0.0)
+    tiptoe(c, 0, 0.0)
+    tiptoe(c, 12, 0.0)
+    tiptoe(c, 20, 16.0)
+    tiptoe(c, 25, 20.0)
+    tiptoe(c, 27, 0.0, i="snap")
+    hop(c, 0, 0.0)
+    hop(c, 27, 0.0, i="out")
+    hop(c, 29, 0.03, i="in")
+    hop(c, 32, 0.0, i="in")
+    thud_track(c, [(0, 1.0, "ease"), (31, 1.0, "in"), (32, 0.975, "out"), (36, 1.0, "ease")])
+    arms(c, 0, raise_=0.0, hand=0.0)
+    arms(c, 20, raise_=34.0, hand=14.0)
+    arms(c, 25, raise_=44.0, hand=20.0)
+    arms(c, 27, raise_=-28.0, hand=-24.0, i="snap")
+    arms(c, 34, raise_=6.0, hand=0.0)
+    # rubs its nose
+    reach(c, "R", 40, 0.075, 0.40, out=0.045, bend=-30.0)
+    reach(c, "R", 44, 0.06, 0.39, out=0.045, bend=-30.0, i="smooth")
+    reach(c, "R", 48, 0.085, 0.41, out=0.045, bend=-30.0, i="smooth")
+    reach(c, "R", 52, 0.065, 0.39, out=0.045, bend=-30.0, i="smooth")
+    arm(c, "R", 60, raise_=0.0, hand=0.0, slide=(0, 0, 0), ls=1.0, hls=1.0)
+    body(c, 0, turn=0.0, layer="twitch")
+    for f, t in ((4, 3.0), (6, -2.0), (8, 0.0), (14, 3.0), (16, 0.0)):
+        body(c, f, turn=t, layer="twitch")
+    gaze(c, 0, 0.0, 0.0)
+    gaze(c, 3, 0.0, -0.3, pupil=0.85)
+    gaze(c, 18, 0.0, 0.5, pupil=1.0)
+    gaze(c, 34, 0.0, 0.0)
+    lids(c, 4, up=0.3, low=0.1, brow=8.0)
+    lids(c, 10, up=0.05, low=0.0, brow=2.0)
+    lids(c, 18, up=0.55, low=0.3, brow=12.0)
+    lids(c, 24, up=1.0, shape=2, brow=14.0, i="const")
+    lids(c, 33, up=0.0, shape=3, brow=0.0, i="const")      # dazed
+    lids(c, 40, up=0.4, shape=0, brow=6.0, i="const")
+    blink(c, 52, base=0.3)
+    lids(c, 62, up=0.05, brow=0.0)
+    mouth(c, 4, shape=7, i="const")
+    mouth(c, 10, shape=0, open_=0.0, i="const")
+    mouth(c, 16, shape=1, open_=0.4, i="const")
+    mouth(c, 24, shape=1, open_=0.7)
+    mouth(c, 26, shape=6, open_=0.0, i="const")
+    mouth(c, 27, shape=4, open_=1.0, width=0.2, i="const")
+    mouth(c, 33, shape=2, open_=0.12, i="const")
+    mouth(c, 48, shape=7, open_=0.0, i="const")
+    mouth(c, 60, shape=0, width=0.05, i="const")
+    fx(c, 20, light=0.12, blush=0.3)
+    fx(c, 25, light=0.45)
+    fx(c, 27, light=1.0, i="snap")
+    fx(c, 40, light=0.15, blush=0.5)
+    fx(c, 66, blush=0.35)
+    geode(c, 16, bristle=0.0, mode=CALM, i="const")
+    geode(c, 25, bristle=0.5)
+    geode(c, 27, bristle=1.0, mode=FLASH, i="snap")
+    geode(c, 36, bristle=0.0, mode=CALM, i="const")
+    rattle(c, 27, 14, amp=4.0)
+    c.event("sneeze_dust", 27)
+    c.event("sparkle", 28)
+    limb_follow(c, 0.8)
+    crystal_follow(c)
+    return c
+
+
+def idle_peek():
+    c = Clip("idle_peek", 84, False, 2, "S B F",
+             "Startled by a sparkle: a glint pops off its own crystals behind it; it jumps, lands with a thud, "
+             "spins round to look behind, peeks one side and the other; the crystals twinkle again and it "
+             "understands, a little embarrassed giggle, a proud pat on its crystals")
+    stand(c)
+    rest_face(c)
+    body(c, 0, tilt=0.0, turn=0.0, lean=0.0, z=0.0)
+    body(c, 8, tilt=-2.0, turn=-6.0)
+    body(c, 17, tilt=-2.0, turn=-6.0)
+    # the glint (f18) and the jump
+    body(c, 19, tilt=0.0, turn=0.0, z=-0.018, i="snap")
+    jump(c, 21, 24, 28, 0.06)
+    body(c, 22, z=0.0, tilt=0.0, lean=-4.0)
+    body(c, 28, z=0.0, lean=0.0, i="in")
+    thud_track(c, [(0, 1.0, "ease"), (28, 1.0, "in"), (29, 0.975, "out"), (33, 1.0, "ease")])
+    plant_both(c, 0, w=1.0, off=(0, 0, 0))
+    plant_both(c, 21, w=1.0)
+    plant_both(c, 22, w=0.0)
+    plant_both(c, 27, w=0.0)
+    plant_both(c, 28, w=1.0, i="in")
+    legs(c, 0, kick=0.0, foot_up=0.0, out=0.0)
+    legs(c, 21, kick=0.0, foot_up=0.0, out=0.0)
+    legs(c, 23, kick=4.0, foot_up=-25.0, out=14.0, i="snap")
+    legs(c, 28, kick=0.0, foot_up=0.0, out=0.0, i="in")
+    arms(c, 0, raise_=0.0, hand=0.0)
+    arms(c, 19, raise_=-10.0, hand=-6.0)
+    arms_up(c, 22, raise_=110.0, hand=30.0, ls=1.35, up=0.10, i="snap")
+    arm(c, "L", 29, raise_=10.0, hand=0.0, slide=(0, 0, 0), ls=1.0, hls=1.0)
+    arm(c, "R", 29, raise_=10.0, hand=0.0, slide=(0, 0, 0), ls=1.0, hls=1.0)
+    # looks behind: one side, then the other, mittens up like a boxer
+    body(c, 34, tilt=-12.0, turn=-22.0)
+    body(c, 44, tilt=-13.0, turn=-24.0)
+    body(c, 50, tilt=12.0, turn=22.0)
+    body(c, 60, tilt=13.0, turn=24.0)
+    body(c, 66, tilt=0.0, turn=0.0)
+    arms(c, 36, raise_=40.0, fwd=30.0, hand=20.0)
+    arms(c, 60, raise_=40.0, fwd=30.0, hand=20.0)
+    c.plant("L", 34, off=(0, 0, 0))
+    c.plant("L", 38, off=(0, 0, 0.014))
+    c.plant("L", 46, off=(0, 0, 0.0))
+    c.plant("R", 50, off=(0, 0, 0))
+    c.plant("R", 54, off=(0, 0, 0.014))
+    c.plant("R", 62, off=(0, 0, 0.0))
+    # it was its own crystals: a pat on them, a giggle
+    arms_up(c, 70, raise_=118.0, hand=-40.0, ls=1.45, up=0.11, side="R")
+    for f in (72, 76):
+        arms_up(c, f, raise_=124.0, hand=-56.0, ls=1.5, up=0.11, side="R", i="smooth")
+        arms_up(c, f + 2, raise_=116.0, hand=-26.0, ls=1.45, up=0.11, side="R", i="smooth")
+    arm(c, "R", 84, raise_=0.0, hand=0.0, fwd=0.0, slide=(0, 0, 0), ls=1.0, hls=1.0)
+    arm(c, "L", 70, raise_=0.0, hand=0.0, fwd=0.0)
+    body(c, 70, tilt=-8.0, lean=0.0)
+    body(c, 80, tilt=-4.0)
+    body(c, 84, tilt=0.0)
+    gaze(c, 0, 0.0, 0.0)
+    gaze(c, 6, -0.5, -0.1)
+    gaze(c, 17, -0.5, -0.1)
+    gaze(c, 19, 0.0, 0.6, pupil=0.6, i="snap")
+    gaze(c, 30, 0.0, 0.3, pupil=1.0)
+    gaze(c, 34, -0.85, 0.5, i="snap")
+    gaze(c, 46, -0.8, 0.45)
+    gaze(c, 48, 0.85, 0.5, i="snap")
+    gaze(c, 62, 0.8, 0.45)
+    gaze(c, 64, 0.0, 0.85, i="snap")       # up at its crystals
+    gaze(c, 70, -0.1, 0.8)
+    gaze(c, 80, 0.15, 0.05)
+    lids(c, 0, up=0.0)
+    lids(c, 19, up=0.0, shape=4, brow=14.0, i="const")
+    lids(c, 30, up=0.0, shape=0, brow=10.0, i="const")
+    lids(c, 34, up=0.25, low=0.15, brow=-8.0)
+    lids(c, 62, up=0.2, low=0.1, brow=-6.0)
+    lids(c, 65, up=0.0, low=0.0, shape=4, brow=6.0, i="const")
+    lids(c, 70, up=0.0, shape=1, brow=0.0, i="const")
+    lids(c, 82, shape=0, i="const")
+    mouth(c, 0, shape=0, open_=0.0, i="const")
+    mouth(c, 19, shape=1, open_=0.85, i="const")
+    mouth(c, 30, shape=2, open_=0.15, i="const")
+    mouth(c, 34, shape=6, width=-0.2, i="const")
+    mouth(c, 65, shape=1, open_=0.3, i="const")
+    mouth(c, 70, shape=3, open_=0.35, width=0.35, i="const")
+    mouth(c, 82, shape=0, open_=0.0, width=0.3, i="const")
+    fx(c, 17, light=0.12, blush=0.25)
+    fx(c, 18, light=1.0, i="snap")
+    fx(c, 26, light=0.2)
+    fx(c, 63, light=0.15)
+    fx(c, 65, light=0.7, i="snap")
+    fx(c, 72, light=0.5, blush=0.75)
+    fx(c, 84, light=0.2, blush=0.45)
+    geode(c, 17, bristle=0.0, mode=CALM, i="const")
+    geode(c, 18, bristle=0.6, mode=FLASH, i="snap")
+    geode(c, 22, bristle=0.9, mode=FLICKER, flicker=0.6, i="const")
+    geode(c, 30, bristle=0.0, flicker=0.0, mode=CALM, i="const")
+    geode(c, 65, mode=TWINKLE, i="const")
+    geode(c, 82, mode=CALM, i="const")
+    rattle(c, 29, 10, amp=3.0)
+    c.event("sparkle", 18)
+    c.event("crystal_flash", 18)
+    c.event("land", 28)
+    c.event("clunk", 28)
+    c.event("sparkle_2", 65)
+    limb_follow(c, 0.7)
+    crystal_follow(c)
+    return c
+
+
+def idle_hop():
+    c = Clip("idle_hop", 36, False, 2, "S Q",
+             "A tiny happy hop, as much as a stone can: a deep crouch, 5 cm of air, a thud and a dust puff, a "
+             "proud wobble")
+    stand(c)
+    rest_face(c)
+    body(c, 0, z=0.0, lean=0.0)
+    body(c, 7, z=-0.032, lean=3.0)
+    body(c, 9, z=0.0, lean=-3.0, i="snap")
+    body(c, 19, z=0.0, lean=3.0, i="in")
+    body(c, 21, z=-0.008, lean=-1.0, i="out")
+    body(c, 27, z=0.0, lean=0.5)
+    body(c, 36, z=0.0, lean=0.0)
+    jump(c, 8, 13, 19, 0.05)
+    thud_track(c, [(0, 1.0, "ease"), (19, 1.0, "in"), (20, 0.97, "out"), (24, 1.0, "ease")])
+    plant_both(c, 0, w=1.0, off=(0, 0, 0))
+    plant_both(c, 8, w=1.0)
+    plant_both(c, 9, w=0.0)
+    plant_both(c, 18, w=0.0)
+    plant_both(c, 19, w=1.0, i="in")
+    legs(c, 0, foot_up=0.0, kick=0.0)
+    legs(c, 9, foot_up=0.0, kick=0.0)
+    legs(c, 11, foot_up=-30.0, kick=6.0, i="snap")
+    legs(c, 19, foot_up=0.0, kick=0.0, i="in")
+    arms(c, 0, raise_=0.0, hand=0.0)
+    arms(c, 7, raise_=-18.0, hand=-10.0)
+    arms_up(c, 11, raise_=80.0, hand=20.0, ls=1.15, up=0.05, i="snap")
+    arm(c, "L", 20, raise_=-14.0, hand=-10.0, slide=(0, 0, 0), ls=1.0, hls=1.0, i="snap")
+    arm(c, "R", 20, raise_=-14.0, hand=-10.0, slide=(0, 0, 0), ls=1.0, hls=1.0, i="snap")
+    arms(c, 30, raise_=0.0, hand=0.0)
+    rock(c, 22, 3.0, 8, 3, comp=1)
+    lids(c, 6, shape=1, i="const")
+    lids(c, 19, shape=2, i="const")
+    lids(c, 22, shape=1, i="const")
+    lids(c, 34, shape=0, i="const")
+    mouth(c, 6, shape=3, open_=0.5, width=0.3, i="const")
+    mouth(c, 19, shape=6, open_=0.0, i="const")
+    mouth(c, 22, shape=0, open_=0.0, width=0.4, i="const")
+    fx(c, 12, light=0.6)
+    fx(c, 30, light=0.2, blush=0.45)
+    geode(c, 9, bristle=0.4)
+    geode(c, 19, bristle=0.0, i="snap")
+    rattle(c, 19, 10, amp=3.0)
+    c.event("jump", 8)
+    c.event("land", 19)
+    c.event("dust_puff", 19)
+    limb_follow(c, 0.9)
+    crystal_follow(c)
+    return c
+
+
+def idle_hum():
+    c = Clip("idle_hum", 120, False, 2, "S F",
+             "Hums with its eyes closed, rocking slowly from foot to foot, the crystals breathing light with the "
+             "tune; it opens its eyes, rolls them up to its crystals and gazes at them, smitten, a happy sigh")
+    stand(c)
+    rest_face(c)
+    body(c, 0, tilt=0.0, turn=0.0)
+    for k, f in enumerate(range(10, 110, 20)):
+        a = 8.0 if k % 2 == 0 else -8.0
+        body(c, f, tilt=a, turn=0.6 * a, x=0.0045 * a, i="smooth")
+        body(c, f, z=0.0, layer="bob")
+        body(c, f + 10, z=0.006, layer="bob")
+    body(c, 0, z=0.0, layer="bob")
+    body(c, 120, z=0.0, layer="bob")
+    body(c, 120, tilt=0.0, turn=0.0, x=0.0)
+    # the gaze up at its crystals: the whole stone tips back to see them
+    body(c, 0, lean=0.0, layer="admire")
+    body(c, 48, lean=0.0, layer="admire")
+    body(c, 58, lean=-9.0, layer="admire")
+    body(c, 88, lean=-10.0, layer="admire")
+    body(c, 100, lean=0.0, layer="admire")
+    for k, f in enumerate(range(10, 110, 20)):
+        side = "L" if k % 2 == 1 else "R"
+        c.plant(side, f, off=(0, 0, 0.0), i="out")
+        c.plant(side, f + 5, off=(0, 0, 0.018), i="in")
+        c.plant(side, f + 10, off=(0, 0, 0.0))
+    c.plant("L", 0, w=1.0, off=(0, 0, 0))
+    c.plant("R", 0, w=1.0, off=(0, 0, 0))
+    arms(c, 0, raise_=0.0, hand=0.0)
+    for k, f in enumerate(range(10, 50, 20)):
+        a = 14.0 if k % 2 == 0 else 4.0
+        arm(c, "L", f, raise_=a, hand=6.0, i="smooth")
+        arm(c, "R", f, raise_=18.0 - a, hand=6.0, i="smooth")
+    # mittens to its cheeks, smitten
+    reach(c, "L", 56, 0.15, 0.36, out=0.05, bend=-20.0)
+    reach(c, "R", 56, 0.15, 0.36, out=0.05, bend=-20.0)
+    reach(c, "L", 90, 0.15, 0.36, out=0.05, bend=-20.0)
+    reach(c, "R", 90, 0.15, 0.36, out=0.05, bend=-20.0)
+    arm(c, "L", 104, raise_=0.0, hand=0.0, slide=(0, 0, 0), ls=1.0, hls=1.0)
+    arm(c, "R", 104, raise_=0.0, hand=0.0, slide=(0, 0, 0), ls=1.0, hls=1.0)
+    gaze(c, 0, 0.0, 0.0)
+    gaze(c, 48, 0.0, 0.0)
+    gaze(c, 52, 0.0, 0.95, pupil=1.25, wet=0.0, i="ease")
+    gaze(c, 92, 0.05, 0.9, pupil=1.25, wet=0.6)
+    gaze(c, 104, 0.0, 0.0, pupil=1.0, wet=0.0)
+    lids(c, 6, up=1.0, shape=1, i="const")
+    lids(c, 48, up=1.0, shape=1, i="const")
+    lids(c, 50, up=0.0, shape=0, brow=6.0, i="const")
+    lids(c, 56, up=0.0, shape=5, brow=8.0, i="const")
+    blink(c, 74, base=0.0)
+    lids(c, 92, shape=1, up=0.0, brow=0.0, i="const")
+    lids(c, 110, shape=0, up=0.0, i="const")
+    mouth(c, 6, shape=1, open_=0.12, width=-0.3, i="const")
+    for f in range(14, 48, 10):
+        mouth(c, f, open_=0.22)
+        mouth(c, f + 5, open_=0.08)
+    mouth(c, 50, shape=1, open_=0.3, i="const")
+    mouth(c, 56, shape=3, open_=0.25, width=0.4, i="const")
+    mouth(c, 92, shape=1, open_=0.18, i="const")         # the happy sigh
+    mouth(c, 100, shape=0, open_=0.0, width=0.35, i="const")
+    fx(c, 6, light=0.12, blush=0.25)
+    for f in range(10, 50, 10):
+        fx(c, f, light=0.55 if (f // 10) % 2 else 0.3)
+    fx(c, 56, light=0.85, blush=0.6)
+    fx(c, 88, light=0.85, blush=0.7)
+    fx(c, 112, light=0.2, blush=0.4)
+    geode(c, 6, mode=TWINKLE, i="const")
+    geode(c, 50, bristle=0.0, mode=BREATHE, i="const")
+    geode(c, 60, bristle=0.45)
+    geode(c, 88, bristle=0.45)
+    geode(c, 104, bristle=0.0)
+    geode(c, 112, mode=CALM, i="const")
+    c.event("sparkle", 58)
+    limb_follow(c, 0.5)
+    crystal_follow(c)
+    return c
+
+
+def idle_trip():
+    c = Clip("idle_trip", 78, False, 2, "S B",
+             "Trips over nothing: a toe catches, it pitches over, arms windmilling, hops once and plonks down on its "
+             "round bottom with a puff of dust; rocks, dazed; heaves itself up, pats the dust off, and stands "
+             "chin up, mittens on its hips, as if it meant it; then sees you saw, and blushes")
+    stand(c)
+    rest_face(c)
+    body(c, 0, tilt=0.0, lean=0.0, z=0.0, x=0.0)
+    # a little step with the screen-right foot, and the toe catches
+    c.plant("L", 2, off=(0, 0, 0))
+    c.plant("L", 6, off=(0.01, -0.03, 0.035), i="out")
+    c.plant("L", 9, off=(0.02, -0.05, 0.0), i="in")
+    c.k("foot_L", 0, rot=(0, 0, 0)).k("foot_L", 6, rot=(-15, 0, 0)).k("foot_L", 9, rot=(4, 0, 0), i="in")
+    body(c, 5, tilt=-3.0, z=0.006)
+    body(c, 10, tilt=10.0, lean=6.0, z=-0.004, i="in")          # over the caught toe
+    body(c, 14, tilt=18.0, lean=8.0, z=-0.008)
+    # a hop to save it
+    hop(c, 0, 0.0)
+    hop(c, 15, 0.0, i="out")
+    hop(c, 18, 0.05, i="in")
+    hop(c, 22, 0.0, i="in")
+    body(c, 18, tilt=8.0, lean=4.0, z=0.0)
+    body(c, 22, tilt=10.0, lean=4.0, z=0.0)
+    plant_both(c, 15, w=1.0)
+    plant_both(c, 17, w=0.0)
+    plant_both(c, 21, w=0.0)
+    legs(c, 0, kick=0.0, foot_up=0.0, out=0.0)
+    legs(c, 14, kick=0.0, foot_up=0.0, out=0.0)
+    leg(c, "L", 17, kick=14.0, foot_up=-20.0, out=18.0)
+    leg(c, "R", 17, kick=-8.0, foot_up=-10.0, out=-6.0)
+    # ...and down it goes, onto its bottom
+    legs(c, 20, kick=0.0, foot_up=0.0, out=0.0)
+    plant_both(c, 22, w=1.0, off=(0.02, -0.06, 0.03), i="in")
+    thud_track(c, [(0, 1.0, "ease"), (24, 1.0, "in"), (25, 0.975, "out"), (29, 1.0, "ease")])
+    sit(c, 25, lean=4.0, tilt=12.0, i="in")
+    sit(c, 29, lean=2.0, tilt=-8.0)
+    sit(c, 33, lean=3.0, tilt=4.0)
+    sit(c, 36, lean=2.0, tilt=-1.0)
+    _get_up(c, 37)
+    flail(c, 9, 24, period=6.0, amp=30.0, base=60.0)
+    arms(c, 0, raise_=0.0, hand=0.0)
+    arms(c, 8, raise_=0.0, hand=0.0)
+    arms(c, 25, raise_=28.0, hand=12.0, i="snap")
+    arms(c, 30, raise_=-6.0, hand=-4.0)
+    # the pats, looking down at itself
+    body(c, 47, lean=0.0, tilt=0.0)
+    body(c, 50, lean=7.0)
+    _pats(c, 51)
+    body(c, 70, lean=7.0)
+    # chin up, mittens on its hips, a sparkle
+    body(c, 66, lean=7.0, turn=0.0)
+    body(c, 70, lean=-7.0, turn=10.0)
+    _hips(c, 68)
+    body(c, 76, lean=-2.0, turn=4.0)
+    body(c, 78, lean=0.0, turn=0.0)
+    arm(c, "L", 76, raise_=-18.0, hand=-30.0, fwd=-6.0, slide=(0, 0, 0), ls=1.0, hls=1.0)
+    arm(c, "R", 76, raise_=-18.0, hand=-30.0, fwd=-6.0, slide=(0, 0, 0), ls=1.0, hls=1.0)
+    gaze(c, 0, 0.0, 0.0)
+    gaze(c, 4, 0.2, -0.6)
+    gaze(c, 10, 0.6, -0.4, pupil=0.75, i="snap")
+    gaze(c, 25, 0.0, 0.0, pupil=1.0)
+    gaze(c, 48, 0.0, -0.8)
+    gaze(c, 66, 0.0, -0.6)
+    gaze(c, 69, 0.55, 0.45, i="snap")
+    gaze(c, 73, -0.05, 0.0, i="snap")           # ...you saw that
+    lids(c, 9, up=0.0, shape=4, brow=12.0, i="const")
+    lids(c, 25, up=0.0, shape=3, brow=0.0, i="const")       # stars
+    lids(c, 35, up=0.3, shape=0, brow=8.0, i="const")
+    lids(c, 37, up=1.0, i="in")
+    lids(c, 40, up=0.2, brow=4.0)
+    lids(c, 48, up=0.35, low=0.0, brow=-2.0)
+    lids(c, 68, up=0.45, low=0.1, shape=0, brow=-10.0, i="ease")   # smug
+    lids(c, 73, up=0.0, low=0.0, shape=4, brow=10.0, i="const")
+    lids(c, 76, up=0.15, shape=0, brow=8.0, i="const")
+    mouth(c, 9, shape=1, open_=0.7, i="const")
+    mouth(c, 25, shape=2, open_=0.15, i="const")
+    mouth(c, 38, shape=6, width=-0.2, i="const")
+    mouth(c, 48, shape=7, open_=0.0, i="const")
+    mouth(c, 68, shape=0, open_=0.0, width=0.55, i="const")
+    mouth(c, 73, shape=2, open_=0.05, width=-0.1, i="const")
+    fx(c, 9, light=0.12, blush=0.25)
+    fx(c, 10, light=0.55, i="snap")
+    fx(c, 26, light=0.15)
+    fx(c, 66, light=0.12)
+    fx(c, 69, light=0.75, i="snap")
+    fx(c, 72, blush=0.3)
+    fx(c, 76, blush=1.0, light=0.4)
+    fx(c, 78, blush=0.85, light=0.3)
+    geode(c, 9, flicker=0.0, mode=CALM, i="const")
+    geode(c, 10, flicker=0.8, mode=FLICKER, i="const")
+    geode(c, 26, flicker=0.0, mode=CALM, i="const")
+    geode(c, 68, bristle=0.0, mode=CALM, i="const")
+    geode(c, 69, bristle=0.5, mode=TWINKLE, i="snap")
+    geode(c, 76, bristle=0.1, mode=CALM, i="const")
+    rattle(c, 25, 10, amp=3.0)
+    c.event("clunk", 25)
+    c.event("dust_puff", 25)
+    c.event("sparkle", 69)
+    limb_follow(c, 0.7)
+    crystal_follow(c)
+    return c
+
+
+def idle_balance():
+    c = Clip("idle_balance", 90, False, 2, "S B",
+             "Practises being brave: plants its feet wide, flexes both little arms, the crystals bristling up "
+             "like a crest, a fierce frown; strikes a hero pose, one mitten to the sky; then sees you watching, "
+             "freezes, blushes to the crystals, folds them down and hides its face behind its mittens; peeks")
+    stand(c)
+    rest_face(c)
+    body(c, 0, tilt=0.0, z=0.0, lean=0.0, turn=0.0)
+    # feet wide, a crouch, then puffed up
+    c.plant("L", 4, off=(0, 0, 0))
+    c.plant("L", 7, off=(0.03, 0, 0.03), i="out")
+    c.plant("L", 9, off=(0.05, 0, 0.0), i="in")
+    c.plant("R", 9, off=(0, 0, 0))
+    c.plant("R", 12, off=(-0.03, 0, 0.03), i="out")
+    c.plant("R", 14, off=(-0.05, 0, 0.0), i="in")
+    body(c, 8, tilt=-5.0, z=0.004)
+    body(c, 13, tilt=5.0, z=0.004)
+    body(c, 17, tilt=0.0, z=-0.022)
+    body(c, 21, tilt=0.0, z=0.010, lean=-4.0, i="out")
+    body(c, 36, tilt=0.0, z=0.010, lean=-4.0)
+    osc(c, "cog", "rot", 1, 1.2, 3, f0=22, f1=36, layer="tremble", env=decay(22, 30))
+    # the flex: arms up, mittens bent in
+    arms(c, 0, raise_=0.0, hand=0.0)
+    arms(c, 16, raise_=-16.0, hand=-10.0)
+    arms_up(c, 21, raise_=96.0, hand=-80.0, ls=1.25, up=0.08, i="snap")
+    for f in (25, 31):       # pumps: I am strong
+        arms_up(c, f, raise_=58.0, hand=-60.0, ls=1.1, up=0.04, i="smooth")
+        arms_up(c, f + 3, raise_=100.0, hand=-85.0, ls=1.25, up=0.09, i="smooth")
+    arms_up(c, 37, raise_=96.0, hand=-80.0, ls=1.25, up=0.08)
+    # the hero pose: a turn, one mitten to the sky, the other on its hip
+    body(c, 42, tilt=-8.0, turn=-12.0, z=0.010, lean=-5.0)
+    body(c, 52, tilt=-9.0, turn=-13.0, z=0.010, lean=-5.0)
+    # the mitten up and out to the side, clear of the stone's outline (straight up it would hug the shell)
+    arms_up(c, 42, raise_=82.0, fwd=10.0, hand=14.0, ls=1.6, up=0.05, side="L", i="snap")
+    arms_up(c, 52, raise_=84.0, fwd=10.0, hand=16.0, ls=1.6, up=0.05, side="L")
+    arm(c, "R", 42, raise_=-24.0, hand=-45.0, fwd=-8.0, slide=(0, 0, 0), ls=1.0, hls=1.0)
+    arm(c, "R", 52, raise_=-24.0, hand=-45.0, fwd=-8.0, slide=(0, 0, 0), ls=1.0, hls=1.0)
+    # sees you: freezes...
+    body(c, 56, tilt=-9.0, turn=-6.0, z=0.010, lean=-5.0)
+    # ...and shrinks: feet back in, crystals folded, face hidden
+    body(c, 62, tilt=4.0, turn=4.0, z=-0.012, lean=4.0)
+    body(c, 80, tilt=3.0, turn=3.0, z=-0.010, lean=4.0)
+    body(c, 90, tilt=0.0, turn=0.0, z=0.0, lean=0.0)
+    c.plant("L", 58, off=(0.05, 0, 0.0))
+    c.plant("L", 61, off=(0.025, 0, 0.025), i="out")
+    c.plant("L", 63, off=(0.0, 0, 0.0), i="in")
+    c.plant("R", 62, off=(-0.05, 0, 0.0))
+    c.plant("R", 65, off=(-0.025, 0, 0.025), i="out")
+    c.plant("R", 67, off=(0.0, 0, 0.0), i="in")
+    cover_eyes(c, 62, i="out")
+    cover_eyes(c, 72)
+    cover_eyes(c, 76, side="L", peek=1.0)              # a peek between the mitts
+    cover_eyes(c, 80, side="L", peek=1.0)
+    arm(c, "L", 88, raise_=0.0, hand=0.0, slide=(0, 0, 0), ls=1.0, hls=1.0)
+    arm(c, "R", 86, raise_=0.0, hand=0.0, slide=(0, 0, 0), ls=1.0, hls=1.0)
+    gaze(c, 0, 0.0, 0.0)
+    gaze(c, 16, 0.0, 0.1)
+    gaze(c, 42, 0.45, 0.55, i="snap")
+    gaze(c, 53, 0.45, 0.55)
+    gaze(c, 55, 0.0, 0.0, pupil=0.7, i="snap")       # you!
+    gaze(c, 74, 0.0, -0.3, pupil=1.0)
+    gaze(c, 77, 0.35, 0.0, i="snap")
+    gaze(c, 86, 0.0, 0.0)
+    lids(c, 0, up=0.0)
+    lids(c, 17, up=0.3, low=0.2, brow=-16.0)           # fierce
+    lids(c, 42, up=0.2, low=0.15, brow=-14.0)
+    lids(c, 55, up=0.0, low=0.0, shape=4, brow=14.0, i="const")
+    lids(c, 62, up=1.0, shape=2, brow=10.0, i="const")
+    lids(c, 76, up=0.1, shape=0, brow=10.0, i="const")
+    lids(c, 88, up=0.05, brow=0.0)
+    mouth(c, 17, shape=6, open_=0.0, width=-0.4, i="const")
+    mouth(c, 42, shape=3, open_=0.45, width=0.2, i="const")       # a battle cry
+    mouth(c, 55, shape=1, open_=0.3, i="const")
+    mouth(c, 62, shape=2, open_=0.05, width=-0.3, i="const")
+    mouth(c, 86, shape=0, open_=0.0, width=0.1, i="const")
+    fx(c, 16, light=0.12, blush=0.25)
+    fx(c, 21, light=0.8, i="snap")
+    fx(c, 40, light=0.6)
+    fx(c, 42, light=1.0, i="snap")
+    fx(c, 54, light=0.8, blush=0.25)
+    fx(c, 58, blush=1.0, light=0.3)
+    fx(c, 80, blush=1.0, light=0.15)
+    fx(c, 90, blush=0.6, light=0.12)
+    geode(c, 16, bristle=0.0, mode=CALM, i="const")
+    geode(c, 21, bristle=1.0, mode=FLASH, i="snap")
+    geode(c, 30, mode=TWINKLE, i="const")
+    geode(c, 54, bristle=1.0)
+    geode(c, 58, bristle=-0.7, mode=DIM, i="ease")
+    geode(c, 84, bristle=-0.3)
+    geode(c, 90, bristle=0.0, mode=CALM, i="const")
+    rattle(c, 21, 8, amp=2.0)
+    c.event("crystal_flash", 21)
+    c.event("sparkle", 42)
+    limb_follow(c, 0.6)
+    crystal_follow(c)
+    return c
+
+
+def idle_slow_blink():
+    c = Clip("idle_slow_blink", 54, False, 2, "L S B F",
+             "Looked at a while: holds your gaze with a small smile, a slow blink, the blush creeps up and up, the "
+             "crystals warm; its eyes slide away, come back, and it squirms, a mitten to its cheek, a foot "
+             "scuffing the floor")
+    stand(c)
+    rest_face(c)
+    body(c, 0, lean=0.0, tilt=0.0, turn=0.0)
+    body(c, 14, lean=3.0, tilt=3.0)
+    body(c, 26, lean=3.0, tilt=3.0)
+    body(c, 32, lean=4.0, tilt=-6.0, turn=-8.0)        # eyes away, the stone turns with them
+    body(c, 38, lean=4.0, tilt=6.0, turn=4.0)
+    body(c, 44, lean=4.0, tilt=-4.0, turn=-3.0)        # the squirm
+    body(c, 50, lean=2.0, tilt=2.0, turn=0.0)
+    body(c, 54, lean=0.0, tilt=0.0, turn=0.0)
+    gaze(c, 0, 0.0, 0.0)
+    gaze(c, 4, 0.25, 0.15)
+    gaze(c, 26, 0.25, 0.15)
+    gaze(c, 29, -0.6, -0.45, i="snap")
+    gaze(c, 36, -0.5, -0.4)
+    gaze(c, 38, 0.2, 0.0, i="snap")                    # a peek back
+    gaze(c, 41, -0.3, -0.6, i="snap")
+    gaze(c, 52, 0.0, -0.1)
+    lids(c, 4, up=0.0)
+    lids(c, 10, up=0.0)
+    lids(c, 16, up=1.0, shape=0, i="in")
+    lids(c, 18, up=1.0, shape=1, i="const")
+    lids(c, 24, up=1.0, shape=1)
+    lids(c, 26, up=0.1, shape=0, brow=6.0, i="const")
+    lids(c, 30, up=0.35, low=0.1, brow=10.0)
+    lids(c, 40, up=0.2, low=0.1, brow=10.0)
+    lids(c, 52, up=0.05, low=0.0, brow=2.0)
+    mouth(c, 6, shape=0, width=0.35)
+    mouth(c, 28, shape=2, open_=0.05, width=0.0, i="const")
+    mouth(c, 40, shape=0, open_=0.0, width=0.3, i="const")
+    fx(c, 4, light=0.12, blush=0.25)
+    fx(c, 20, light=0.45, blush=0.6)
+    fx(c, 30, light=0.6, blush=0.9)
+    fx(c, 40, light=0.6, blush=1.0)
+    fx(c, 54, light=0.3, blush=0.7)
+    geode(c, 18, mode=BREATHE, i="const")
+    geode(c, 46, mode=CALM, i="const")
+    # a mitten up to its cheek, the other foot scuffing
+    arm(c, "R", 0, raise_=0.0, hand=0.0)
+    arm(c, "R", 28, raise_=0.0, hand=0.0)
+    reach(c, "R", 34, 0.15, 0.36, out=0.05, bend=-20.0)
+    reach(c, "R", 46, 0.15, 0.36, out=0.05, bend=-20.0)
+    arm(c, "R", 54, raise_=0.0, hand=0.0, slide=(0, 0, 0), ls=1.0, hls=1.0)
+    arm(c, "L", 0, raise_=0.0, hand=0.0)
+    arm(c, "L", 34, raise_=-12.0, fwd=-20.0, hand=-20.0)
+    arm(c, "L", 50, raise_=0.0, fwd=0.0, hand=0.0)
+    c.plant("L", 0, w=1.0, off=(0, 0, 0))
+    c.plant("R", 0, w=1.0, off=(0, 0, 0))
+    c.plant("L", 36, off=(0, 0, 0))
+    c.plant("L", 37, off=(0, 0, 0.008), i="out")
+    c.plant("L", 39, off=(0.01, -0.03, 0.012))
+    c.plant("L", 42, off=(0.01, 0.0, 0.004))
+    c.plant("L", 45, off=(0.01, -0.03, 0.012))
+    c.plant("L", 49, off=(0, 0, 0))
+    c.k("foot_L", 0, rot=(0, 0, 0)).k("foot_L", 39, rot=(-20, 0, 0)).k("foot_L", 42, rot=(10, 0, 0))
+    c.k("foot_L", 45, rot=(-20, 0, 0)).k("foot_L", 49, rot=(0, 0, 0))
+    limb_follow(c, 0.5)
+    return c
+
+
+def idle_check_time():
+    c = Clip("idle_check_time", 72, False, 2, "S B F",
+             "Looks at its mitten like at a watch, taps it, holds it to its ear, nods: a meeting soon")
+    stand(c)
+    rest_face(c)
+    reach(c, "L", 10, 0.13, 0.36, out=0.06, bend=-40.0)
+    reach(c, "L", 30, 0.13, 0.36, out=0.06, bend=-40.0)
+    arm(c, "L", 0, raise_=0.0, hand=0.0)
+    arms_up(c, 38, raise_=96.0, hand=-60.0, ls=1.2, up=0.10, side="L")     # to its ear
+    arms_up(c, 52, raise_=96.0, hand=-60.0, ls=1.2, up=0.10, side="L")
+    arm(c, "L", 62, raise_=0.0, hand=0.0, slide=(0, 0, 0), ls=1.0, hls=1.0)
+    arm(c, "R", 0, raise_=0.0, fwd=0.0, hand=0.0)
+    arm(c, "R", 14, raise_=34.0, fwd=40.0, hand=10.0)
+    for f in (18, 22):        # two taps on the "watch"
+        arm(c, "R", f, raise_=40.0, fwd=58.0, hand=-20.0, i="snap")
+        arm(c, "R", f + 2, raise_=34.0, fwd=40.0, hand=10.0)
+    arm(c, "R", 32, raise_=0.0, fwd=0.0, hand=0.0)
+    body(c, 0, lean=0.0, tilt=0.0)
+    body(c, 10, lean=7.0, tilt=3.0)
+    body(c, 30, lean=7.0, tilt=3.0)
+    body(c, 40, lean=0.0, tilt=10.0)
+    body(c, 52, lean=0.0, tilt=10.0)
+    for f in (54, 60):
+        body(c, f, lean=0.0, layer="nod")
+        body(c, f + 3, lean=6.0, layer="nod")
+    body(c, 66, lean=0.0, layer="nod")
+    body(c, 0, lean=0.0, layer="nod")
+    body(c, 70, lean=0.0, tilt=0.0)
+    gaze(c, 0, 0.0, 0.0)
+    gaze(c, 8, 0.35, -0.6, i="snap")
+    gaze(c, 32, 0.0, 0.3)
+    gaze(c, 40, -0.3, 0.2)
+    gaze(c, 62, 0.0, 0.0)
+    lids(c, 10, up=0.2, brow=-4.0)
+    lids(c, 40, up=0.6, shape=0, brow=2.0)
+    lids(c, 56, up=0.0, brow=0.0)
+    mouth(c, 10, shape=7, i="const")
+    mouth(c, 40, shape=1, open_=0.15, i="const")
+    mouth(c, 56, shape=0, open_=0.0, width=0.2, i="const")
+    fx(c, 20, light=0.4)
+    fx(c, 26, light=0.12)
+    limb_follow(c, 0.5)
+    return c
+
+
+def come_back_tada():
+    c = Clip("come_back_tada", 40, False, 2, "S Q",
+             "Back from hiding: a crouch, arms up in a V, sparkle eyes, the crystals bristling and flashing, a "
+             "shimmy that rattles them")
+    stand(c)
+    rest_face(c)
+    body(c, 0, z=0.0)
+    body(c, 5, z=-0.026, lean=3.0)
+    body(c, 9, z=0.008, lean=-5.0, i="snap")
+    body(c, 14, z=0.004, lean=-3.0)
+    body(c, 30, z=0.004, lean=-3.0)
+    body(c, 36, z=0.0, lean=0.0)
+    osc(c, "cog", "rot", 1, 5.0, 6, f0=12, f1=30)
+    arms(c, 0, raise_=0.0, hand=0.0)
+    arms(c, 5, raise_=-16.0, hand=-8.0)
+    arms_up(c, 9, raise_=112.0, hand=-16.0, ls=1.45, up=0.10, i="snap")
+    arms_up(c, 30, raise_=110.0, hand=-14.0, ls=1.4, up=0.10)
+    arm(c, "L", 38, raise_=0.0, hand=0.0, slide=(0, 0, 0), ls=1.0, hls=1.0)
+    arm(c, "R", 38, raise_=0.0, hand=0.0, slide=(0, 0, 0), ls=1.0, hls=1.0)
+    lids(c, 5, up=0.0, low=0.3, shape=1, i="const")
+    lids(c, 9, up=0.1, low=0.2, shape=5, i="const")
+    lids(c, 34, up=0.0, low=0.0, shape=0, i="const")
+    mouth(c, 5, shape=3, open_=0.6, width=0.3, i="const")
+    mouth(c, 36, shape=0, open_=0.0, width=0.25, i="const")
+    fx(c, 8, light=0.12)
+    fx(c, 10, light=1.0, blush=0.6, i="snap")
+    fx(c, 26, light=0.4)
+    fx(c, 40, blush=0.4, light=0.15)
+    geode(c, 8, bristle=0.0, mode=CALM, i="const")
+    geode(c, 9, bristle=1.0, mode=FLASH, i="snap")
+    geode(c, 24, bristle=0.5, mode=TWINKLE, i="const")
+    geode(c, 40, bristle=0.0, mode=CALM, i="const")
+    rattle(c, 12, 18, amp=2.5)
+    c.event("tada", 9)
+    c.event("sparkle", 9)
+    limb_follow(c, 0.8)
+    return c
+
+
+def hide_burrow():
+    c = Clip("hide_burrow", 30, False, 1, "S",
+             "Into the floor: a deep crouch with a mischievous grin, a spring up, limbs tucked and crystals folded "
+             "with a little twist, and down it plunges like the stone it is, faster and faster, the crystal tips "
+             "glinting as they go")
+    rest_face(c)
+    body(c, 0, z=0.0, lean=0.0, tilt=0.0)
+    body(c, 5, z=-0.026, lean=5.0, tilt=-3.0)
+    body(c, 8, z=-0.036, lean=6.0, tilt=-4.0)
+    body(c, 10, z=0.012, lean=-3.0, tilt=0.0, i="snap")
+    body(c, 13, z=0.0, lean=0.0, tilt=12.0)                 # the twist at the top
+    body(c, 20, z=0.0, lean=2.0, tilt=4.0)
+    body(c, 30, z=0.0, lean=0.0, tilt=0.0)
+    # its own plunge on top of the behaviour's arc (on the shell, which the runtime keeps in the air too): a
+    # stone hangs at the top for no time and accelerates into the floor
+    body(c, 0, z=0.0, layer="plunge")
+    body(c, 10, z=0.0, layer="plunge", i="in")
+    body(c, 15, z=-0.06, layer="plunge", i="in")
+    body(c, 22, z=-0.26, layer="plunge", i="linear")
+    body(c, 30, z=-0.38, layer="plunge")
+    plant_both(c, 0, w=1.0, off=(0, 0, 0))
+    plant_both(c, 8, w=1.0)
+    plant_both(c, 10, w=0.0)
+    tuck(c, 0, 0.0)
+    tuck(c, 9, 0.0)
+    tuck(c, 14, 1.0, i="snap")
+    tuck(c, 30, 1.0)
+    arms(c, 0, raise_=0.0, hand=0.0)
+    arms(c, 7, raise_=-18.0, hand=-8.0)
+    gaze(c, 2, 0.4, -0.3, i="snap")                         # a sly look out first
+    gaze(c, 8, 0.0, -0.7)
+    lids(c, 2, up=0.3, low=0.15, brow=-8.0)
+    lids(c, 11, up=1.0, low=0.0, shape=2, brow=0.0, i="const")
+    mouth(c, 2, shape=3, open_=0.3, width=0.35, i="const")
+    mouth(c, 11, shape=6, open_=0.0, width=-0.2, i="const")
+    geode(c, 0, bristle=0.0, mode=CALM, i="const")
+    geode(c, 9, bristle=0.2)
+    geode(c, 16, bristle=-1.0, mode=TWINKLE, i="const")
+    geode(c, 30, bristle=-1.0)
+    fx(c, 2, blush=0.4)
+    fx(c, 14, light=0.12)
+    fx(c, 22, light=0.6)
+    fx(c, 30, light=0.3)
+    return c
+
+
+def hide_dive():
+    c = Clip("hide_dive", 24, False, 1, "S",
+             "A hop backwards off the edge: a crouch, a heavy lean back, arms flung up, a squeak of delight")
+    rest_face(c)
+    body(c, 0, z=0.0, tilt=0.0)
+    body(c, 6, z=-0.028, tilt=3.0)
+    body(c, 9, z=0.0, tilt=-10.0, i="snap")
+    body(c, 24, z=0.0, tilt=-22.0)
+    jump(c, 7, 12, 24, 0.05)
+    plant_both(c, 0, w=1.0, off=(0, 0, 0))
+    plant_both(c, 6, w=1.0)
+    plant_both(c, 8, w=0.0)
+    legs(c, 0, out=0.0, kick=0.0, foot_up=0.0)
+    legs(c, 7, out=0.0, kick=0.0, foot_up=0.0)
+    legs(c, 13, out=18.0, kick=10.0, foot_up=-20.0)
+    legs(c, 24, out=18.0, kick=10.0, foot_up=-20.0)
+    arms(c, 0, raise_=0.0, hand=0.0)
+    arms(c, 6, raise_=-14.0, hand=-6.0)
+    arms_up(c, 10, raise_=100.0, hand=20.0, ls=1.3, up=0.08, i="snap")
+    arms_up(c, 24, raise_=104.0, hand=22.0, ls=1.35, up=0.08)
+    lids(c, 4, up=0.0, low=0.3, shape=1, i="const")
+    mouth(c, 4, shape=3, open_=0.55, width=0.3, i="const")
+    fx(c, 9, blush=0.6, light=0.5)
+    geode(c, 9, bristle=0.4)
+    limb_follow(c, 0.8)
+    return c
+
+
+PEEK_LIFT = 0.19
+
+
+def peek_loop():
+    c = Clip("peek_loop", 120, True, 1, "L S B",
+             "Burrowed: the crystals are its periscope, turning and twitching over the floor, the eyes looking "
+             "round under them, two blinks; risen to look, its mittens grip the floor's edge, a shy glance away "
+             "and a blush. It rides 0.19 m up in the floor so its crystals show where the jelly's antenna does")
+    plant_both(c, 0, w=0.0, off=(0, 0, 0))
+    body(c, 0, z=PEEK_LIFT, layer="lift")
+    body(c, 120, z=PEEK_LIFT, layer="lift")
+    for f, a in ((0, -5.0), (30, 4.0), (60, 6.0), (90, -4.0)):
+        body(c, f, tilt=a, turn=1.5 * a, i="smooth")
+    # the periscope twitch: the crystals pop up and look round
+    for f0 in (24, 84):
+        crystals(c, f0, 0.0, i="out", layer="twitch")
+        crystals(c, f0 + 3, 0.6, i="in", layer="twitch")
+        crystals(c, f0 + 8, 0.0, layer="twitch")
+    crystals(c, 0, 0.0, layer="twitch")
+    for f, x in ((0, -0.5), (30, 0.55), (60, 0.6), (90, -0.55)):
+        gaze(c, f, x, 0.35, i="smooth")
+    lids(c, 0, up=0.05, low=0.0, shape=0)
+    blink(c, 40, base=0.05)
+    blink(c, 100, base=0.05)
+    mouth(c, 0, shape=0, open_=0.0, width=0.2)
+    fx(c, 0, blush=0.35, light=0.25)
+    fx(c, 26, light=0.6)
+    fx(c, 34, light=0.25)
+    fx(c, 86, light=0.6)
+    fx(c, 94, light=0.25)
+    geode(c, 0, bristle=0.0, flicker=0.0, mode=TWINKLE)
+    # the mittens on the floor's edge, as over a wall
+    for side in ("L", "R"):
+        reach(c, side, 0, 0.17, 0.42, out=0.05, bend=-35.0)
+        reach(c, side, 120, 0.17, 0.42, out=0.05, bend=-35.0)
+    # the shy glance away, a blush
+    gaze(c, 66, 0.6, 0.35, i="smooth")
+    gaze(c, 70, -0.2, -0.3, i="snap")
+    gaze(c, 80, -0.25, -0.25)
+    gaze(c, 84, 0.1, 0.3, i="snap")
+    fx(c, 64, blush=0.35)
+    fx(c, 72, blush=0.9)
+    fx(c, 92, blush=0.4)
+    lids(c, 68, up=0.05, brow=0.0)
+    lids(c, 71, up=0.35, brow=8.0)
+    lids(c, 82, up=0.05, brow=0.0)
+    return c
+
+
+def peek_side_loop():
+    c = Clip("peek_side_loop", 90, True, 1, "L S B",
+             "Round a side edge: leant far over, a mitten holding the edge, one eye and the crystals round it, "
+             "blinks and a shy bob")
+    stand(c)
+    osc(c, "cog", "rot", 1, 2.0, 45, base=24.0, layer="bob")
+    body(c, 0, turn=6.0, z=0.0, x=0.10)
+    body(c, 45, turn=6.0, z=0.004, x=0.10)
+    arms_up(c, 0, raise_=60.0, hand=34.0, ls=1.25, up=0.06, side="L")
+    arm(c, "R", 0, raise_=-6.0, hand=-2.0)
+    for f, x in ((0, 0.55), (40, 0.4), (60, 0.65)):
+        gaze(c, f, x, 0.1, i="smooth")
+    gaze(c, 0, pupil=1.1)
+    lids(c, 0, up=0.05, low=0.0, shape=0, brow=4.0)
+    blink(c, 28, base=0.05)
+    blink(c, 72, base=0.05)
+    mouth(c, 0, shape=0, open_=0.0, width=0.25)
+    fx(c, 0, blush=0.5, light=0.3)
+    geode(c, 0, bristle=0.2, flicker=0.0, mode=TWINKLE)
+    return c
+
+
+ANTICS = [idle_stretch, idle_wave, idle_sneeze, idle_peek, idle_hop, idle_hum, idle_trip, idle_balance,
+          idle_slow_blink, idle_check_time, come_back_tada, hide_burrow, hide_dive, peek_loop, peek_side_loop]

@@ -1,0 +1,1964 @@
+{
+ "name": "jelly",
+ "version": 1,
+ "units": "meters, 1.0 m = 150 pt at the default size",
+ "coordinates": {
+  "blender": "Z up, faces -Y, creature left = +X, bones use _L/_R",
+  "gltf": "Y up, faces +Z",
+  "origin": "on the ground between the feet",
+  "positions": "bones and socket rest_position are Blender meters (Z up); *_gltf fields are glTF (Y up)",
+  "total_height": 1.0,
+  "camera": "orthographic, looking toward the creature, pitched 6 deg down"
+ },
+ "fps": 30,
+ "clips": [
+  {
+   "name": "idle_breathe",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "B",
+    "F",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Gentle settle, crown rises 0.006 m, antenna sways",
+   "events": {}
+  },
+  {
+   "name": "walk_waddle",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "Q",
+    "F",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Sideways waddle toward +X, two steps of 0.10 m (0.25 m/s at 1x)",
+   "events": {}
+  },
+  {
+   "name": "roll_loop",
+   "frames": 16,
+   "duration_s": 0.5333333333333333,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "Tucked wheel pose; the runtime spins root (angle = distance / 0.33)",
+   "events": {}
+  },
+  {
+   "name": "sleep_enter",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Sits, tucks feet, tilts 8 deg, eyes close, film forms. Reverse at 1.5x to wake.",
+   "events": {}
+  },
+  {
+   "name": "sleep_loop",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Slow breath, film bulge follows the breath, freckles pulse",
+   "events": {}
+  },
+  {
+   "name": "pet_loop",
+   "frames": 40,
+   "duration_s": 1.3333333333333333,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "Q",
+    "R",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Squish toward the pointer, ^^ eyes, blush, lean into the hand",
+   "events": {}
+  },
+  {
+   "name": "grabbed_kick",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "P",
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Feet and nubs kick, eyes wide, then a sigh",
+   "events": {}
+  },
+  {
+   "name": "grabbed_dangle",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "P",
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Hangs limp from socket_grab, feet dangle, slow blink",
+   "events": {}
+  },
+  {
+   "name": "fall_tumble",
+   "frames": 20,
+   "duration_s": 0.6666666666666666,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Limbs out, mouth o, eyes wide; the runtime spins root",
+   "events": {}
+  },
+  {
+   "name": "land_bounce",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "R",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Squash from impact, rebound, jelly wobble",
+   "events": {
+    "impact": 0
+   }
+  },
+  {
+   "name": "cling_wall_loop",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Clings to the screen-right wall on socket_cling_L, worried glances down",
+   "events": {}
+  },
+  {
+   "name": "wall_hop_down",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Pushes off the wall, half turn back to the user, lands",
+   "events": {
+    "push_off": 5,
+    "land": 15
+   }
+  },
+  {
+   "name": "hang_top_loop",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "P"
+   ],
+   "hold_last_frame": false,
+   "description": "Hangs from the antenna loop over the top edge, feet paddle; the runtime stretches the chain",
+   "events": {}
+  },
+  {
+   "name": "hang_snap_drop",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "The stem snaps back like gum, the jelly drops, the antenna boings",
+   "events": {
+    "snap": 1
+   }
+  },
+  {
+   "name": "chase_hoop_jump",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "Q",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Crouch, ring-toss leap through the pointer, land, film forms, peek; runtime branches at the end",
+   "events": {
+    "launch": 7,
+    "through_hoop": 14,
+    "land": 21,
+    "film_formed": 30,
+    "branch": 36
+   }
+  },
+  {
+   "name": "eat_berry",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Takes a berry with hand_R, tosses it in, cheeks puff, three chews, swallow, film flash, burp",
+   "events": {
+    "berry_grab": 16,
+    "berry_toss": 23,
+    "berry_in_mouth": 27,
+    "swallow": 56,
+    "film_flash": 62,
+    "burp_bubble": 73
+   }
+  },
+  {
+   "name": "suds_hiccup",
+   "frames": 48,
+   "duration_s": 1.6,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "Two small hiccups, a big one drops a foam clump from socket_mouth, sheepish look",
+   "events": {
+    "hiccup_1": 7,
+    "hiccup_2": 18,
+    "foam_drop": 33
+   }
+  },
+  {
+   "name": "think_loop",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Eyes up to the side, nub on cheek, film mode 1, freckle chase at 1 rev/s, antenna loop turns",
+   "events": {}
+  },
+  {
+   "name": "proud_bubble",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Puffs up 1.08, blows one perfect bubble, sparkle eyes, nubs on hips",
+   "events": {
+    "bubble_grow": 19,
+    "proud_bubble_spawn": 31
+   }
+  },
+  {
+   "name": "sad_droop",
+   "frames": 45,
+   "duration_s": 1.5,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": true,
+   "description": "Slumps (crown 0.92, 6 deg forward), antenna wilts, wet big eyes, film mode 2; holds the last frame",
+   "events": {
+    "drip": 40
+   }
+  },
+  {
+   "name": "nudge_knock",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "R"
+   ],
+   "hold_last_frame": false,
+   "description": "Hops toward the user (scale 1.06), knocks twice on the glass with hand_R, antenna jingles",
+   "events": {
+    "hop": 6,
+    "knock_1": 16,
+    "knock_2": 20
+   }
+  },
+  {
+   "name": "surprised_pop",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Film flashes and pops, 0.08 m jump, wide eyes with small pupils, freckles flash, antenna boing",
+   "events": {
+    "film_pop": 2,
+    "jump": 3,
+    "land": 12
+   }
+  },
+  {
+   "name": "dance_loop",
+   "frames": 240,
+   "duration_s": 8.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "F",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Four bars at 120 bpm, all bounce: from side to side pointing a nub up on the side it leans to, a foot kicked out on the off-beat, both nubs up on the fourth beat, a hop; a deep squat, a jiggle all over, a tall stretch with its nubs to the sky and a splat that wobbles back; two hops growing into the spin, nubs and feet flung out; film mode 6; runtime time-warps to the tempo",
+   "events": {
+    "beat": 0
+   }
+  },
+  {
+   "name": "focus_loop",
+   "frames": 180,
+   "duration_s": 6.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Sits calm, half lids, 6 s breath, film mode 4, antenna still",
+   "events": {}
+  },
+  {
+   "name": "hide_burrow",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Into the floor: a crouch with a mischievous grin, a hop, nubs up together, diving head first",
+   "events": {}
+  },
+  {
+   "name": "hide_dive",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "A hop backwards off the edge: a crouch, a lean back, nubs flung up, a delighted squeal",
+   "events": {}
+  },
+  {
+   "name": "peek_loop",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Burrowed: the antenna a periscope that turns and twitches, the eyes looking round, two blinks",
+   "events": {}
+  },
+  {
+   "name": "peek_side_loop",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Round a side edge: leans in, the front nub holding the edge, one eye round it, blinks and a bob",
+   "events": {}
+  },
+  {
+   "name": "idle_lookaround",
+   "frames": 72,
+   "duration_s": 2.4,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Glances left, right, up, back, one blink",
+   "events": {}
+  },
+  {
+   "name": "dizzy",
+   "frames": 45,
+   "duration_s": 1.5,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "Q",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Wobble circle, spiral eyes, then a shake",
+   "events": {}
+  },
+  {
+   "name": "sleepy_yawn",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Big yawn, eyes half closed, sinks 0.02",
+   "events": {}
+  },
+  {
+   "name": "play_marble",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "L",
+    "S",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Bats the marble, threads it through the hole, balances it on the loop, drops it, goes after it",
+   "events": {
+    "bat": 13,
+    "through_hole": 24,
+    "on_loop": 50,
+    "drop": 76,
+    "chase": 106
+   }
+  },
+  {
+   "name": "quiet_call_loop",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": true,
+   "priority": 2,
+   "layers": [
+    "L",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Sits, nub over the mouth, film mode 3, minimal breath",
+   "events": {}
+  },
+  {
+   "name": "recolor_wash",
+   "frames": 48,
+   "duration_s": 1.6,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Film previews the new colours, pops, the wipe runs, a wet-dog shake",
+   "events": {
+    "film_pop": 14,
+    "wipe_start": 15,
+    "shake": 22
+   }
+  },
+  {
+   "name": "idle_stretch",
+   "frames": 75,
+   "duration_s": 2.5,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A big stretch: nubs up in a V, tall and quivering, eyes shut, then a flop and a happy shake",
+   "events": {
+    "shake": 52
+   }
+  },
+  {
+   "name": "idle_wave",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "L",
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A little wave at the pointer: the front nub up, three waves, happy eyes, a lean",
+   "events": {}
+  },
+  {
+   "name": "idle_sneeze",
+   "frames": 66,
+   "duration_s": 2.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Ah... ah... CHOO: two gasps back, a snap forward that wobbles the whole jelly, a sniff, a grin",
+   "events": {
+    "sneeze": 26
+   }
+  },
+  {
+   "name": "idle_peek",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Peeks one way, a nub at its brow, then the other, then a little shrug",
+   "events": {}
+  },
+  {
+   "name": "idle_hop",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "A tiny happy hop: crouch, 0.11 m up with the feet tucked and nubs up, a bouncy landing",
+   "events": {
+    "jump": 8,
+    "land": 19
+   }
+  },
+  {
+   "name": "idle_hum",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Hums with its eyes closed, swaying, the mouth a little o, the antenna bobbing on the beat",
+   "events": {}
+  },
+  {
+   "name": "idle_trip",
+   "frames": 78,
+   "duration_s": 2.6,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Trips over nothing: a step, a lurch, nubs windmilling, it rights itself, glances round and whistles",
+   "events": {}
+  },
+  {
+   "name": "idle_balance",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Balances on one foot, nubs out, wobbling, then puts it down, proud",
+   "events": {}
+  },
+  {
+   "name": "idle_slow_blink",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "L",
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A slow, fond blink at the user: the lids close over a second, a blush, a tiny smile",
+   "events": {}
+  },
+  {
+   "name": "idle_check_time",
+   "frames": 72,
+   "duration_s": 2.4,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Looks at its nub as at a watch, taps it, then up at the user: oh, the time",
+   "events": {}
+  },
+  {
+   "name": "come_back_tada",
+   "frames": 40,
+   "duration_s": 1.3333333333333333,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "Ta-da, back from hiding: a crouch, nubs up in a V, sparkle eyes, a shimmy",
+   "events": {
+    "tada": 9
+   }
+  },
+  {
+   "name": "film_poke",
+   "frames": 144,
+   "duration_s": 4.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A film forms in its window; it pokes it, then twice quick, then hard: the film pops in its face, a flinch, a peek, a giggle",
+   "events": {
+    "knock_1": 38,
+    "knock_2": 62,
+    "knock_3": 66,
+    "knock_4": 92,
+    "film_pop": 93
+   }
+  },
+  {
+   "name": "speck_catch",
+   "frames": 156,
+   "duration_s": 5.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Spots a speck drifting by and follows it with its eyes, swipes and misses, claps it between its nubs, peeks in: a glint flies out and up, and it watches it go, delighted",
+   "events": {
+    "knock": 69,
+    "tap": 96,
+    "sparkle": 97
+   }
+  },
+  {
+   "name": "antenna_propeller",
+   "frames": 126,
+   "duration_s": 4.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "Twirls its antenna like a propeller, faster and faster, until its feet leave the floor; whoa! it sputters, plops down, shakes the stem straight and giggles",
+   "events": {
+    "jump": 57,
+    "land": 94,
+    "shake": 110
+   }
+  },
+  {
+   "name": "freckle_piano",
+   "frames": 168,
+   "duration_s": 5.6,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Presses a freckle: it lights and a note pops out; it tries another, then plays a little tune on its freckles, ends on a two-nub chord and takes a bow",
+   "events": {
+    "finger_snap": 24,
+    "finger_snap_2": 47,
+    "finger_snap_3": 64,
+    "finger_snap_4": 70,
+    "finger_snap_5": 75,
+    "finger_snap_6": 80,
+    "finger_snap_7": 86,
+    "finger_snap_8": 92,
+    "finger_snap_9": 97,
+    "finger_snap_10": 102,
+    "finger_snap_11": 113,
+    "finger_snap_12": 115,
+    "sparkle": 114
+   }
+  },
+  {
+   "name": "melt_puddle",
+   "frames": 162,
+   "duration_s": 5.4,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A long contented sigh and it melts into a low, wide puddle of bliss; it notices, pops back into shape with a boing, pats itself to check, relieved",
+   "events": {
+    "snap": 95,
+    "knock_1": 120,
+    "knock_2": 127
+   }
+  },
+  {
+   "name": "jiggle_startle",
+   "frames": 150,
+   "duration_s": 5.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Shakes itself once; the jiggle goes on by itself and it freezes, eyes wide; it leans to test it, boing, then gets it and wiggles on purpose, giggling",
+   "events": {
+    "shake": 4,
+    "hiccup": 69,
+    "shake_2": 100
+   }
+  }
+ ],
+ "simulation_owned_bones": [
+  "antenna_02",
+  "antenna_03",
+  "antenna_04",
+  "antenna_loop",
+  "cheek_L",
+  "cheek_R",
+  "film_center"
+ ],
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0,
+    0.1
+   ],
+   "deform": false
+  },
+  {
+   "name": "cog",
+   "parent": "root",
+   "head": [
+    0,
+    0,
+    0.31
+   ],
+   "tail": [
+    0,
+    0,
+    0.4
+   ],
+   "deform": true
+  },
+  {
+   "name": "belly_bar",
+   "parent": "cog",
+   "head": [
+    0,
+    0,
+    0.18
+   ],
+   "tail": [
+    0,
+    0,
+    0.1
+   ],
+   "deform": true
+  },
+  {
+   "name": "pillar_L",
+   "parent": "cog",
+   "head": [
+    0.215,
+    0,
+    0.18
+   ],
+   "tail": [
+    0.215,
+    0,
+    0.42
+   ],
+   "deform": true
+  },
+  {
+   "name": "pillar_R",
+   "parent": "cog",
+   "head": [
+    -0.215,
+    0,
+    0.18
+   ],
+   "tail": [
+    -0.215,
+    0,
+    0.42
+   ],
+   "deform": true
+  },
+  {
+   "name": "hole",
+   "parent": "cog",
+   "head": [
+    0,
+    0,
+    0.31
+   ],
+   "tail": [
+    0,
+    -0.08,
+    0.31
+   ],
+   "deform": true
+  },
+  {
+   "name": "film_center",
+   "parent": "hole",
+   "head": [
+    0,
+    0,
+    0.31
+   ],
+   "tail": [
+    0,
+    -0.05,
+    0.31
+   ],
+   "deform": true
+  },
+  {
+   "name": "crown",
+   "parent": "cog",
+   "head": [
+    0,
+    0,
+    0.45
+   ],
+   "tail": [
+    0,
+    0,
+    0.7
+   ],
+   "deform": true
+  },
+  {
+   "name": "cheek_L",
+   "parent": "crown",
+   "head": [
+    0.135,
+    -0.15,
+    0.525
+   ],
+   "tail": [
+    0.135,
+    -0.2,
+    0.525
+   ],
+   "deform": true
+  },
+  {
+   "name": "cheek_R",
+   "parent": "crown",
+   "head": [
+    -0.135,
+    -0.15,
+    0.525
+   ],
+   "tail": [
+    -0.135,
+    -0.2,
+    0.525
+   ],
+   "deform": true
+  },
+  {
+   "name": "eye_L",
+   "parent": "crown",
+   "head": [
+    0.098,
+    -0.17,
+    0.6
+   ],
+   "tail": [
+    0.098,
+    -0.22,
+    0.6
+   ],
+   "deform": true
+  },
+  {
+   "name": "eye_R",
+   "parent": "crown",
+   "head": [
+    -0.098,
+    -0.17,
+    0.6
+   ],
+   "tail": [
+    -0.098,
+    -0.22,
+    0.6
+   ],
+   "deform": true
+  },
+  {
+   "name": "antenna_01",
+   "parent": "crown",
+   "head": [
+    0,
+    0.01,
+    0.745
+   ],
+   "tail": [
+    0,
+    0.025,
+    0.79
+   ],
+   "deform": true
+  },
+  {
+   "name": "antenna_02",
+   "parent": "antenna_01",
+   "head": [
+    0,
+    0.025,
+    0.79
+   ],
+   "tail": [
+    0,
+    0.015,
+    0.83
+   ],
+   "deform": true
+  },
+  {
+   "name": "antenna_03",
+   "parent": "antenna_02",
+   "head": [
+    0,
+    0.015,
+    0.83
+   ],
+   "tail": [
+    0,
+    -0.005,
+    0.865
+   ],
+   "deform": true
+  },
+  {
+   "name": "antenna_04",
+   "parent": "antenna_03",
+   "head": [
+    0,
+    -0.005,
+    0.865
+   ],
+   "tail": [
+    0,
+    0,
+    0.896
+   ],
+   "deform": true
+  },
+  {
+   "name": "antenna_loop",
+   "parent": "antenna_04",
+   "head": [
+    0,
+    0,
+    0.896
+   ],
+   "tail": [
+    0,
+    0,
+    1.0
+   ],
+   "deform": true
+  },
+  {
+   "name": "arm_L_01",
+   "parent": "pillar_L",
+   "head": [
+    0.29,
+    0,
+    0.335
+   ],
+   "tail": [
+    0.335,
+    0,
+    0.29
+   ],
+   "deform": true
+  },
+  {
+   "name": "hand_L",
+   "parent": "arm_L_01",
+   "head": [
+    0.335,
+    0,
+    0.29
+   ],
+   "tail": [
+    0.372,
+    0,
+    0.255
+   ],
+   "deform": true
+  },
+  {
+   "name": "arm_R_01",
+   "parent": "pillar_R",
+   "head": [
+    -0.29,
+    0,
+    0.335
+   ],
+   "tail": [
+    -0.335,
+    0,
+    0.29
+   ],
+   "deform": true
+  },
+  {
+   "name": "hand_R",
+   "parent": "arm_R_01",
+   "head": [
+    -0.335,
+    0,
+    0.29
+   ],
+   "tail": [
+    -0.372,
+    0,
+    0.255
+   ],
+   "deform": true
+  },
+  {
+   "name": "leg_L",
+   "parent": "cog",
+   "head": [
+    0.165,
+    0,
+    0.11
+   ],
+   "tail": [
+    0.165,
+    0,
+    0.05
+   ],
+   "deform": true
+  },
+  {
+   "name": "foot_L",
+   "parent": "leg_L",
+   "head": [
+    0.165,
+    0,
+    0.05
+   ],
+   "tail": [
+    0.165,
+    -0.07,
+    0.02
+   ],
+   "deform": true
+  },
+  {
+   "name": "leg_R",
+   "parent": "cog",
+   "head": [
+    -0.165,
+    0,
+    0.11
+   ],
+   "tail": [
+    -0.165,
+    0,
+    0.05
+   ],
+   "deform": true
+  },
+  {
+   "name": "foot_R",
+   "parent": "leg_R",
+   "head": [
+    -0.165,
+    0,
+    0.05
+   ],
+   "tail": [
+    -0.165,
+    -0.07,
+    0.02
+   ],
+   "deform": true
+  },
+  {
+   "name": "ctrl_gaze",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.9
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.95
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_lid_L",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.8
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.85
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_lid_R",
+   "parent": "root",
+   "head": [
+    0.7,
+    0,
+    0.8
+   ],
+   "tail": [
+    0.7,
+    0,
+    0.85
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_mouth",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.7
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.75
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_fx",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.6
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.65
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_film",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.5
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.55
+   ],
+   "deform": false
+  }
+ ],
+ "sockets": [
+  {
+   "name": "socket_mouth",
+   "parent_bone": "crown",
+   "rest_position": [
+    0,
+    -0.16,
+    0.518
+   ],
+   "rest_position_gltf": [
+    0,
+    0.518,
+    0.16
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_hand_L",
+   "parent_bone": "hand_L",
+   "rest_position": [
+    0.372,
+    -0.01,
+    0.25
+   ],
+   "rest_position_gltf": [
+    0.372,
+    0.25,
+    0.01
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_hand_R",
+   "parent_bone": "hand_R",
+   "rest_position": [
+    -0.372,
+    -0.01,
+    0.25
+   ],
+   "rest_position_gltf": [
+    -0.372,
+    0.25,
+    0.01
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_grab",
+   "parent_bone": "hole",
+   "rest_position": [
+    0,
+    0,
+    0.432
+   ],
+   "rest_position_gltf": [
+    0,
+    0.432,
+    0
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_cling_L",
+   "parent_bone": "pillar_L",
+   "rest_position": [
+    0.316,
+    0,
+    0.26
+   ],
+   "rest_position_gltf": [
+    0.316,
+    0.26,
+    0
+   ],
+   "contact_normal": [
+    1,
+    0,
+    0
+   ],
+   "contact_normal_gltf": [
+    1,
+    0,
+    0
+   ],
+   "orientation": "glTF: socket +Y points along the contact normal (Blender +Z before the Y-up conversion)"
+  },
+  {
+   "name": "socket_cling_R",
+   "parent_bone": "pillar_R",
+   "rest_position": [
+    -0.316,
+    0,
+    0.26
+   ],
+   "rest_position_gltf": [
+    -0.316,
+    0.26,
+    0
+   ],
+   "contact_normal": [
+    -1,
+    0,
+    0
+   ],
+   "contact_normal_gltf": [
+    -1,
+    0,
+    0
+   ],
+   "orientation": "glTF: socket +Y points along the contact normal (Blender +Z before the Y-up conversion)"
+  },
+  {
+   "name": "socket_cling_top",
+   "parent_bone": "antenna_loop",
+   "rest_position": [
+    0,
+    0,
+    0.948
+   ],
+   "rest_position_gltf": [
+    0,
+    0.948,
+    0
+   ],
+   "contact_normal": [
+    0,
+    0,
+    1
+   ],
+   "contact_normal_gltf": [
+    0,
+    1,
+    0
+   ],
+   "orientation": "glTF: socket +Y points along the contact normal (Blender +Z before the Y-up conversion)"
+  },
+  {
+   "name": "socket_bubble",
+   "parent_bone": "film_center",
+   "rest_position": [
+    0,
+    0,
+    0.31
+   ],
+   "rest_position_gltf": [
+    0,
+    0.31,
+    0
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_chat",
+   "parent_bone": "crown",
+   "rest_position": [
+    0,
+    0,
+    1.06
+   ],
+   "rest_position_gltf": [
+    0,
+    1.06,
+    0
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  }
+ ],
+ "footprint": {
+  "body_box": {
+   "width": 0.62,
+   "height": 0.77,
+   "z_min": 0.0,
+   "z_max": 0.77
+  },
+  "antenna_box": {
+   "width": 0.1,
+   "height": 0.23,
+   "z_min": 0.77,
+   "z_max": 1.0
+  },
+  "ground_z": 0.0,
+  "roll_radius": 0.33,
+  "hole_counts_as_hit": true
+ },
+ "palette": {
+  "slots": {
+   "body": {
+    "default_name": "Periwinkle",
+    "hex": "#8C9BF2"
+   },
+   "freckle": {
+    "default_name": "Night Violet",
+    "hex": "#5560D0"
+   },
+   "lining": {
+    "default_name": "Peach Milk",
+    "hex": "#FFC9A8"
+   },
+   "cheek": {
+    "default_name": "Strawberry Milk",
+    "hex": "#FF8FA3"
+   },
+   "feet": {
+    "default_name": "Deep Indigo",
+    "hex": "#3D3A8C"
+   },
+   "loop": {
+    "default_name": "Lime Soda",
+    "hex": "#C8F06B"
+   },
+   "iris_left": {
+    "default_name": "Honey",
+    "hex": "#F5B83D"
+   },
+   "iris_right": {
+    "default_name": "Honey",
+    "hex": "#F5B83D"
+   }
+  },
+  "fixed": {
+   "pupil": "#17142B",
+   "sclera": "#FFF7EC",
+   "mouth_interior": "#5B2340",
+   "film_base": "#E8F4FF",
+   "shadow": "#1A1830",
+   "sss_tint": "#D07AE6",
+   "freckle_glow": "#A9B1FF"
+  },
+  "themes": {
+   "Periwinkle": {
+    "body": "#8C9BF2",
+    "freckle": "#5560D0",
+    "lining": "#FFC9A8",
+    "cheek": "#FF8FA3",
+    "feet": "#3D3A8C",
+    "loop": "#C8F06B",
+    "iris": "#F5B83D"
+   },
+   "Matcha": {
+    "body": "#9CCB8A",
+    "freckle": "#4F8A5B",
+    "lining": "#FFE6B8",
+    "cheek": "#FF9F9F",
+    "feet": "#2F4F3A",
+    "loop": "#FFD36B",
+    "iris": "#C29152"
+   },
+   "Apricot": {
+    "body": "#F7B27A",
+    "freckle": "#C8663A",
+    "lining": "#FFF0D6",
+    "cheek": "#FF7F8A",
+    "feet": "#6A3550",
+    "loop": "#8FE3E0",
+    "iris": "#3E8FD8"
+   },
+   "Midnight": {
+    "body": "#4A4E8F",
+    "freckle": "#9AA4FF",
+    "lining": "#F2C7E8",
+    "cheek": "#FF8FB8",
+    "feet": "#1E1C3D",
+    "loop": "#FFE08A",
+    "iris": "#8CF0C8"
+   }
+  },
+  "material_slots": {
+   "M_body": "body",
+   "M_feet": "feet",
+   "M_eye_L": "iris_left",
+   "M_eye_R": "iris_right",
+   "M_antenna_stem": "body",
+   "M_antenna_loop": "loop",
+   "M_film": "film (fixed)"
+  }
+ },
+ "materials": [
+  "M_body",
+  "M_feet",
+  "M_eye_L",
+  "M_eye_R",
+  "M_antenna_stem",
+  "M_antenna_loop",
+  "M_film"
+ ],
+ "objects": [
+  "jelly_body",
+  "jelly_eye_L",
+  "jelly_eye_R",
+  "jelly_feet",
+  "jelly_nubs",
+  "jelly_antenna_stem",
+  "jelly_antenna_loop",
+  "jelly_film"
+ ],
+ "ctrl": {
+  "contract": "parameter = delta of the bone's glTF local translation from its bind translation, in glTF parent axes (root's glTF frame equals the creature frame: +X creature left, +Y up, +Z toward the viewer). Enum channels are keyed CONSTANT and rounded by the runtime.",
+  "channels": {
+   "ctrl_gaze": {
+    "x": "gaze x -1..1 (+ = creature left / screen right)",
+    "y": "gaze y -1..1 (+ = up)",
+    "z": "wet look 0..1 (sad: three highlight dots along the lower lid, clearcoat x1.5)",
+    "scale_x": "pupil size multiplier: radius = clamp(0.38 * scale_x, 0.24, 0.68) in lens half-width units (see eye_units)"
+   },
+   "ctrl_lid_L": {
+    "x": "upper lid 0..1 (0 open)",
+    "y": "lower lid 0..1",
+    "z": "eye shape enum (0 open,1 happy,2 closed,3 dizzy,4 wide,5 sparkle)",
+    "rotation": "lid tilt about glTF local +Z, radians, + = counter-clockwise seen by the viewer"
+   },
+   "ctrl_lid_R": {
+    "x": "upper lid 0..1",
+    "y": "lower lid 0..1",
+    "z": "eye shape enum",
+    "rotation": "lid tilt, same convention"
+   },
+   "ctrl_mouth": {
+    "x": "shape enum (0 smile,1 o,2 wobbly,3 open smile,4 yawn,5 chew,6 flat,7 pout)",
+    "y": "openness 0..1",
+    "z": "width and curve -1..1: width = MOUTH_W * (1 + 0.35 z); for shape 0 the arc is signed, z < -0.33 turns the smile into a frown (see face.mouth_curve)"
+   },
+   "ctrl_fx": {
+    "x": "blush 0..1",
+    "y": "freckle level 0..1; values >= 1 are a chase, fract = phase",
+    "z": "inner light 0..1"
+   },
+   "ctrl_film": {
+    "x": "coverage 0..1",
+    "y": "bulge -1..1",
+    "z": "mode enum (0 calm,1 think,2 sad,3 muted,4 glassy,5 flash,6 beat)"
+   }
+  },
+  "enum_channels": [
+   "ctrl_film.z",
+   "ctrl_lid_L.z",
+   "ctrl_lid_R.z",
+   "ctrl_mouth.x"
+  ],
+  "rest": "all deltas 0: gaze centred, lids open, eye shape 0, mouth shape 0, film coverage 0 (hole open)"
+ },
+ "masks": {
+  "file": "jelly_masks.png",
+  "size": [
+   1024,
+   512
+  ],
+  "format": "RGBA 8-bit, non-colour, sampled with TEXCOORD_0 of jelly_body",
+  "channels": {
+   "R": "lining: smoothstep(0.172, 0.158, s), inner tunnel plus a 0.04 m band round the aperture",
+   "G": "cheeks: two soft ellipses 0.060 x 0.035 m at x = +-0.135, z = 0.525 (front faces)",
+   "B": "freckle coverage, 1.5 texel antialiased edge",
+   "A": "freckle id (i+1)/13 inside freckle i, 0 elsewhere; sample with nearest filtering"
+  },
+  "uv0": "U = ((u - 270deg) mod 360)/360, V = ((v - 90deg) mod 360)/360; u = major angle (0 at +X, counter-clockwise toward +Z), v = minor angle (0 outer edge, 90 back, 180 inner wall, 270 front)",
+  "uv1": "TEXCOORD_1 = front planar projection in meters, origin at the mouth: (x, z - 0.518)",
+  "freckles": "10 dots at radius 0.184 +- 0.004 around the hole centre, a horseshoe open at the top: freckle 0 at u = 57 deg, ids run clockwise seen from the front every 32.67 deg, to 123 deg, so no freckle sits by the mouth",
+  "color_0_body": {
+   "R": "AO (16 BVH rays, 0.15 m)",
+   "G": "thickness / 0.4 m",
+   "B": "sheen mask",
+   "A": "normalized radial distance from the hole (s - r_in)/(r_out - r_in)"
+  },
+  "color_0_parts": "(AO, thickness, 0, 1): AO 1 but on the feet and nubs (0.06 m rays, where they meet the body); the film has thickness 0",
+  "nub_uv0": "jelly_nubs shares M_body, so its UV0 is packed into the mask-free box U 0.20..0.30, V 0.88..0.96 (all four channels are 0 there), and its TEXCOORD_1 is the constant (5, 5) m, outside the mouth decal"
+ },
+ "props": {
+  "files": [
+   "prop_dish.glb",
+   "prop_marble.glb",
+   "prop_foam.glb"
+  ],
+  "materials": {
+   "M_dish_glaze": {
+    "hex": "#FFF7EC",
+    "role": "cream glaze"
+   },
+   "M_dish_rim": {
+    "hex": "#3D3A8C",
+    "role": "rim, palette slot feet"
+   },
+   "M_berry_raspberry": {
+    "hex": "#FF5C8A",
+    "role": "jelly berry, body shader, high transmission"
+   },
+   "M_berry_lime": {
+    "hex": "#B8F04A",
+    "role": "jelly berry"
+   },
+   "M_berry_sky": {
+    "hex": "#6FC8FF",
+    "role": "jelly berry"
+   },
+   "M_marble": {
+    "hex": "#E8F4FF",
+    "role": "opaque-looking glass, fresnel edge, two fixed highlights"
+   },
+   "M_marble_swirl": {
+    "hex": "#C8F06B",
+    "role": "inner swirl ribbon, palette slot loop"
+   },
+   "M_foam": {
+    "hex": "#F4F7FF",
+    "role": "opaque foam core, Night Violet AO between bubbles"
+   },
+   "M_foam_film": {
+    "hex": "#E8F4FF",
+    "role": "thin iridescent film shell, alpha 0.25"
+   }
+  },
+  "berries": {
+   "raspberry": {
+    "node": "prop_berry_raspberry",
+    "flash_color": "#FF5C8A"
+   },
+   "lime": {
+    "node": "prop_berry_lime",
+    "flash_color": "#B8F04A"
+   },
+   "sky": {
+    "node": "prop_berry_sky",
+    "flash_color": "#6FC8FF"
+   }
+  }
+ },
+ "files": {
+  "glb": "jelly.glb",
+  "masks": "jelly_masks.png",
+  "meta": "jelly.meta.json"
+ },
+ "walk": {
+  "clip": "walk_waddle",
+  "stride_m": 0.1,
+  "steps_per_loop": 2,
+  "speed_m_s": 0.25,
+  "note": "the runtime adds the yaw into travel (<= 25 deg); the clip only waddles +-3 deg"
+ },
+ "squash": {
+  "limits": [
+   0.72,
+   1.35
+  ],
+  "hole_counter_fraction": 0.35,
+  "eye_counter_fraction": 0.5
+ },
+ "foam_pile": {
+  "count": 11,
+  "bubbles": [
+   [
+    -0.06,
+    0.01,
+    0.019,
+    0.019
+   ],
+   [
+    -0.024,
+    -0.012,
+    0.027,
+    0.027
+   ],
+   [
+    0.019,
+    0.008,
+    0.0394,
+    0.03
+   ],
+   [
+    0.058,
+    -0.01,
+    0.0519,
+    0.022
+   ],
+   [
+    0.078,
+    0.016,
+    0.012,
+    0.012
+   ],
+   [
+    -0.044,
+    0.004,
+    0.056,
+    0.018
+   ],
+   [
+    0.0,
+    0.0,
+    0.0781,
+    0.021
+   ],
+   [
+    0.041,
+    -0.002,
+    0.0796,
+    0.017
+   ],
+   [
+    -0.019,
+    -0.004,
+    0.1011,
+    0.014
+   ],
+   [
+    0.022,
+    0.006,
+    0.0964,
+    0.013
+   ],
+   [
+    0.002,
+    -0.006,
+    0.104,
+    0.01
+   ]
+  ]
+ },
+ "eye_units": "lens half-width, UV 0..1 -> -1..1",
+ "face": {
+  "eye_lens": {
+   "width": 0.115,
+   "height": 0.14,
+   "centers": [
+    [
+     0.098,
+     0.6
+    ],
+    [
+     -0.098,
+     0.6
+    ]
+   ],
+   "protrude": 0.012
+  },
+  "eye_shading": {
+   "space": "lens half-width, UV 0..1 -> -1..1 on each axis (1 = half the lens width / height)",
+   "iris_radius": 0.8,
+   "limbal_ring_width": 0.08,
+   "pupil_radius": 0.42,
+   "pupil_range": [
+    0.26,
+    0.62
+   ],
+   "pupil_wide": 0.26,
+   "gaze_offset": "iris and pupil centre = 0.4 * (gaze x, gaze y)",
+   "highlight_big": {
+    "center": [
+     -0.3,
+     0.32
+    ],
+    "radius": 0.3
+   },
+   "highlight_small": {
+    "center": [
+     0.24,
+     -0.22
+    ],
+    "radius": 0.12
+   },
+   "highlight_wide_extra": {
+    "center": [
+     0.36,
+     0.34
+    ],
+    "radius": 0.09
+   },
+   "sparkle_star": {
+    "center": [
+     -0.3,
+     0.32
+    ],
+    "outer_radius": 0.34,
+    "inner_radius": 0.12,
+    "points": 4
+   },
+   "wet_dots": {
+    "count": 3,
+    "radius": 0.07,
+    "x": [
+     -0.32,
+     0.0,
+     0.32
+    ],
+    "height_above_lower_lid": 0.14,
+    "driven_by": "ctrl_gaze z (0..1)"
+   },
+   "lid_line_width": 0.04
+  },
+  "mouth": {
+   "center_z": 0.518,
+   "width": 0.056,
+   "socket": "socket_mouth",
+   "texcoord_1_origin": [
+    0.0,
+    0.518
+   ]
+  },
+  "mouth_curve": "shape 0 arc sag in meters, signed (+ smile, - frown): depth = 0.008 + 0.010 * z for z >= 0, 0.008 + 0.024 * z for z < 0, clamped to -0.012..0.014; flat at z = -0.33. The arc is y(x) = -depth * (1 - (x / hw)^2) + 0.4 * depth, hw = half width = 0.5 * MOUTH_W * (1 + 0.35 * z)",
+  "freckles": {
+   "ring_radius": 0.184,
+   "jitter": 0.004,
+   "count": 10
+  }
+ },
+ "build": {
+  "blender": "5.3.0",
+  "vertex_color_stats": {
+   "jelly_body": {
+    "ao_min": 0.02377130784831638,
+    "ao_mean": 0.9674285838809353,
+    "thickness_min": 0.2218141406774521,
+    "thickness_max": 1.0
+   }
+  }
+ }
+}

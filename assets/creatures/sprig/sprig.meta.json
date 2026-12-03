@@ -1,0 +1,3799 @@
+{
+ "name": "sprig",
+ "kind": {
+  "id": "sprig",
+  "name": {
+   "en": "Sprig",
+   "fr": "Sprig"
+  },
+  "character": {
+   "en": "Curious and sunny",
+   "fr": "Curieux et solaire"
+  }
+ },
+ "version": 1,
+ "units": "meters, 1.0 m = 150 pt at the default size",
+ "coordinates": {
+  "blender": "Z up, faces -Y, creature left = +X, bones use _L/_R",
+  "gltf": "Y up, faces +Z",
+  "origin": "on the ground between the feet",
+  "positions": "bones and socket rest_position are Blender meters (Z up); *_gltf fields are glTF (Y up)",
+  "total_height": 0.862,
+  "head_top": 0.534,
+  "camera": "orthographic, looking toward the creature, pitched 6 deg down"
+ },
+ "fps": 30,
+ "clips": [
+  {
+   "name": "idle_breathe",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "B",
+    "F",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Standing sunny and curious: a slow breath that lifts its leaves as it fills and lets them settle, the bud swaying a little on its stem, a small curious tilt of its pot, a blink, the mittens easy",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "idle_lookaround",
+   "frames": 72,
+   "duration_s": 2.4,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Curious: its eyes go one way, the pot and the bud turn after them, a little lean to see; then the other way, a tilt, the leaves perking up at what it found; back to you",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "roll_loop",
+   "frames": 16,
+   "duration_s": 0.5333333333333333,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "Tumbling along (the engine never plays it for Sprig: in a hurry it waddles): tucked up, the leaves folded tight over its soil, the arms hugging its pot, the legs tucked, eyes squeezed",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "dizzy",
+   "frames": 45,
+   "duration_s": 1.5,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "Q",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Seeing stars after a hard landing: swirly eyes, the pot wobbling round in a slow circle, the leaves flopping loose and the bud drooping round on its stem; a shake of its whole plant and it blinks clear",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "sleep_enter",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Nodding off: a slow blink, it sits down on its bottom with a soft bump, the legs out in front; the leaves fold up one after the other like a plant at night and the bud nods down; its eyes close",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "sleep_loop",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Asleep sitting down, its leaves folded up like a plant at night: a slow breath lifts them and the pot, the bud nodding a little lower at each breath out, a tiny snore",
+   "events": {
+    "snore": 100
+   },
+   "sprig_only": false
+  },
+  {
+   "name": "sleepy_yawn",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A big yawn: the pot stretches tall, a mitten up to its mouth, the leaves lifting with it then sinking lower than before, the bud nodding; its eyes half close",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "pet_loop",
+   "frames": 40,
+   "duration_s": 1.3333333333333333,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "Q",
+    "R",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Petted: it leans up into the hand, eyes happy, cheeks pink, its leaves wiggling with joy and the bud bobbing, a little shuffle of its feet",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "grabbed_kick",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "P",
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Picked up by the top of its pot: a startled jolt, the feet kicking, the mittens flying up to hug its rim, the leaves folding in over its soil, a worried little face",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "grabbed_dangle",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "P",
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Dangling: hugging its rim, the leaves folded in, the legs dangling together and swinging a little; a worried look down, then up at you",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "fall_tumble",
+   "frames": 20,
+   "duration_s": 0.6666666666666666,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Falling: arms up, the legs splayed, the leaves flung up and flapping, eyes wide, an 'oh!'",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "land_bounce",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "R",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Lands on its feet: a squash of its clay, the leaves flopping down then springing up, the arms flung out and down; a relieved little smile",
+   "events": {
+    "impact": 0
+   },
+   "sprig_only": false
+  },
+  {
+   "name": "cling_wall_loop",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Stuck to a side wall (its left): the pot pressed against it, the near mitten flat on the wall and the other hugging its belly, the leaves flattened along the wall, glancing down worried",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "wall_hop_down",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Off the wall: a scrunch, a push with its mitten, and a little hop down onto its feet, the leaves flapping up as it lands",
+   "events": {
+    "push_off": 5,
+    "land": 15
+   },
+   "sprig_only": false
+  },
+  {
+   "name": "hang_top_loop",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "P"
+   ],
+   "hold_last_frame": false,
+   "description": "Hanging from the top edge by its stem hooked over it, the bud flopped over beyond: the pot swinging gently under it, the mittens reaching up, the feet paddling, the leaves flapping, a brave little smile",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "hang_snap_drop",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "The hook gives: its stem springs straight with a wobble and it drops, arms up, the leaves flung up, a surprised face",
+   "events": {
+    "snap": 1
+   },
+   "sprig_only": false
+  },
+  {
+   "name": "chase_hoop_jump",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "Q",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A leap at the pointer: a crouch, up it springs reaching for it with both mittens and its bud stretched up, the leaves swept up; lands with a bob and a happy flap of its leaves",
+   "events": {
+    "launch": 7,
+    "through_hoop": 14,
+    "land": 21,
+    "film_formed": 30,
+    "branch": 36
+   },
+   "sprig_only": false
+  },
+  {
+   "name": "eat_berry",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Its dish (without its own play): it bends to take a berry off the dish, tosses it into its own soil (it feeds its plant), the leaves shiver happily as the soil drinks it in, a glint over the leaves, and a tiny puff of pollen like a contented burp",
+   "events": {
+    "pollen": 73,
+    "berry_grab": 16,
+    "berry_toss": 23,
+    "berry_in_mouth": 27,
+    "swallow": 56,
+    "film_flash": 62,
+    "burp_bubble": 73
+   },
+   "sprig_only": false
+  },
+  {
+   "name": "play_marble",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "L",
+    "S",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "The jelly's marble (without its own play): a little kick, it rolls the marble between its feet, scoops it up onto a leaf and balances it there, wobbling, lets it roll off and looks after it, ready to go after it",
+   "events": {
+    "bat": 13,
+    "through_hole": 24,
+    "on_loop": 50,
+    "drop": 76,
+    "chase": 106
+   },
+   "sprig_only": false
+  },
+  {
+   "name": "suds_hiccup",
+   "frames": 48,
+   "duration_s": 1.6,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "Hiccups: two little jolts of its pot that bounce its leaves and its bud, a surprised look each time; a big third one, mouth open, a sheepish smile",
+   "events": {
+    "hiccup_1": 7,
+    "hiccup_2": 18,
+    "foam_drop": 33
+   },
+   "sprig_only": false
+  },
+  {
+   "name": "think_loop",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Thinking it over: a mitten to its cheek, the eyes up to one side, the bud tipping one way then the other like a question, the leaves still",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "proud_bubble",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Done! a little bob of pride and its bud pops open into a flower (a pop of petals and pollen), held proudly with its leaves spread and its eyes happy, then it closes again",
+   "events": {
+    "bloom_pop": 20,
+    "bubble_grow": 19,
+    "proud_bubble_spawn": 31
+   },
+   "sprig_only": false
+  },
+  {
+   "name": "sad_droop",
+   "frames": 45,
+   "duration_s": 1.5,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": true,
+   "description": "Sad: it wilts, the leaves sinking until they hang, the bud bowed on its stem, the pot slumping, eyes downcast with worried brows, a wobbly mouth (holds its last frame)",
+   "events": {
+    "drip": 40
+   },
+   "sprig_only": false
+  },
+  {
+   "name": "nudge_knock",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "R"
+   ],
+   "hold_last_frame": false,
+   "description": "Something is waiting for you: a little hop toward you and two knocks on the glass with its mitten, the leaves perked up, earnest eyes",
+   "events": {
+    "knock_1": 15,
+    "knock_2": 19
+   },
+   "sprig_only": false
+  },
+  {
+   "name": "surprised_pop",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Startled: a jump on the spot, the leaves flaring up and the bud shooting up on its stem, eyes wide; lands with a bob",
+   "events": {
+    "film_pop": 2,
+    "jump": 3,
+    "land": 12
+   },
+   "sprig_only": false
+  },
+  {
+   "name": "dance_loop",
+   "frames": 240,
+   "duration_s": 8.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "F",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A plant in a breeze: it rocks its pot from foot to foot on the beat, the wave travelling up after it, the stem whipping, the leaf on the high side flung up and the low one folding, the bud nodding, the mitten it rocks toward floating up like a dancer's; a little hop and a giggle each bar; then it dances for you, its head tipping side to side and its leaves rippling round it, and leans in with a mitten held out; the breeze rises into a gust, it grabs its rim, leaves folded, eyes shut, and is spun round, landing dizzy and delighted with a puff of pollen",
+   "events": {
+    "beat": 0,
+    "pollen": 3
+   },
+   "sprig_only": false
+  },
+  {
+   "name": "quiet_call_loop",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": true,
+   "priority": 2,
+   "layers": [
+    "L",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "During a call, quiet as a mouse: a mitten over its mouth, the leaves folded softly down, slow breaths, a glance now and then",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "focus_loop",
+   "frames": 180,
+   "duration_s": 6.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Focus: very still, half lids, a slow 6 s breath that barely lifts its leaves, the bud steady",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "recolor_wash",
+   "frames": 48,
+   "duration_s": 1.6,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A new colour washes over it: a surprised look down at itself, a delighted spin on the spot, then a shake from its pot to its leaves to settle it",
+   "events": {
+    "film_pop": 14,
+    "wipe_start": 15,
+    "shake": 22
+   },
+   "sprig_only": false
+  },
+  {
+   "name": "idle_stretch",
+   "frames": 75,
+   "duration_s": 2.5,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A big stretch: up on its toes, tall, the mittens up and the leaves reaching up and out, a little quiver at the top; it flops back down and gives its whole plant a happy shake",
+   "events": {
+    "shake": 52
+   },
+   "sprig_only": false
+  },
+  {
+   "name": "idle_wave",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "L",
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A wave at the pointer: it turns to it with a bright face, raises a mitten and waves it, the leaf on that side waving along, a little bob; the mitten comes down",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "idle_sneeze",
+   "frames": 66,
+   "duration_s": 2.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "A sneeze: it builds (ah, ah), the pot tipping back and the leaves lifting, then CHOO: the whole pot jolts forward, the leaves fly and the bud wobbles on its stem; a sniff and a sheepish smile",
+   "events": {
+    "sneeze": 26
+   },
+   "sprig_only": false
+  },
+  {
+   "name": "idle_peek",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Looking out for something: a mitten shading its eyes, up on its toes it peers one way, then the other, its bud turning with it like a little periscope; nothing there, a shrug of its leaves",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "idle_hop",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "A tiny happy hop: a crouch, up it pops with the leaves flapping up and the mittens out, lands with a bob and a little shimmy of its leaves",
+   "events": {
+    "jump": 8,
+    "land": 19
+   },
+   "sprig_only": false
+  },
+  {
+   "name": "idle_hum",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Humming with its eyes closed: a slow sway from foot to foot, the leaves swaying after it like a little dance, the bud bobbing in time; one eye peeks open to see if you listened, and a pleased smile",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "idle_trip",
+   "frames": 78,
+   "duration_s": 2.6,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Trips over nothing: a stumble forward, the pot tipping and the arms out to catch itself, the leaves flung forward; it rights itself with a wobble, glances round, blushing, and whistles as if nothing happened",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "idle_balance",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Balancing on one foot: the other foot lifted, the arms and the leaves out wide for balance, a wobble one way and the other, the bud tipping as a counterweight; down again, a proud little nod",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "idle_slow_blink",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "L",
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A slow, fond blink at you: it turns to you, its eyes close slowly and open again, its leaves relaxing open, a soft blush and a warm smile",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "idle_check_time",
+   "frames": 72,
+   "duration_s": 2.4,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A meeting soon: it lifts its mitten and looks at it as at a watch, the bud bending over to look too; eyes wide, a look at you, a little earnest nod",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "come_back_tada",
+   "frames": 40,
+   "duration_s": 1.3333333333333333,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "Ta-da! back from hiding: a bob and the mittens flung up and out, the leaves fanned up like jazz hands, a beaming face; a little bow of its bud",
+   "events": {
+    "tada": 9
+   },
+   "sprig_only": false
+  },
+  {
+   "name": "hide_burrow",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Into the floor like a plant into its earth: a crouch with a mischievous grin, a hop (the behaviour's) with its mittens up hugging its rim, and it sinks straight down, the pot first, its leaves last, folded up like a closing plant",
+   "events": {
+    "tap": 8
+   },
+   "sprig_only": false
+  },
+  {
+   "name": "hide_dive",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Off the side edge: a little hop backwards round it, the mittens hugging its rim, the leaves folding up as it goes",
+   "events": {
+    "tap": 8
+   },
+   "sprig_only": false
+  },
+  {
+   "name": "peek_loop",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Sunk into the floor like a plant in the earth: only its leaves and its bud stick out (it rides 0.32 m up in the floor), the leaves swaying as in a breeze, the bud turning round like a periscope; risen to look, its eyes over the floor, its mittens on its rim",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "peek_side_loop",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Round a side edge (on its left): its near leaf comes round first, held out level past the edge like a hand feeling the air, then one curious eye; a mitten on the edge, the bud leaning out to look, a slow blink",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "walk_waddle",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "Q",
+    "F",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Its waddle toward +X (two little steps of 0.085 m, 0.21 m/s at 1x): turned into its travel and leaning into it a touch, chin up; each round foot lands flat and peels off its toe, planted while it carries the weight; the pot rocks over the planted foot and swivels with each step, a dip as it lands and a rise, the face steadier than the pot; the stubby arms held a little out for balance and swinging a little against the steps; the leaves and the bud bob after each step",
+   "events": {},
+   "sprig_only": false
+  },
+  {
+   "name": "walk_start",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Sets off from a standstill as the behaviour eases into its waddle: square to you, an eager little bob (down, the leaves perking up, up onto its toes), the near foot steps out as the pot turns into its travel, the far foot swings through, and it lands in the waddle's first frame",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "jog",
+   "frames": 20,
+   "duration_s": 0.6666666666666666,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "F",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "In a hurry, its hurry waddle toward +X (two quick bouncing steps of 0.24 m, 0.72 m/s at 1x): quick little steps with a hop between, the feet planted while they push; the pot leaning into its way and rocking over each step, the arms tucked to the pot pumping a little (never flung), the leaves streaming back and the bud pressed back on its stem, eager eyes ahead",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "walk_stop",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Out of the waddle's frame 0, standing: the back foot comes through and sets down by the other, the front one shifts in beside it as the pot turns back square to you; a little bob as it lands on both feet, the leaves bouncing after, a pleased little nod",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "walk_turn",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Turns round under way with a quick shuffle: on the balls of its feet it swivels square to you (the runtime flips its facing there, so the flip never shows), the eyes already its new way, the leaves swinging round after; then the near foot steps out into the waddle and it lands in its first frame",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "fall_brace",
+   "frames": 8,
+   "duration_s": 0.26666666666666666,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S"
+   ],
+   "hold_last_frame": true,
+   "description": "The floor rushing up: the legs reaching down, the arms out, the leaves flung up, eyes squeezed (holds its last frame)",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "wake_up",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Waking from its sleep (sleep_loop's pose, sitting, the leaves folded): its eyes flutter open, a big yawn; its leaves unfold one after the other and stretch wide like a plant greeting the morning, the bud lifting; it gets up onto its feet with a little hop and a happy squeak, ready",
+   "events": {
+    "squeak": 52
+   },
+   "sprig_only": true
+  },
+  {
+   "name": "watch_glance",
+   "frames": 45,
+   "duration_s": 1.5,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "A meeting soon, read off its leaves as off a clock's hands: the leaf on screen right stands up at twelve, the other drops to nine and ticks up, tick, tick, tick, its eyes on it, the bud ticking with it; nearly time: a little gasp, a mitten to its mouth, the leaves springing; a look at you and an earnest nod",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "puff_notice",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A dandelion puff drifts in: its eyes follow it down, the bud tipping after it, a delighted gasp, the leaves fluttering up, a little hop of joy on the spot and both mittens clasped",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "puff_blow",
+   "frames": 66,
+   "duration_s": 2.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "The puff at its feet: it bends over it, purses its lips and blows (blow): the puff hops up and floats off a little way, and it straightens to watch it settle, its leaves streaming after the breath, delighted",
+   "events": {
+    "blow": 22
+   },
+   "sprig_only": true
+  },
+  {
+   "name": "puff_toss_catch",
+   "frames": 72,
+   "duration_s": 2.4,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "Q",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "The puff at its feet: it bends to it and scoops it up in its mitten (taken into the hold at 14), straightens and tosses it up with a little hop; the puff floats up and settles on its left leaf held out flat like a tray, a wobble of the leaf, and it admires it, beaming",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "puff_sneeze",
+   "frames": 66,
+   "duration_s": 2.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "The puff on its leaf: it lifts it close to admire it, the fluff tickles, ah... ah... CHOO: it sneezes it off the leaf (let go at 28) in a little cloud of pollen; a giggle and a rub of its cheek",
+   "events": {
+    "sneeze": 28,
+    "pollen": 29
+   },
+   "sprig_only": true
+  },
+  {
+   "name": "puff_flick",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "The puff on its leaf: a little dip of the leaf and a flick sends it floating up (let go at 20), and it drifts slowly down by its feet; it watches it with its mittens clasped and its bud turned after it",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "puff_done",
+   "frames": 100,
+   "duration_s": 3.3333333333333335,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Done with the puff: if it still has it on its leaf it lifts the leaf and lets it go gently (let go at 12), and watches it float down, its mittens clasped under its smile, until it lands softly by its feet (about frame 74): a little happy bounce on its toes, a contented sigh, and a fond look at it lying there",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "can_notice",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Its watering cans come out: a look, a double take, its leaves perking straight up, eyes wide and shining, a happy wriggle and an eager bounce on its toes, its mittens clapping",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "can_water",
+   "frames": 100,
+   "duration_s": 3.3333333333333335,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "It takes a can (into the hold at 16), lifts it high at its side up on its toes, the pot leaning back away from it, its left leaf swung up out of the way, and tips it: the long spout sends a stream of water arcing up over its bud (pour, from socket_spout), raining on its bud and its leaves; eyes closed in bliss, its bud lifted into the shower, it shivers happily, its leaves perk up and its stem grows a little; the can empty, it lowers it, the used-up can shrinking away in its mitten (eaten at 84), then shakes the droplets off its leaves (drops)",
+   "events": {
+    "pour": 37,
+    "pour_2": 39,
+    "pour_3": 41,
+    "pour_4": 43,
+    "pour_5": 45,
+    "pour_6": 47,
+    "pour_7": 49,
+    "pour_8": 51,
+    "pour_9": 53,
+    "pour_10": 55,
+    "pour_11": 57,
+    "pour_12": 59,
+    "pour_13": 61,
+    "drops": 88
+   },
+   "sprig_only": true
+  },
+  {
+   "name": "can_drink",
+   "frames": 96,
+   "duration_s": 3.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "It takes a can (into the hold at 16), lifts it to its rim and tips it, the spout over its soil, and pours it in (pour, from socket_spout): the soil drinks it in and darkens, its pot swells with each gulp, a happy shiver runs up its stem to its leaves and it perks up taller, growing a little; it lowers the empty can, shrinking away in its mitten (eaten at 80), a satisfied sigh",
+   "events": {
+    "pour": 38,
+    "pour_2": 40,
+    "pour_3": 42,
+    "pour_4": 44,
+    "pour_5": 46,
+    "pour_6": 48,
+    "pour_7": 50,
+    "pour_8": 52,
+    "pour_9": 54,
+    "pour_10": 56
+   },
+   "sprig_only": true
+  },
+  {
+   "name": "can_shower",
+   "frames": 96,
+   "duration_s": 3.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "It takes a can (into the hold at 16), holds it up high at its side and tips it, the stream arcing over its head (pour, from socket_spout), and turns this way and that under the shower on its toes, its leaves spread up to catch the drops, its face up in delight; the can empty, it lowers it, shrinking away in its mitten (eaten at 82), and gives a little bow",
+   "events": {
+    "pour": 38,
+    "pour_2": 40,
+    "pour_3": 42,
+    "pour_4": 44,
+    "pour_5": 46,
+    "pour_6": 48,
+    "pour_7": 50,
+    "pour_8": 52,
+    "pour_9": 54,
+    "pour_10": 56,
+    "pour_11": 58,
+    "pour_12": 60,
+    "pour_13": 62,
+    "pour_14": 64,
+    "pour_15": 66,
+    "pour_16": 68
+   },
+   "sprig_only": true
+  },
+  {
+   "name": "can_done",
+   "frames": 66,
+   "duration_s": 2.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "All watered: it shakes the last droplets off its leaves (drops), pats its soil with a mitten, and its bud opens halfway in a happy little sigh of a bloom and closes again; a bright smile at you",
+   "events": {
+    "drops": 6,
+    "pat": 27
+   },
+   "sprig_only": true
+  },
+  {
+   "name": "bask_loop",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Basking in the light (the pointer resting near it, up toward screen right): its eyes closed and a blissful smile, the pot tipped back to face it, its leaves spread wide and open toward it, the bud and the stem leaning over, the sunlit glow on; a slow sway, a long contented breath",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "lean_to_light",
+   "frames": 48,
+   "duration_s": 1.6,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "F"
+   ],
+   "hold_last_frame": true,
+   "description": "The light (the pointer) comes near, up toward screen right: its eyes find it, a delighted little gasp, and it turns to it, the bud and the stem leaning over and the leaves turning their faces toward it, opening; it ends tipped to it, ready to bask (holds its last frame)",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "bloom",
+   "frames": 150,
+   "duration_s": 5.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "A task done (a timer, an agent): its bud swells and trembles, it rises proudly onto its toes and the bud pops open into a flower with a little burst of petals and pollen (bloom_pop); it holds it up proudly, beaming, its leaves spread wide and its mittens on its sides, a slow proud sway; then the petals close back into a bud and it settles, content",
+   "events": {
+    "bloom_pop": 35,
+    "pollen": 37
+   },
+   "sprig_only": true
+  },
+  {
+   "name": "droop",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": true,
+   "description": "Ignored too long, or late at night: a long sigh and it wilts, its leaves sinking one after the other until they hang, the bud bowing on its stem, the pot slumping; tired half lids (holds its last frame, until something perks it up)",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "perk_up",
+   "frames": 45,
+   "duration_s": 1.5,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Out of its droop (the pointer near, a pat, water): its eyes pop open, it springs up, the leaves shooting up past where they belong and bouncing back, the bud springing on its stem, a little hop and a bright smile",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "morning_stretch",
+   "frames": 75,
+   "duration_s": 2.5,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A morning stretch, a plant's: the pot leaning away, one leaf stretches out wide and long, its face to you, and trembles, then the other the same, then the back one up tall, the bud reaching up on its stem; a yawn, both mittens up from its front, elbows soft, and it settles with a happy shiver of its leaves",
+   "events": {
+    "stretch": 16
+   },
+   "sprig_only": true
+  },
+  {
+   "name": "pollen_sneeze",
+   "frames": 66,
+   "duration_s": 2.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Its bud tickles: it twitches, its eyes cross up at it, the bud half opens, ah... ah... CHOO: a cloud of pollen puffs out of its bud (pollen) and the stem recoils; a sniff, a mitten rubbing under its eyes, a giggle",
+   "events": {
+    "pollen": 27,
+    "sneeze": 26
+   },
+   "sprig_only": true
+  },
+  {
+   "name": "leaf_shake",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Shakes its leaves out, as a dog shakes itself: a twist of the pot one way and the other, the leaves flapping hard and the bud whipping, eyes squeezed; it settles with its leaves fluffed up (dry: its drops are the watering's)",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "leaf_wave",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "L",
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A wave at the pointer with a whole leaf: it turns to it, beaming, and its near leaf swings out to the side, its face to you, and wags big from side to side like a hand, the pot leaning away under it and the bud nodding along; the leaf settles back",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "hug_rim",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "P",
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Held up: it hugs its pot's rim tight with both mittens, its leaves folded in close over its soil and trembling, eyes squeezed shut, the legs tucked up; now and then it dares a peek down and squeezes shut again",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "parachute_fall",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A long fall, brave: its leaves held up and open over it like a parachute, the pot hanging under them and swaying gently, the mittens up holding on, the legs dangling, a determined little face",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "plop_land",
+   "frames": 48,
+   "duration_s": 1.6,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "R",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A hard landing on its feet: plop, a deep squash of its clay, a few crumbs of soil fly (crumbs), the leaves slapping down and springing up; eyes squeezed then popping open, a wobble; it checks its soil, pats its rim and smiles, relieved",
+   "events": {
+    "impact": 0,
+    "dust_puff": 0,
+    "crumbs": 0,
+    "pat": 35
+   },
+   "sprig_only": true
+  },
+  {
+   "name": "sleep_fold",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Asleep, it stirs (starts and ends in sleep_loop's pose): a deep slow breath lifts its folded leaves, they fold in tighter and settle, the bud nodding lower, a little mumble and a wriggle of its seat",
+   "events": {
+    "snore": 74
+   },
+   "sprig_only": true
+  },
+  {
+   "name": "leaf_count",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Counting its leaves (Balance's other act): a mitten held up to count on its nubs, it looks at its right-hand leaf, which bobs as if to say here (one), at the other (two), then up for the back one, which it cannot find: a puzzled look one way and the other, until it pops up tall behind its bud (three); a proud nod, its three nubs shown to you",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "breeze_sway",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A little dance in a breeze (Hum's other act): a breath of wind comes from screen left, streaming its leaves and bud over, and it sways with it, eyes closed, smiling; the breeze swings back and forth and it dances with it from foot to foot, its pot rocking, its leaves rippling one after the other, the mittens out soft like a dancer's; a gust, a little hop and a giggle; the breeze dies down, its leaves flutter back and it opens its eyes, delighted",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "ladybug_peek",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A ladybug only it sees (PeekAround's other act): something lands on its leaf on screen right, its eyes snap to it; it brings the leaf in close to its face, lifts it and watches the bug walk down the leaf and up its stem, its eyes crossing as it climbs to its bud, which bows to look; a giggle, it tickles; the bug flies off up and away to screen left, its eyes and bud after it, and it waves it goodbye with its other leaf",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "sun_soak",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "L",
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Soaking up the sun (SlowBlink's other act, the pointer near: its sun): a long breath in, up a little on its toes, its leaves opening wide with their faces up and its bud lifting; its eyes close slowly in bliss and it glows, warm; a contented sigh and its eyes open slowly, fond",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "bloom_show",
+   "frames": 78,
+   "duration_s": 2.6,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "A proud little bloom, just because (Trip's other act): it screws its eyes shut and squeezes, blushing, its bud trembling, and pop: the flower opens with a little burst (bloom_pop); it peeks up at it, delighted, then shows it off to you, turning it one way and the other like a new hat, beaming; a shy giggle and it closes it again, a pleased nod",
+   "events": {
+    "bloom_pop": 27,
+    "pollen": 28
+   },
+   "sprig_only": true
+  },
+  {
+   "name": "remark_leaf",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "A remark said, the Sprig way: it glances up at its bubble, its bud tipping up to it and the leaf on that side pointing at it; an earnest nod at you, the leaf coming down with a little bounce",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "leaf_high_five",
+   "frames": 40,
+   "duration_s": 1.3333333333333333,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A leaf high five (the pointer resting by its leaf on its facing's side, screen right): a wind-up, the leaf dipping, then swung up flat against the pointer (high_five), a bounce of its pot and a delighted squeak; the leaf springs back quivering",
+   "events": {
+    "high_five": 19,
+    "squeak": 20
+   },
+   "sprig_only": true
+  },
+  {
+   "name": "sun_hop",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "Its sun right over its bud (the pointer resting there): it looks up, crouches and hops up to it, its leaves and bud reaching up tall together, its mittens up; it lands with a bob, beaming",
+   "events": {
+    "jump": 9,
+    "land": 20
+   },
+   "sprig_only": true
+  },
+  {
+   "name": "stem_twirl",
+   "frames": 132,
+   "duration_s": 4.4,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A daydream: its eyes drift up and away, a mitten comes up under its cheek and it twirls its stem round and round like a lock of hair, the bud circling, humming, blushing; it catches you looking: the stem snaps straight, the bud wobbling, a blush, and it looks away whistling, all innocence, then a shy smile back at you",
+   "events": {
+    "squeak": 86
+   },
+   "sprig_only": true
+  },
+  {
+   "name": "leaf_flop",
+   "frames": 162,
+   "duration_s": 5.4,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A leaf that will not stay up: its leaf on screen right flops flat over its rim, limp; it looks, a little 'o', props it back up with its mitten and lets go carefully, holding its breath; it stays, a proud nod, and the moment it looks away it flops again. A flat look at you; a determined little shake of its whole pot and all three leaves spring up perky, the culprit last, and it stays",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "soil_check",
+   "frames": 138,
+   "duration_s": 4.6,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A gardener's check: it peers down into its pot, pokes a nub of its mitten into its soil and wiggles it; out, held up to its eyes, its nubs rubbed together: dry. A worried little 'o', its leaves sagging; then it looks up at you with big hopeful eyes, mittens clasped, a hopeful bob: water me? A brave little smile, and back to its rest",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "leaf_fan",
+   "frames": 126,
+   "duration_s": 4.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Warm in the sun: a puff, half lids, its leaves sagging; it raises its leaf on screen left by its brow, turns it to its face and fans itself, eyes closed in relief; then it looks up at its bud, wilting in the heat too, and fans it: the bud sways in the breeze and perks up, a little sigh of a bloom; a contented 'ahh' and the leaf goes back",
+   "events": {},
+   "sprig_only": true
+  },
+  {
+   "name": "bud_sniff",
+   "frames": 126,
+   "duration_s": 4.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "It bows its stem down to bring its bud to its face, eyes crossing up at it; sniff, sniff; the bud opens a crack and breathes a little pollen, and it takes a long dreamy sniff, eyes shut, blushing; it swoons, tipping back on its heels, mittens out, catches itself with a wobble as the stem springs back up, and giggles behind a mitten",
+   "events": {
+    "pollen": 45
+   },
+   "sprig_only": true
+  },
+  {
+   "name": "root_wiggle",
+   "frames": 114,
+   "duration_s": 3.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "It settles in like a plant putting down roots: a look down at its feet and it wriggles them, toe after toe, its pot shimmying lower and lower; eyes shut, blissful, rooted; then a shiver of delight runs up through it, the pot, the stem, the leaves, and pops out at its bud with a sparkle; eyes wide and bright, and it settles, content",
+   "events": {
+    "sparkle": 77
+   },
+   "sprig_only": true
+  },
+  {
+   "name": "leaf_polish",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A smudge on its leaf: it squints at it, lays the leaf over its rim's front to its mitten, breathes on it (hah) and rubs it, briskly, back and forth, its tongue of a mouth pressed in concentration; held up to the light, the leaf gleams (a sparkle off its mitten), and it turns it this way and that, beaming; a proud nod and the leaf goes back up, shining",
+   "events": {
+    "tap": 62
+   },
+   "sprig_only": true
+  }
+ ],
+ "simulation_owned_bones": [],
+ "soft": {
+  "body": "sprig_body (the pot) rides the cog (its lower half) and the crown (its upper half, over its middle at z 0.300), blended from z 0.215 to 0.395: a lean or a tilt of the crown bends the clay pot a little; the rim, the soil, the eyes, the stem and the leaves ride the crown",
+  "squash": "clay: clips squash and stretch the cog within squash.limits only, the feet kept on the floor",
+  "look": "the crown is the pot's upper half with the face: the runtime's look turns it as the jelly's"
+ },
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0,
+    0.1
+   ],
+   "deform": false
+  },
+  {
+   "name": "cog",
+   "parent": "root",
+   "head": [
+    0,
+    0,
+    0.2
+   ],
+   "tail": [
+    0,
+    0,
+    0.29
+   ],
+   "deform": true
+  },
+  {
+   "name": "crown",
+   "parent": "cog",
+   "head": [
+    0.0,
+    0.0,
+    0.3
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    0.48
+   ],
+   "deform": true
+  },
+  {
+   "name": "stem_01",
+   "parent": "crown",
+   "head": [
+    0.0,
+    0.004,
+    0.49
+   ],
+   "tail": [
+    0.003,
+    0.004,
+    0.58
+   ],
+   "deform": true
+  },
+  {
+   "name": "stem_02",
+   "parent": "stem_01",
+   "head": [
+    0.003,
+    0.004,
+    0.58
+   ],
+   "tail": [
+    0.01,
+    0.002,
+    0.666
+   ],
+   "deform": true
+  },
+  {
+   "name": "stem_03",
+   "parent": "stem_02",
+   "head": [
+    0.01,
+    0.002,
+    0.666
+   ],
+   "tail": [
+    0.0,
+    -0.002,
+    0.778
+   ],
+   "deform": true
+  },
+  {
+   "name": "bud",
+   "parent": "stem_03",
+   "head": [
+    0.0,
+    -0.002,
+    0.778
+   ],
+   "tail": [
+    0.0,
+    -0.002,
+    0.82
+   ],
+   "deform": true
+  },
+  {
+   "name": "petal_1",
+   "parent": "bud",
+   "head": [
+    0.0052,
+    -0.0182,
+    0.784
+   ],
+   "tail": [
+    0.0,
+    -0.002,
+    0.8553
+   ],
+   "deform": true
+  },
+  {
+   "name": "petal_2",
+   "parent": "bud",
+   "head": [
+    0.017,
+    -0.0021,
+    0.784
+   ],
+   "tail": [
+    0.0,
+    -0.002,
+    0.8553
+   ],
+   "deform": true
+  },
+  {
+   "name": "petal_3",
+   "parent": "bud",
+   "head": [
+    0.0053,
+    0.0141,
+    0.784
+   ],
+   "tail": [
+    0.0,
+    -0.002,
+    0.8553
+   ],
+   "deform": true
+  },
+  {
+   "name": "petal_4",
+   "parent": "bud",
+   "head": [
+    -0.0137,
+    0.008,
+    0.784
+   ],
+   "tail": [
+    0.0,
+    -0.002,
+    0.8553
+   ],
+   "deform": true
+  },
+  {
+   "name": "petal_5",
+   "parent": "bud",
+   "head": [
+    -0.0138,
+    -0.0119,
+    0.784
+   ],
+   "tail": [
+    0.0,
+    -0.002,
+    0.8553
+   ],
+   "deform": true
+  },
+  {
+   "name": "leaf_L_01",
+   "parent": "crown",
+   "head": [
+    0.026,
+    -0.008,
+    0.505
+   ],
+   "tail": [
+    0.074,
+    -0.034,
+    0.56
+   ],
+   "deform": true
+  },
+  {
+   "name": "leaf_L_02",
+   "parent": "leaf_L_01",
+   "head": [
+    0.074,
+    -0.034,
+    0.56
+   ],
+   "tail": [
+    0.272,
+    -0.072,
+    0.655
+   ],
+   "deform": true
+  },
+  {
+   "name": "leaf_R_01",
+   "parent": "crown",
+   "head": [
+    -0.026,
+    -0.006,
+    0.505
+   ],
+   "tail": [
+    -0.07,
+    -0.03,
+    0.574
+   ],
+   "deform": true
+  },
+  {
+   "name": "leaf_R_02",
+   "parent": "leaf_R_01",
+   "head": [
+    -0.07,
+    -0.03,
+    0.574
+   ],
+   "tail": [
+    -0.252,
+    -0.064,
+    0.712
+   ],
+   "deform": true
+  },
+  {
+   "name": "leaf_B_01",
+   "parent": "crown",
+   "head": [
+    0.004,
+    0.024,
+    0.505
+   ],
+   "tail": [
+    0.016,
+    0.04,
+    0.59
+   ],
+   "deform": true
+  },
+  {
+   "name": "leaf_B_02",
+   "parent": "leaf_B_01",
+   "head": [
+    0.016,
+    0.04,
+    0.59
+   ],
+   "tail": [
+    0.046,
+    0.074,
+    0.77
+   ],
+   "deform": true
+  },
+  {
+   "name": "eye_L",
+   "parent": "crown",
+   "head": [
+    0.086,
+    -0.2,
+    0.326
+   ],
+   "tail": [
+    0.086,
+    -0.25,
+    0.326
+   ],
+   "deform": true
+  },
+  {
+   "name": "eye_R",
+   "parent": "crown",
+   "head": [
+    -0.086,
+    -0.2,
+    0.326
+   ],
+   "tail": [
+    -0.086,
+    -0.25,
+    0.326
+   ],
+   "deform": true
+  },
+  {
+   "name": "arm_L_01",
+   "parent": "cog",
+   "head": [
+    0.262,
+    -0.036,
+    0.336
+   ],
+   "tail": [
+    0.283,
+    -0.0459,
+    0.2785
+   ],
+   "deform": true
+  },
+  {
+   "name": "arm_L_02",
+   "parent": "arm_L_01",
+   "head": [
+    0.283,
+    -0.0459,
+    0.2785
+   ],
+   "tail": [
+    0.3013,
+    -0.0545,
+    0.2284
+   ],
+   "deform": true
+  },
+  {
+   "name": "hand_L",
+   "parent": "arm_L_02",
+   "head": [
+    0.3013,
+    -0.0545,
+    0.2284
+   ],
+   "tail": [
+    0.3213,
+    -0.0639,
+    0.1737
+   ],
+   "deform": true
+  },
+  {
+   "name": "arm_R_01",
+   "parent": "cog",
+   "head": [
+    -0.262,
+    -0.036,
+    0.336
+   ],
+   "tail": [
+    -0.283,
+    -0.0459,
+    0.2785
+   ],
+   "deform": true
+  },
+  {
+   "name": "arm_R_02",
+   "parent": "arm_R_01",
+   "head": [
+    -0.283,
+    -0.0459,
+    0.2785
+   ],
+   "tail": [
+    -0.3013,
+    -0.0545,
+    0.2284
+   ],
+   "deform": true
+  },
+  {
+   "name": "hand_R",
+   "parent": "arm_R_02",
+   "head": [
+    -0.3013,
+    -0.0545,
+    0.2284
+   ],
+   "tail": [
+    -0.3213,
+    -0.0639,
+    0.1737
+   ],
+   "deform": true
+  },
+  {
+   "name": "thumb_L",
+   "parent": "hand_L",
+   "head": [
+    0.3054,
+    -0.084,
+    0.2102
+   ],
+   "tail": [
+    0.3077,
+    -0.0948,
+    0.2055
+   ],
+   "deform": true
+  },
+  {
+   "name": "index_L",
+   "parent": "hand_L",
+   "head": [
+    0.3176,
+    -0.0774,
+    0.1866
+   ],
+   "tail": [
+    0.3209,
+    -0.0806,
+    0.1777
+   ],
+   "deform": true
+  },
+  {
+   "name": "middle_L",
+   "parent": "hand_L",
+   "head": [
+    0.3186,
+    -0.0621,
+    0.1811
+   ],
+   "tail": [
+    0.3223,
+    -0.0639,
+    0.1709
+   ],
+   "deform": true
+  },
+  {
+   "name": "pinky_L",
+   "parent": "hand_L",
+   "head": [
+    0.3173,
+    -0.0457,
+    0.1821
+   ],
+   "tail": [
+    0.3203,
+    -0.0455,
+    0.1736
+   ],
+   "deform": true
+  },
+  {
+   "name": "thumb_R",
+   "parent": "hand_R",
+   "head": [
+    -0.3054,
+    -0.084,
+    0.2102
+   ],
+   "tail": [
+    -0.3077,
+    -0.0948,
+    0.2055
+   ],
+   "deform": true
+  },
+  {
+   "name": "index_R",
+   "parent": "hand_R",
+   "head": [
+    -0.3176,
+    -0.0774,
+    0.1866
+   ],
+   "tail": [
+    -0.3209,
+    -0.0806,
+    0.1777
+   ],
+   "deform": true
+  },
+  {
+   "name": "middle_R",
+   "parent": "hand_R",
+   "head": [
+    -0.3186,
+    -0.0621,
+    0.1811
+   ],
+   "tail": [
+    -0.3223,
+    -0.0639,
+    0.1709
+   ],
+   "deform": true
+  },
+  {
+   "name": "pinky_R",
+   "parent": "hand_R",
+   "head": [
+    -0.3173,
+    -0.0457,
+    0.1821
+   ],
+   "tail": [
+    -0.3203,
+    -0.0455,
+    0.1736
+   ],
+   "deform": true
+  },
+  {
+   "name": "leg_L",
+   "parent": "cog",
+   "head": [
+    0.1,
+    -0.022,
+    0.15
+   ],
+   "tail": [
+    0.104,
+    -0.03,
+    0.05
+   ],
+   "deform": true
+  },
+  {
+   "name": "foot_L",
+   "parent": "leg_L",
+   "head": [
+    0.104,
+    -0.03,
+    0.05
+   ],
+   "tail": [
+    0.107,
+    -0.1,
+    0.03
+   ],
+   "deform": true
+  },
+  {
+   "name": "leg_R",
+   "parent": "cog",
+   "head": [
+    -0.1,
+    -0.022,
+    0.15
+   ],
+   "tail": [
+    -0.104,
+    -0.03,
+    0.05
+   ],
+   "deform": true
+  },
+  {
+   "name": "foot_R",
+   "parent": "leg_R",
+   "head": [
+    -0.104,
+    -0.03,
+    0.05
+   ],
+   "tail": [
+    -0.107,
+    -0.1,
+    0.03
+   ],
+   "deform": true
+  },
+  {
+   "name": "toy",
+   "parent": "root",
+   "head": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    0.06
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_gaze",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.9
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.95
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_lid_L",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.8
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.85
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_lid_R",
+   "parent": "root",
+   "head": [
+    0.7,
+    0,
+    0.8
+   ],
+   "tail": [
+    0.7,
+    0,
+    0.85
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_mouth",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.7
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.75
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_fx",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.6
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.65
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_bloom",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.5
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.55
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_light",
+   "parent": "root",
+   "head": [
+    0.7,
+    0,
+    0.5
+   ],
+   "tail": [
+    0.7,
+    0,
+    0.55
+   ],
+   "deform": false
+  }
+ ],
+ "sockets": [
+  {
+   "name": "socket_mouth",
+   "parent_bone": "crown",
+   "rest_position": [
+    0.0,
+    -0.2834,
+    0.252
+   ],
+   "rest_position_gltf": [
+    0.0,
+    0.252,
+    0.2834
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_hand_L",
+   "parent_bone": "hand_L",
+   "rest_position": [
+    0.3101,
+    -0.0587,
+    0.2043
+   ],
+   "rest_position_gltf": [
+    0.3101,
+    0.2043,
+    0.0587
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_hand_R",
+   "parent_bone": "hand_R",
+   "rest_position": [
+    -0.3101,
+    -0.0587,
+    0.2043
+   ],
+   "rest_position_gltf": [
+    -0.3101,
+    0.2043,
+    0.0587
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_grab",
+   "parent_bone": "crown",
+   "rest_position": [
+    0.0,
+    0.02,
+    0.53
+   ],
+   "rest_position_gltf": [
+    0.0,
+    0.53,
+    -0.02
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_cling_L",
+   "parent_bone": "cog",
+   "rest_position": [
+    0.286,
+    0.0,
+    0.27
+   ],
+   "rest_position_gltf": [
+    0.286,
+    0.27,
+    -0.0
+   ],
+   "contact_normal": [
+    1,
+    0,
+    0
+   ],
+   "contact_normal_gltf": [
+    1,
+    0,
+    0
+   ],
+   "orientation": "glTF: socket +Y points along the contact normal (Blender +Z before the Y-up conversion)"
+  },
+  {
+   "name": "socket_cling_R",
+   "parent_bone": "cog",
+   "rest_position": [
+    -0.286,
+    0.0,
+    0.27
+   ],
+   "rest_position_gltf": [
+    -0.286,
+    0.27,
+    -0.0
+   ],
+   "contact_normal": [
+    -1,
+    0,
+    0
+   ],
+   "contact_normal_gltf": [
+    -1,
+    0,
+    0
+   ],
+   "orientation": "glTF: socket +Y points along the contact normal (Blender +Z before the Y-up conversion)"
+  },
+  {
+   "name": "socket_cling_top",
+   "parent_bone": "stem_03",
+   "rest_position": [
+    0.009,
+    0.0,
+    0.726
+   ],
+   "rest_position_gltf": [
+    0.009,
+    0.726,
+    -0.0
+   ],
+   "contact_normal": [
+    0,
+    0,
+    1
+   ],
+   "contact_normal_gltf": [
+    0,
+    1,
+    0
+   ],
+   "orientation": "glTF: socket +Y points along the contact normal (Blender +Z before the Y-up conversion)"
+  },
+  {
+   "name": "socket_bubble",
+   "parent_bone": "crown",
+   "rest_position": [
+    0.0,
+    0.0,
+    0.912
+   ],
+   "rest_position_gltf": [
+    0.0,
+    0.912,
+    -0.0
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_chat",
+   "parent_bone": "cog",
+   "rest_position": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rest_position_gltf": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_bud",
+   "parent_bone": "bud",
+   "rest_position": [
+    0.0,
+    -0.002,
+    0.802
+   ],
+   "rest_position_gltf": [
+    0.0,
+    0.802,
+    0.002
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_soil",
+   "parent_bone": "crown",
+   "rest_position": [
+    0.0,
+    -0.06,
+    0.512
+   ],
+   "rest_position_gltf": [
+    0.0,
+    0.512,
+    0.06
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_leaf_L",
+   "parent_bone": "leaf_L_02",
+   "rest_position": [
+    0.1789,
+    -0.0678,
+    0.6218
+   ],
+   "rest_position_gltf": [
+    0.1789,
+    0.6218,
+    0.0678
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_leaf_R",
+   "parent_bone": "leaf_R_02",
+   "rest_position": [
+    -0.1656,
+    -0.0616,
+    0.6592
+   ],
+   "rest_position_gltf": [
+    -0.1656,
+    0.6592,
+    0.0616
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_toy",
+   "parent_bone": "toy",
+   "rest_position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_position_gltf": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_spout",
+   "parent_bone": "toy",
+   "rest_position": [
+    0.1323,
+    0.0,
+    0.0878
+   ],
+   "rest_position_gltf": [
+    0.1323,
+    0.0878,
+    -0.0
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  }
+ ],
+ "socket_roles": {
+  "socket_grab": "picked up by the top of its pot, the rim's middle (crown): it hugs its rim when held",
+  "socket_cling_top": "on stem_03 under the bud: it hangs from the top edge by its stem hooked over it (hang_top_loop bends the stem there); the runtime raises it until this point is on the edge",
+  "socket_bubble": "over its bud: where sparkles, z's and the proud sparkle rise",
+  "socket_cling_L": "its left side against a wall",
+  "socket_cling_R": "its right side against a wall",
+  "socket_bud": "the flower's heart (bud): where a bloom's pop of petals and pollen bursts, a sneeze's pollen",
+  "socket_soil": "the soil's middle, toward its front (crown): where crumbs fly from on a hard fall and a watering's drops land",
+  "socket_leaf_L": "the left leaf's blade (leaf_L_02): droplets shaken off, a puff resting",
+  "socket_leaf_R": "the right leaf's blade (leaf_R_02)",
+  "socket_toy": "on the toy bone: where its own play has its toy (the watering can's centre, the puff's), keyed frame by frame in its play's clips (its rotation is the can's tip), at the origin in every other"
+ },
+ "footprint": {
+  "body_box": {
+   "width": 0.58,
+   "height": 0.535,
+   "z_min": 0.0,
+   "z_max": 0.535,
+   "note": "the pot from its feet to its rim"
+  },
+  "plant_box": {
+   "width": 0.56,
+   "height": 0.33,
+   "z_min": 0.5,
+   "z_max": 0.862,
+   "note": "its leaves out to either side over the rim, the stem and its bud in the middle"
+  },
+  "arms_band": {
+   "width": 0.74,
+   "z_min": 0.12,
+   "z_max": 0.4
+  },
+  "window": {
+   "width": 1.2,
+   "height": 1.5,
+   "note": "the jelly's: room for its leaves, a lean, a hop"
+  },
+  "ground_z": 0.0,
+  "roll_radius": 0.3
+ },
+ "palette": {
+  "slots": [
+   "pot",
+   "band",
+   "cheek",
+   "limb",
+   "soil",
+   "stem",
+   "leaf",
+   "petal",
+   "heart",
+   "iris"
+  ],
+  "slot_roles": {
+   "pot": "the pot's clay, the base of M_body (the raw foot a touch deeper), and the eyelids",
+   "band": "the painted band under the rim (mask B)",
+   "cheek": "the blush (mask G, ctrl_fx.x) and the tongue",
+   "limb": "the arms, mittens, legs and feet (M_feet): the pot's clay a deeper tone; the soles lighter",
+   "soil": "the soil (M_soil); its crumbs lighter, its damp patches darker (ctrl_fx.z deepens them)",
+   "stem": "the stem and the petioles (M_stem), the sepals (M_bud, COLOR_0.b 0), the mouth's line on a dark pot",
+   "leaf": "the leaves (M_leaf): the top face this colour, the underside paler and greyer (COLOR_0.g), the veins a darker tone (mask R), lit through warmer",
+   "petal": "the petals (M_petal): their base deeper (mask G), fine streaks (mask R)",
+   "heart": "the flower's heart (M_bud, COLOR_0.b 1), dusted with fixed.pollen as ctrl_bloom.y",
+   "iris": "both irises"
+  },
+  "app_slots": {
+   "note": "the app's eight Palette slots on a potted plant (src/creature/palette.rs), and Variant::extra",
+   "body": "pot",
+   "freckle": "band",
+   "lining": "soil",
+   "cheek": "cheek",
+   "feet": "limb",
+   "loop_": "stem",
+   "iris_left": "iris",
+   "iris_right": "iris",
+   "extra": [
+    "leaf",
+    "petal"
+   ]
+  },
+  "default": "terracotta",
+  "variants": {
+   "terracotta": {
+    "name": {
+     "en": "Terracotta",
+     "fr": "Terre cuite"
+    },
+    "pot": "#D9773F",
+    "band": "#F6DDB4",
+    "cheek": "#FF8C7A",
+    "limb": "#C66A36",
+    "soil": "#5C3F2C",
+    "stem": "#5DA83A",
+    "leaf": "#6CC24A",
+    "petal": "#FFD23F",
+    "heart": "#F08C2A",
+    "iris": "#4A2E1E",
+    "glaze": 0.18
+   },
+   "glazed": {
+    "name": {
+     "en": "Glazed",
+     "fr": "Céramique"
+    },
+    "pot": "#3F7FCB",
+    "band": "#F4F6FA",
+    "cheek": "#FF9AAE",
+    "limb": "#3570B8",
+    "soil": "#4C3527",
+    "stem": "#3B7A39",
+    "leaf": "#2F7A3C",
+    "petal": "#FFFFFF",
+    "heart": "#FFCF3A",
+    "iris": "#1E2E4E",
+    "glaze": 0.92
+   },
+   "moss": {
+    "name": {
+     "en": "Moss",
+     "fr": "Mousse"
+    },
+    "pot": "#8C9883",
+    "band": "#CBD5BA",
+    "cheek": "#FF9CA0",
+    "limb": "#7A8672",
+    "soil": "#4E3B2B",
+    "stem": "#7DB43B",
+    "leaf": "#A8D94B",
+    "petal": "#FF8DBA",
+    "heart": "#FFE27A",
+    "iris": "#3E4A30",
+    "glaze": 0.28
+   },
+   "dusk": {
+    "name": {
+     "en": "Dusk",
+     "fr": "Crépuscule"
+    },
+    "pot": "#52525D",
+    "band": "#8676B8",
+    "cheek": "#E98AAE",
+    "limb": "#62626F",
+    "soil": "#2E2521",
+    "stem": "#2D6B66",
+    "leaf": "#2B7B78",
+    "petal": "#9D6FE2",
+    "heart": "#FFD27A",
+    "iris": "#7ED6CC",
+    "glaze": 0.48
+   }
+  },
+  "glaze_note": "variants.glaze 0..1: how glossy the glazed part of the pot is (mask R): a terracotta's is a soft sealed sheen, a glazed pot's a glassy coat with crisp highlights",
+  "fixed": {
+   "pupil": "#1A1A20",
+   "sclera": "#FFFDF6",
+   "mouth_interior": "#6A2C34",
+   "shadow": "#1C2018",
+   "pollen": "#FFE36A",
+   "water": "#8FD3F4",
+   "crumb": "#6B4A32",
+   "dust": "#E8DCCB"
+  },
+  "material_slots": {
+   "M_body": "pot",
+   "M_soil": "soil",
+   "M_feet": "limb",
+   "M_eye_L": "iris",
+   "M_eye_R": "iris",
+   "M_stem": "stem",
+   "M_leaf": "leaf",
+   "M_bud": "stem (COLOR_0.b 0) and heart (COLOR_0.b 1)",
+   "M_petal": "petal"
+  }
+ },
+ "materials": [
+  "M_body",
+  "M_soil",
+  "M_feet",
+  "M_eye_L",
+  "M_eye_R",
+  "M_stem",
+  "M_leaf",
+  "M_bud",
+  "M_petal"
+ ],
+ "material_roles": {
+  "M_body": "the pot: clay, matte where raw (its foot under the glaze line), glazed above it (mask R, the variant's glaze), the painted band (mask B), hairline cracks (mask A), the blush (mask G), the rim (COLOR_0.b) a touch lighter on its rolled edge and darker inside; the face kept clean (COLOR_0.a); the mouth decal on TEXCOORD_1",
+  "M_soil": "the soil: matte, crumbly (mask R crumbs, G damp patches, B grits), darker and glossy as ctrl_fx.z (watered)",
+  "M_feet": "the arms, mittens, legs and feet: the pot's clay a deeper tone (palette slot limb), matte; the soles (mask B in the feet's tile) lighter",
+  "M_eye_L": "a lens the shader draws the eye on, as the jelly's",
+  "M_eye_R": "same",
+  "M_stem": "the stem and the leaves' petioles: a fresh green, satin, a little fibrous along it",
+  "M_leaf": "the three leaves, both faces: waxy on top, paler and matte under (COLOR_0.g 1 top, 0 under), the veins (mask R) and a pale margin (mask G); lit through toward the light behind; brighter and warmer as ctrl_fx.y (basking)",
+  "M_bud": "the calyx and sepals (COLOR_0.b 0, the stem colour) and the flower's heart (COLOR_0.b 1, palette heart, pollen dusted over it as ctrl_bloom.y)",
+  "M_petal": "the five petals, both faces: soft satin, their base deeper (mask G), fine streaks (mask R); the outer face (COLOR_0.g 1) a touch greener near its base, so the closed bud reads as a bud"
+ },
+ "objects": [
+  "sprig_body",
+  "sprig_soil",
+  "sprig_eye_L",
+  "sprig_eye_R",
+  "sprig_stem",
+  "sprig_leaves",
+  "sprig_bud",
+  "sprig_petals",
+  "sprig_arms",
+  "sprig_hands",
+  "sprig_legs"
+ ],
+ "ctrl": {
+  "contract": "parameter = delta of the bone's glTF local translation from its bind translation, in glTF parent axes (root's glTF frame equals the creature frame: +X creature left, +Y up, +Z toward the viewer). Enum channels are keyed CONSTANT and rounded by the runtime. ctrl_gaze, ctrl_lid_*, ctrl_mouth and ctrl_fx keep the jelly's names and meanings; ctrl_fx.y is the sunlit glow where the jelly lights its freckles, ctrl_fx.z the wet of a watering; ctrl_bloom and ctrl_light are Sprig's own; there is no ctrl_film. The stem, the bud, the leaves and the petals are real bones the clips key.",
+  "channels": {
+   "ctrl_gaze": {
+    "x": "gaze x -1..1 (+ = creature left / screen right)",
+    "y": "gaze y -1..1 (+ = up)",
+    "z": "wet look 0..1",
+    "scale_x": "pupil size multiplier (as the jelly's)"
+   },
+   "ctrl_lid_L": {
+    "x": "upper lid 0..1 (0 open)",
+    "y": "lower lid 0..1",
+    "z": "eye shape enum (0 open,1 happy,2 closed,3 dizzy,4 wide,5 sparkle)",
+    "rotation": "lid tilt about glTF local +Z, radians, + = counter-clockwise seen by the viewer"
+   },
+   "ctrl_lid_R": {
+    "x": "upper lid 0..1",
+    "y": "lower lid 0..1",
+    "z": "eye shape enum",
+    "rotation": "lid tilt, same convention"
+   },
+   "ctrl_mouth": {
+    "x": "shape enum (0 smile,1 o,2 wobbly,3 open smile,4 yawn,5 chew,6 flat,7 pout); Sprig's smile (0) is a small sweet curve; 7 its lips pursed to blow (the dandelion) or to drink; no 8",
+    "y": "openness 0..1",
+    "z": "width and curve -1..1 (as the jelly's, MOUTH_W is Sprig's)"
+   },
+   "ctrl_fx": {
+    "x": "blush 0..1 (mask G, the cheeks)",
+    "y": "sunlit glow 0..1 (the jelly's freckle channel): the leaves lit through warmer and the pot warmed, basking",
+    "z": "wet 0..1: the soil darker and glossy, the pot's clay darkened a little where it is raw (the foot), after watering; it dries back over the clip"
+   },
+   "ctrl_bloom": {
+    "x": "the flower open 0..1, as the clip keys the petals (0 the closed bud): the shader may warm the bud's tip as it opens",
+    "y": "pollen 0..1: the heart's glow and its dusting of pollen (a pop of pollen at a bloom)",
+    "z": "unused (0)"
+   },
+   "ctrl_light": {
+    "x": "the clip's lean toward the light across, -1..1 (+ toward the creature's left / screen right): what its stem, bud and leaves are turned to in the clip (light_lean)",
+    "y": "the clip's lean up toward the light, -1..1 (+ the light overhead: the leaves spread and lift)",
+    "z": "held 0..1: 1 the clip owns the leaves and stem (folded, hugged, asleep): the engine adds no lean of its own; 0 free to turn toward the pointer as toward the sun (light_lean)"
+   }
+  },
+  "enum_channels": [
+   "ctrl_lid_L.z",
+   "ctrl_lid_R.z",
+   "ctrl_mouth.x"
+  ],
+  "rest": "all deltas 0: gaze centred, lids open, its small smile, no blush, the bud closed, no lean"
+ },
+ "bloom": {
+  "bones": [
+   "petal_1",
+   "petal_2",
+   "petal_3",
+   "petal_4",
+   "petal_5"
+  ],
+  "bud": "bud",
+  "petals": [
+   {
+    "bone": "petal_1",
+    "hinge_rest": [
+     0.0052,
+     -0.0182,
+     0.784
+    ],
+    "hinge_axis_gltf": [
+     0.9523,
+     0.0,
+     -0.3051
+    ]
+   },
+   {
+    "bone": "petal_2",
+    "hinge_rest": [
+     0.017,
+     -0.0021,
+     0.784
+    ],
+    "hinge_axis_gltf": [
+     0.0042,
+     0.0,
+     -1.0
+    ]
+   },
+   {
+    "bone": "petal_3",
+    "hinge_rest": [
+     0.0053,
+     0.0141,
+     0.784
+    ],
+    "hinge_axis_gltf": [
+     -0.9498,
+     0.0,
+     -0.313
+    ]
+   },
+   {
+    "bone": "petal_4",
+    "hinge_rest": [
+     -0.0137,
+     0.008,
+     0.784
+    ],
+    "hinge_axis_gltf": [
+     -0.5911,
+     0.0,
+     0.8066
+    ]
+   },
+   {
+    "bone": "petal_5",
+    "hinge_rest": [
+     -0.0138,
+     -0.0119,
+     0.784
+    ],
+    "hinge_axis_gltf": [
+     0.5844,
+     0.0,
+     0.8115
+    ]
+   }
+  ],
+  "open": {
+   "rot_local_x_deg": 72.0,
+   "scale_local": [
+    1.42,
+    1.14,
+    0.36
+   ],
+   "bud_face_deg": 34.0,
+   "bud_grow": 2.3
+  },
+  "note": "each petal bone's local X is its hinge (its roll set so): open by a (0 the bud, 1 open) is a turn of a x rot_local_x_deg about its local X and a local scale lerped from 1 to scale_local by a (wider, flattened out of its curl into a broad round petal); the bud bone tips toward the viewer by a x bud_face_deg (world X) so the flower shows its heart. The clips key it so (bloom, proud_bubble, can_done, pollen_sneeze) and key ctrl_bloom.x = a with it; an engine that holds the flower open over other clips (a task done, held proudly for a while) applies the same on its own layer, then closes it"
+ },
+ "light_lean": {
+  "across_deg": {
+   "stem_01": 11.0,
+   "stem_02": 10.0,
+   "stem_03": 9.0,
+   "bud": 18.0,
+   "leaf_L_01": 9.0,
+   "leaf_L_02": 5.0,
+   "leaf_R_01": 15.0,
+   "leaf_R_02": 8.0,
+   "leaf_B_01": 16.0,
+   "leaf_B_02": 8.0
+  },
+  "up_deg": {
+   "leaf_L_01": 14.0,
+   "leaf_R_01": 14.0,
+   "leaf_B_01": 9.0
+  },
+  "note": "how it turns toward the light (the pointer as its sun): for a light at (dx across, -1..1, + toward screen right with the creature facing right; dy up, -1..1), each bone in across_deg turns its top toward the light by deg x dx about the view axis (Blender world Y, glTF -Z, in the bone's rest-aligned axes), and each leaf petiole in up_deg lifts by deg x dy about its leaf's lift axis (leaves.<L|R|B>.lift_axis_gltf). The clips that lean (lean_to_light, bask_loop) use exactly this and key ctrl_light (dx, dy, held); the engine adds its own lean scaled by (1 - ctrl_light.z), eased over about 0.4 s, so a held clip (folded, hugging its rim, asleep) is left alone"
+ },
+ "leaves": {
+  "bones": [
+   "leaf_L_01",
+   "leaf_L_02",
+   "leaf_R_01",
+   "leaf_R_02",
+   "leaf_B_01",
+   "leaf_B_02"
+  ],
+  "each": {
+   "L": {
+    "bones": [
+     "leaf_L_01",
+     "leaf_L_02"
+    ],
+    "lift_axis_gltf": [
+     -0.2518,
+     0.0,
+     0.9678
+    ],
+    "swing_axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "roll_axis_gltf": [
+     0.9678,
+     0.0,
+     0.2518
+    ],
+    "tip_rest_gltf": [
+     0.272,
+     0.655,
+     0.072
+    ]
+   },
+   "R": {
+    "bones": [
+     "leaf_R_01",
+     "leaf_R_02"
+    ],
+    "lift_axis_gltf": [
+     -0.2486,
+     0.0,
+     -0.9686
+    ],
+    "swing_axis_gltf": [
+     0.0,
+     1.0,
+     -0.0
+    ],
+    "roll_axis_gltf": [
+     0.9686,
+     -0.0,
+     -0.2486
+    ],
+    "tip_rest_gltf": [
+     -0.252,
+     0.712,
+     0.064
+    ]
+   },
+   "B": {
+    "bones": [
+     "leaf_B_01",
+     "leaf_B_02"
+    ],
+    "lift_axis_gltf": [
+     0.7657,
+     0.0,
+     0.6432
+    ],
+    "swing_axis_gltf": [
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "roll_axis_gltf": [
+     0.6432,
+     0.0,
+     -0.7657
+    ],
+    "tip_rest_gltf": [
+     0.046,
+     0.77,
+     -0.074
+    ]
+   }
+  },
+  "poses": {
+   "rest": {
+    "L": {
+     "lift": 0,
+     "swing": 0,
+     "roll": 0
+    },
+    "R": {
+     "lift": 0,
+     "swing": 0,
+     "roll": 0
+    },
+    "B": {
+     "lift": 0,
+     "swing": 0,
+     "roll": 0
+    }
+   },
+   "perky": {
+    "L": {
+     "lift": 18,
+     "swing": 6,
+     "roll": 8
+    },
+    "R": {
+     "lift": 18,
+     "swing": 6,
+     "roll": 8
+    },
+    "B": {
+     "lift": 12,
+     "swing": 0,
+     "roll": 0
+    }
+   },
+   "spread": {
+    "L": {
+     "lift": -10,
+     "swing": 4,
+     "roll": -22
+    },
+    "R": {
+     "lift": -18,
+     "swing": 4,
+     "roll": -22
+    },
+    "B": {
+     "lift": -14,
+     "swing": 0,
+     "roll": 6
+    }
+   },
+   "fold": {
+    "L": {
+     "lift": 58,
+     "swing": -4,
+     "roll": -6
+    },
+    "R": {
+     "lift": 58,
+     "swing": -4,
+     "roll": -6
+    },
+    "B": {
+     "lift": 34,
+     "swing": 0,
+     "roll": 0
+    }
+   },
+   "hug": {
+    "L": {
+     "lift": 46,
+     "swing": 14,
+     "roll": -10
+    },
+    "R": {
+     "lift": 46,
+     "swing": 14,
+     "roll": -10
+    },
+    "B": {
+     "lift": 30,
+     "swing": 0,
+     "roll": 0
+    }
+   },
+   "droop": {
+    "L": {
+     "lift": -18,
+     "swing": 8,
+     "roll": -48
+    },
+    "R": {
+     "lift": -24,
+     "swing": 8,
+     "roll": -55
+    },
+    "B": {
+     "lift": -26,
+     "swing": 0,
+     "roll": 0
+    }
+   },
+   "parachute": {
+    "L": {
+     "lift": -4,
+     "swing": -12,
+     "roll": -34
+    },
+    "R": {
+     "lift": -4,
+     "swing": -12,
+     "roll": -34
+    },
+    "B": {
+     "lift": 6,
+     "swing": 0,
+     "roll": 0
+    }
+   },
+   "fan": {
+    "L": {
+     "lift": 4,
+     "swing": -6,
+     "roll": 38
+    },
+    "R": {
+     "lift": 4,
+     "swing": -6,
+     "roll": 38
+    },
+    "B": {
+     "lift": 14,
+     "swing": 0,
+     "roll": 0
+    }
+   },
+   "streamed": {
+    "L": {
+     "lift": 8,
+     "swing": -18,
+     "roll": 0
+    },
+    "R": {
+     "lift": -12,
+     "swing": 8,
+     "roll": 0
+    },
+    "B": {
+     "lift": -6,
+     "swing": -14,
+     "roll": 0
+    }
+   }
+  },
+  "share": {
+   "petiole": [
+    0.62,
+    0.7,
+    0.25
+   ],
+   "blade": [
+    0.38,
+    0.3,
+    0.75
+   ]
+  },
+  "secondary": {
+   "note": "the clips bake each leaf's follow-through (a spring of about 2.6 Hz, damping 0.26, for the petiole's lift after the pot rises or lands; 2.4 Hz, 0.28 side to side; the blade after its petiole, 3.2 Hz, 0.30); a runtime sway over them (as a stem's) should match",
+   "freq_hz": 2.6,
+   "damping": 0.26,
+   "blade_freq_hz": 3.2,
+   "blade_damping": 0.3
+  },
+  "note": "lift + raises a leaf's tip, swing + turns it toward the viewer (the back leaf: toward screen right), roll + turns its face toward the viewer (the back leaf: toward screen right), degrees, shared between its petiole's bone and its blade's (share); poses are the clips' named ones"
+ },
+ "fingers": {
+  "bones": [
+   "thumb_L",
+   "index_L",
+   "middle_L",
+   "pinky_L",
+   "thumb_R",
+   "index_R",
+   "middle_R",
+   "pinky_R"
+  ],
+  "poses": {
+   "open": {
+    "thumb": {
+     "curl_deg": 0.0,
+     "spread_deg": 8.0
+    },
+    "index": {
+     "curl_deg": 0.0,
+     "spread_deg": 6.0
+    },
+    "middle": {
+     "curl_deg": 0.0,
+     "spread_deg": 0.0
+    },
+    "pinky": {
+     "curl_deg": 0.0,
+     "spread_deg": -8.0
+    }
+   },
+   "spread": {
+    "thumb": {
+     "curl_deg": -10.0,
+     "spread_deg": 20.0
+    },
+    "index": {
+     "curl_deg": -6.0,
+     "spread_deg": 16.0
+    },
+    "middle": {
+     "curl_deg": -6.0,
+     "spread_deg": 0.0
+    },
+    "pinky": {
+     "curl_deg": -6.0,
+     "spread_deg": -20.0
+    }
+   },
+   "relaxed": {
+    "thumb": {
+     "curl_deg": 16.0,
+     "spread_deg": 0.0
+    },
+    "index": {
+     "curl_deg": 22.0,
+     "spread_deg": 2.0
+    },
+    "middle": {
+     "curl_deg": 28.0,
+     "spread_deg": 0.0
+    },
+    "pinky": {
+     "curl_deg": 34.0,
+     "spread_deg": -2.0
+    }
+   },
+   "fist": {
+    "thumb": {
+     "curl_deg": 55.0,
+     "spread_deg": 0.0
+    },
+    "index": {
+     "curl_deg": 85.0,
+     "spread_deg": 0.0
+    },
+    "middle": {
+     "curl_deg": 88.0,
+     "spread_deg": 0.0
+    },
+    "pinky": {
+     "curl_deg": 85.0,
+     "spread_deg": 0.0
+    }
+   },
+   "point": {
+    "thumb": {
+     "curl_deg": 50.0,
+     "spread_deg": 0.0
+    },
+    "index": {
+     "curl_deg": 0.0,
+     "spread_deg": 0.0
+    },
+    "middle": {
+     "curl_deg": 85.0,
+     "spread_deg": 0.0
+    },
+    "pinky": {
+     "curl_deg": 85.0,
+     "spread_deg": 0.0
+    }
+   },
+   "hold": {
+    "thumb": {
+     "curl_deg": 40.0,
+     "spread_deg": 0.0
+    },
+    "index": {
+     "curl_deg": 55.0,
+     "spread_deg": 0.0
+    },
+    "middle": {
+     "curl_deg": 60.0,
+     "spread_deg": 0.0
+    },
+    "pinky": {
+     "curl_deg": 62.0,
+     "spread_deg": 0.0
+    }
+   },
+   "grip": {
+    "thumb": {
+     "curl_deg": 48.0,
+     "spread_deg": -4.0
+    },
+    "index": {
+     "curl_deg": 70.0,
+     "spread_deg": 0.0
+    },
+    "middle": {
+     "curl_deg": 74.0,
+     "spread_deg": 0.0
+    },
+    "pinky": {
+     "curl_deg": 76.0,
+     "spread_deg": 0.0
+    }
+   },
+   "cup": {
+    "thumb": {
+     "curl_deg": 20.0,
+     "spread_deg": 10.0
+    },
+    "index": {
+     "curl_deg": 28.0,
+     "spread_deg": 4.0
+    },
+    "middle": {
+     "curl_deg": 30.0,
+     "spread_deg": 0.0
+    },
+    "pinky": {
+     "curl_deg": 32.0,
+     "spread_deg": -4.0
+    }
+   }
+  },
+  "note": "stubby mittens: a thumb and three nubs, each curling into the palm about the hand's thumb axis and spreading about its back; the clips key named poses (relaxed, open, spread, fist, point, hold, grip, cup)"
+ },
+ "stem": {
+  "bones": [
+   "stem_01",
+   "stem_02",
+   "stem_03"
+  ],
+  "leaf": "bud",
+  "rest_points": [
+   [
+    0.0,
+    0.004,
+    0.49
+   ],
+   [
+    0.003,
+    0.004,
+    0.58
+   ],
+   [
+    0.01,
+    0.002,
+    0.666
+   ],
+   [
+    0.009,
+    0.0,
+    0.726
+   ],
+   [
+    0.0,
+    -0.002,
+    0.778
+   ]
+  ],
+  "secondary": {
+   "note": "the clips bake the stem's and the bud's follow-through (each stem bone lags the one before, a spring of about 3 Hz, damping 0.30; the bud bobs after, 3 Hz, 0.24); a runtime sway over them should match (the engine's stem sway reads this: the bud is its last bone)",
+   "freq_hz": 3.0,
+   "damping": 0.3
+  }
+ },
+ "masks": {
+  "file": "sprig_masks.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "format": "RGBA 8-bit, non-colour, an atlas sampled with TEXCOORD_0 (sprig_body with M_body; sprig_soil with M_soil; sprig_arms, sprig_hands, sprig_legs with M_feet; sprig_stem with M_stem, sprig_leaves with M_leaf, sprig_petals with M_petal), linear filtering",
+  "channels": {
+   "R": "the pot: the glaze, 1 where it was dipped (from the rim down to a wavy drip line about 0.17 m up with a few longer drips, and inside the rim), 0 the raw clay of its foot: the variant's glaze (palette variants.glaze) is how glossy the glazed part is. The soil's tile: crumbs (lighter clods). The leaf's tile: its veins (a darker tone of the leaf). The petal's tile: fine streaks from its base",
+   "G": "the pot: the cheeks, two soft ellipses 0.070 x 0.044 m at x = +-0.166, z = 0.272 (front), the blush, palette slot cheek, scaled by ctrl_fx.x. The soil's: damp patches (darker, more so as ctrl_fx.z). The leaf's: its pale margin. The petal's: its base, a deeper tone",
+   "B": "the pot: the painted band under the rim's neck (z 0.418 to 0.438) and a hairline under it, palette slot band. The soil's: little grits (pale). The feet's tile: the soles (a lighter tone of the limbs)",
+   "A": "the pot: hairline cracks (a few fine crazing lines on its back and sides, off the face): a darker tone of the pot",
+   "base": "where R, B and A are 0: the raw clay (palette slot pot); the arms, hands, legs and feet the limb colour, the stem and the sepals the stem colour, the leaves the leaf colour, the petals the petal colour, the soil the soil colour"
+  },
+  "tiles": {
+   "body": [
+    0.0,
+    0.0,
+    1.0,
+    0.5
+   ],
+   "leaf": [
+    0.0,
+    0.5,
+    0.25,
+    0.75
+   ],
+   "stem": [
+    0.25,
+    0.5,
+    0.5,
+    0.75
+   ],
+   "arm": [
+    0.5,
+    0.5,
+    0.75,
+    0.75
+   ],
+   "hand": [
+    0.75,
+    0.5,
+    1.0,
+    0.75
+   ],
+   "leg": [
+    0.0,
+    0.75,
+    0.25,
+    1.0
+   ],
+   "foot": [
+    0.25,
+    0.75,
+    0.5,
+    1.0
+   ],
+   "petal": [
+    0.5,
+    0.75,
+    0.75,
+    1.0
+   ],
+   "soil": [
+    0.75,
+    0.75,
+    1.0,
+    1.0
+   ]
+  },
+  "uv0": "an atlas (tiles in Blender UV, V 0 at the bottom row): the pot in the lower half, U = ((theta - 90deg) mod 360)/360 with theta the angle round +Z from +X (the seam down its back), V = the arc length along its profile (0 the middle of its bottom, up its belly, over the rim, 1 under the soil) / 2; the soil (a top view: u, v = x, y over its disc), the leaves (u across, v base to tip), the stem (u round, v along: 0..0.6 the stem, 0.62..1 the petioles), the petals (u across, v base to tip), arms, hands, legs and feet in their tiles",
+  "uv1": "TEXCOORD_1 of sprig_body = front planar projection in meters, origin at the mouth: (x, z - 0.252)",
+  "color_0_body": {
+   "R": "AO (16 BVH rays, 0.15 m)",
+   "G": "convexity, 0.5 flat, 1 a ridge, 0 a crease",
+   "B": "the rim: 1 on the rolled rim and inside it, 0 below it (a soft edge)",
+   "A": "face: 1 over the face round the eyes, cheeks and mouth"
+  },
+  "color_0_parts": "(AO, thickness or side, part id, along): part id 0.125 the arms, 0.25 the hands, 0.375 the legs and feet, 0.5 the soil (along: 0 its middle to 1 its edge), 0.625 the stem and petioles (along its UV v), 0.75 the leaves (G 1 the top face, 0 the underside; along 0 at the blade's base to 1 its tip), 0.875 the petals (G 1 the outer face, 0 the inner; along 0 base to 1 tip), the hands' finger (0 the palm, 0.25 thumb, 0.5 index, 0.75 middle, 1 pinky)",
+  "color_0_bud": "(AO, 1, part, 1): part 0 the calyx and sepals (the stem colour), 1 the flower's heart (palette slot heart, dusted with fixed.pollen as ctrl_bloom.y)",
+  "color_0_other": "eyes (1, thickness, 0, 1)"
+ },
+ "files": {
+  "glb": "sprig.glb",
+  "masks": "sprig_masks.png",
+  "meta": "sprig.meta.json",
+  "play": "sprig.play.json"
+ },
+ "walk": {
+  "clip": "walk_waddle",
+  "stride_m": 0.085,
+  "steps_per_loop": 2,
+  "speed_m_s": 0.2125,
+  "note": "its waddle, the pot rocking over each planted foot; the runtime adds the yaw"
+ },
+ "gaits": {
+  "walk_waddle": {
+   "frames": 24,
+   "stride_m": 0.085,
+   "steps_per_loop": 2,
+   "speed_m_s": 0.2125,
+   "note": "its waddle: little steps, each foot planted heel to toe while the ground goes by at this speed (25 degrees toward the viewer from +X in the clip, the runtime's yaw), the pot rocking over it; a 0.17 m/s stroll plays it at 0.8x"
+  },
+  "jog": {
+   "frames": 20,
+   "stride_m": 0.24,
+   "steps_per_loop": 2,
+   "speed_m_s": 0.72,
+   "note": "its hurry waddle: quick bouncing little steps with a hop between, the pot leaning into its way, the leaves streaming back, the arms tucked to the pot"
+  }
+ },
+ "roll": {
+  "clip": "roll_loop",
+  "radius_m": 0.3,
+  "note": "a pot can roll on its side, but Sprig never rolls on purpose: in a hurry it waddles fast (jog); roll_loop is a tumble on its side, its leaves folded, if the engine ever plays it"
+ },
+ "squash": {
+  "limits": [
+   0.93,
+   1.07
+  ],
+  "hole_counter_fraction": 0.0,
+  "eye_counter_fraction": 0.2,
+  "note": "clay: a soft squash into landings and a stretch into a hop, stiffer than the jelly's"
+ },
+ "eye_units": "lens half-width, UV 0..1 -> -1..1",
+ "face": {
+  "eye_lens": {
+   "width": 0.074,
+   "height": 0.084,
+   "centers": [
+    [
+     0.086,
+     0.326
+    ],
+    [
+     -0.086,
+     0.326
+    ]
+   ],
+   "protrude": 0.005
+  },
+  "mouth": {
+   "center_z": 0.252,
+   "width": 0.068,
+   "socket": "socket_mouth",
+   "texcoord_1_origin": [
+    0.0,
+    0.252
+   ]
+  },
+  "cheeks": {
+   "x": 0.166,
+   "z": 0.272,
+   "width": 0.07,
+   "height": 0.044
+  },
+  "eye_shading": "as the jelly's (jelly.meta.json face.eye_shading), the lids in the pot's colour"
+ },
+ "director_slots": {
+  "walk_start": "a walk begun from a standstill (slower than 0.3 m/s): its first steps with a little hop, played out; it lands in walk_waddle's frame 0 (already played where the asset has it)",
+  "jog": "in a hurry (a chase, a long stroll the jelly would roll, faster than 0.62 m/s until under 0.52): its hurry waddle, gaits.jog (already played where the asset has it: Sprig never rolls)",
+  "walk_stop": "a walk ending: from walk_waddle's frame 0, its feet together with a little hop, square to you (already played where the asset has it)",
+  "walk_turn": "a walk turning round: a quick shuffle round, square to you at the flip (already played)",
+  "fall_brace": "Brace: falling, the last 0.2 s before the floor (already played where the asset has it)",
+  "wake_up": "WakeUp: waking, from sleep_loop's pose, as made (already played where the asset has it)",
+  "watch_glance": "the MeetingSoon reaction, on the overlay (already played where the asset has it)",
+  "bask_loop": "BASK: the pointer resting still within 0.6 m over or beside it (the sun): eyes closed, leaves spread toward it, a slow sway; while it lasts, a loop (a rest variant)",
+  "lean_to_light": "the pointer coming to rest near it (or a sunny moment): it turns toward it, the leaves and the bud leaning over; then bask_loop if it stays (the engine mirrors the facing for a light on its other side; light_lean takes over after)",
+  "bloom": "the Done reaction (in place of proud_bubble: a timer done, an agent done): the bud opens with a pop of petals and pollen, held proudly, closed again (150 frames)",
+  "droop": "ignored for long, or late at night (the Sleepy reaction's quiet variant): it wilts, the leaves hanging; holds its last frame until something perks it up",
+  "perk_up": "out of droop: the pointer near, a petting, a watering: it springs back up, the leaves bouncing",
+  "morning_stretch": "an antic: Stretch's other act (75 frames); and once on waking in the morning",
+  "pollen_sneeze": "an antic: Sneeze's other act (66 frames): its bud puffs a cloud of pollen",
+  "leaf_shake": "an antic: Hop's other act (36 frames); and once a petting ends",
+  "leaf_wave": "an antic: Wave's other act (60 frames), at the pointer: it waves a whole leaf",
+  "hug_rim": "held: in place of grabbed_dangle (after the kick), it hugs its pot's rim, leaves folded in, worried",
+  "parachute_fall": "falling longer than 0.4 s (a long drop, a throw down from high): its leaves up as a parachute, swaying down (a loop, in place of fall_tumble's spin)",
+  "plop_land": "a landing at 6 m/s or more: on its feet with a plop, a few crumbs of soil fly (crumbs)",
+  "sleep_fold": "SleepTurn: asleep 40 s, then every 35 to 80 s (starts and ends in sleep_loop's pose): the leaves fold tighter, a deep slow breath lifts them",
+  "stem_twirl": "an idle scene among its fidgets (132 frames): a daydream, its stem twirled like a lock of hair, caught by you and whistling innocently",
+  "leaf_flop": "an idle scene among its fidgets (162 frames): a leaf that keeps flopping down, propped up, a flat look at you and a shake that sets it right",
+  "soil_check": "an idle scene among its fidgets (138 frames): a nub poked into its soil, dry, a hopeful look up at you (water me?), facing you",
+  "leaf_fan": "an idle scene among its fidgets (126 frames): warm, it fans its face and then its bud with a leaf",
+  "bud_sniff": "an idle scene among its fidgets (126 frames): its bud bowed to its face and sniffed, a crack of a bloom (pollen), a swoon and a giggle",
+  "root_wiggle": "an idle scene among its fidgets (114 frames): its feet treaded in like roots, then a shiver up to its bud (sparkle)",
+  "leaf_polish": "an idle scene among its fidgets (120 frames): a leaf breathed on and polished until it gleams (tap: a glint off its mitten)"
+ },
+ "events": {
+  "known": [
+   "impact",
+   "push_off",
+   "land",
+   "snap",
+   "launch",
+   "through_hoop",
+   "film_formed",
+   "branch",
+   "berry_grab",
+   "berry_toss",
+   "berry_in_mouth",
+   "swallow",
+   "film_flash",
+   "burp_bubble",
+   "hiccup",
+   "foam_drop",
+   "bubble_grow",
+   "proud_bubble_spawn",
+   "drip",
+   "knock",
+   "film_pop",
+   "jump",
+   "beat",
+   "wipe_start",
+   "shake",
+   "bat",
+   "through_hole",
+   "on_loop",
+   "drop",
+   "chase",
+   "sneeze",
+   "tada",
+   "dust_puff",
+   "sparkle",
+   "tap",
+   "snore",
+   "squeak",
+   "pat"
+  ],
+  "new": {
+   "bloom_pop": "the bud pops open (ctrl_bloom.x past 1 a moment): a little burst of petals' sparkle and pollen at socket_bud",
+   "pollen": "a puff of pollen (a sneeze, a shake of the flower): a little cloud of yellow motes at socket_bud",
+   "crumbs": "a few crumbs of soil fly from the pot's top on a hard fall (never on a soft landing): socket_soil",
+   "drops": "droplets shaken off its leaves (after the watering can): at socket_leaf_L and socket_leaf_R",
+   "pour": "water pours from the watering can over its leaves (a sound; the droplets fall onto it): socket_toy",
+   "blow": "it blows on the dandelion puff (seeds drift off it): socket_toy",
+   "stretch": "a creak of a morning stretch (a sound; none yet)"
+  },
+  "film_events": "the jelly's film_* events keep their frames so the engine's timing holds; Sprig has no film: film_flash is a glint over its leaves, film_pop a pop, film_formed nothing"
+ },
+ "clip_roles": {
+  "idle_breathe": "shared",
+  "idle_lookaround": "shared",
+  "roll_loop": "shared",
+  "dizzy": "shared",
+  "sleep_enter": "shared",
+  "sleep_loop": "shared",
+  "sleepy_yawn": "shared",
+  "pet_loop": "shared",
+  "grabbed_kick": "shared",
+  "grabbed_dangle": "shared",
+  "fall_tumble": "shared",
+  "land_bounce": "shared",
+  "cling_wall_loop": "shared",
+  "wall_hop_down": "shared",
+  "hang_top_loop": "shared",
+  "hang_snap_drop": "shared",
+  "chase_hoop_jump": "shared",
+  "eat_berry": "shared",
+  "play_marble": "shared",
+  "suds_hiccup": "shared",
+  "think_loop": "shared",
+  "proud_bubble": "shared",
+  "sad_droop": "shared",
+  "nudge_knock": "shared",
+  "surprised_pop": "shared",
+  "dance_loop": "shared",
+  "quiet_call_loop": "shared",
+  "focus_loop": "shared",
+  "recolor_wash": "shared",
+  "idle_stretch": "shared",
+  "idle_wave": "shared",
+  "idle_sneeze": "shared",
+  "idle_peek": "shared",
+  "idle_hop": "shared",
+  "idle_hum": "shared",
+  "idle_trip": "shared",
+  "idle_balance": "shared",
+  "idle_slow_blink": "shared",
+  "idle_check_time": "shared",
+  "come_back_tada": "shared",
+  "hide_burrow": "shared",
+  "hide_dive": "shared",
+  "peek_loop": "shared",
+  "peek_side_loop": "shared",
+  "walk_waddle": "shared",
+  "walk_start": "sprig",
+  "jog": "sprig",
+  "walk_stop": "sprig",
+  "walk_turn": "sprig",
+  "puff_notice": "sprig",
+  "puff_blow": "sprig",
+  "puff_toss_catch": "sprig",
+  "puff_sneeze": "sprig",
+  "puff_flick": "sprig",
+  "puff_done": "sprig",
+  "can_notice": "sprig",
+  "can_water": "sprig",
+  "can_drink": "sprig",
+  "can_shower": "sprig",
+  "can_done": "sprig",
+  "fall_brace": "sprig",
+  "wake_up": "sprig",
+  "bask_loop": "sprig",
+  "lean_to_light": "sprig",
+  "bloom": "sprig",
+  "droop": "sprig",
+  "perk_up": "sprig",
+  "morning_stretch": "sprig",
+  "pollen_sneeze": "sprig",
+  "leaf_shake": "sprig",
+  "leaf_wave": "sprig",
+  "hug_rim": "sprig",
+  "parachute_fall": "sprig",
+  "plop_land": "sprig",
+  "sleep_fold": "sprig",
+  "leaf_count": "sprig",
+  "breeze_sway": "sprig",
+  "ladybug_peek": "sprig",
+  "sun_soak": "sprig",
+  "bloom_show": "sprig",
+  "remark_leaf": "sprig",
+  "watch_glance": "sprig",
+  "leaf_high_five": "sprig",
+  "sun_hop": "sprig",
+  "stem_twirl": "sprig",
+  "leaf_flop": "sprig",
+  "soil_check": "sprig",
+  "leaf_fan": "sprig",
+  "bud_sniff": "sprig",
+  "root_wiggle": "sprig",
+  "leaf_polish": "sprig"
+ },
+ "build": {
+  "blender": "5.3.0",
+  "vertex_color_stats": {
+   "sprig_body": {
+    "ao_min": 0.012826479087379883,
+    "ao_mean": 0.7733549792716348,
+    "convexity_min": 0.0,
+    "convexity_max": 0.7939092976929208
+   },
+   "sprig_arms": {
+    "ao_min": 0.033624971870772846,
+    "ao_mean": 0.791856566148735
+   },
+   "sprig_hands": {
+    "ao_min": 0.0061615776353897145,
+    "ao_mean": 0.5072765057479148
+   },
+   "sprig_legs": {
+    "ao_min": 0.1466174920399984,
+    "ao_mean": 0.8750547214486147
+   },
+   "sprig_stem": {
+    "ao_min": 0.00586572320268397,
+    "ao_mean": 0.7842995984309812
+   },
+   "sprig_leaves": {
+    "ao_min": 0.0008497845739282583,
+    "ao_mean": 0.9247930702792831
+   },
+   "sprig_soil": {
+    "ao_min": 0.034251705639892105,
+    "ao_mean": 0.8774473256386885
+   },
+   "sprig_petals": {
+    "ao_min": 0.0003140442926349296,
+    "ao_mean": 0.9368708634589418
+   },
+   "sprig_bud": {
+    "ao_min": 0.007472124626575538,
+    "ao_mean": 0.749955023969296
+   }
+  }
+ }
+}

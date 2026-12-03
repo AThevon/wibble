@@ -1,0 +1,99 @@
+# A release from GitHub instead of Adrien's Mac: run by hand only
+# (Actions > Release > Run workflow), never on a push. It NEEDS SECRETS,
+# none of which is set yet; until they are, it fails at its first step.
+# docs/releasing.md ("The release workflow") says how to make each one:
+#   DEVELOPER_ID_P12           the Developer ID Application certificate and
+#                              its key, exported as .p12, in base64
+#   DEVELOPER_ID_P12_PASSWORD  the password of that .p12
+#   NOTARY_KEY                 the App Store Connect API key (.p8), in base64
+#   NOTARY_KEY_ID              its Key ID
+#   NOTARY_ISSUER              its Issuer ID
+#   SPARKLE_PRIVATE_KEY        the Sparkle private key (generate_keys -x)
+# It builds, notarizes and makes the appcast, then leaves the image, the
+# appcast and the cask as the run's artifacts, and a draft GitHub release
+# with the same files as an archive. The public feed is the site's
+# (https://wibble.pet/appcast.xml) and the image is served from its R2
+# bucket: a person uploads the image, puts the appcast in the site and
+# deploys it (docs/releasing.md). The workflow holds no Cloudflare secret.
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - name: Secrets are set
+        env:
+          P12: ${{ secrets.DEVELOPER_ID_P12 }}
+          NOTARY_KEY: ${{ secrets.NOTARY_KEY }}
+          SPARKLE: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          [ -n "$P12" ] && [ -n "$NOTARY_KEY" ] && [ -n "$SPARKLE" ] ||
+            { echo "::error::the release secrets are not set (docs/releasing.md)"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Toolchain from rust-toolchain.toml
+        run: rustup toolchain install
+      - name: Signing keychain
+        env:
+          P12: ${{ secrets.DEVELOPER_ID_P12 }}
+          P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+        run: |
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          password="$(uuidgen)"
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          echo "$P12" | base64 --decode > "$RUNNER_TEMP/id.p12"
+          security import "$RUNNER_TEMP/id.p12" -k "$keychain" -P "$P12_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain"
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/id.p12"
+      - name: Keys as files
+        env:
+          NOTARY_KEY: ${{ secrets.NOTARY_KEY }}
+          SPARKLE: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          echo "$NOTARY_KEY" | base64 --decode > "$RUNNER_TEMP/notary.p8"
+          printf '%s' "$SPARKLE" > "$RUNNER_TEMP/sparkle.key"
+      - name: The published appcast, to keep the earlier versions
+        run: |
+          mkdir -p dist/updates
+          # Before the first release the site answers 404: the appcast starts empty.
+          curl -fsSL --retry 3 https://wibble.pet/appcast.xml -o dist/updates/appcast.xml ||
+            { rm -f dist/updates/appcast.xml; echo "no published appcast yet"; }
+      - name: Release
+        env:
+          WIBBLE_NOTARY_KEY: ${{ runner.temp }}/notary.p8
+          WIBBLE_NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          WIBBLE_NOTARY_ISSUER: ${{ secrets.NOTARY_ISSUER }}
+          WIBBLE_SPARKLE_KEY_FILE: ${{ runner.temp }}/sparkle.key
+        run: scripts/release.sh
+      - name: Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: wibble-release
+          path: |
+            dist/Wibble-*.dmg
+            dist/updates/appcast.xml
+            dist/wibble.rb
+          if-no-files-found: error
+      # An archive only: no installed Wibble reads anything from GitHub.
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)"
+          gh release create "v$version" "dist/Wibble-$version.dmg" dist/updates/appcast.xml \
+            --draft --title "Wibble $version" --target "$GITHUB_SHA"
+      - name: Clean up
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/notary.p8" "$RUNNER_TEMP/sparkle.key"
+          security delete-keychain "$RUNNER_TEMP/signing.keychain-db" || true

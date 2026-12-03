@@ -1,0 +1,2839 @@
+{
+ "name": "caillou",
+ "kind": {
+  "id": "caillou",
+  "name": {
+   "en": "Caillou",
+   "fr": "Caillou"
+  }
+ },
+ "version": 1,
+ "units": "meters, 1.0 m = 150 pt at the default size",
+ "coordinates": {
+  "blender": "Z up, faces -Y, creature left = +X, bones use _L/_R",
+  "gltf": "Y up, faces +Z",
+  "origin": "on the ground between the feet",
+  "positions": "bones and socket rest_position are Blender meters (Z up); *_gltf fields are glTF (Y up)",
+  "total_height": 0.8105,
+  "camera": "orthographic, looking toward the creature, pitched 6 deg down"
+ },
+ "fps": 30,
+ "clips": [
+  {
+   "name": "idle_breathe",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "B",
+    "F",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A stone at rest: a slow breath lifts the shell 2 mm, a tiny sway, the crystals glow and fade",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "walk_waddle",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "Q",
+    "F",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Little quick steps toward +X (two of 0.10 m): a heavy pebble's waddle, the shell rolling over onto each stance foot and lifting as the other swings past, a soft clunk on each contact",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "roll_loop",
+   "frames": 16,
+   "duration_s": 0.5333333333333333,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "Tucked into a pebble: limbs in, crystals folded, eyes shut; the runtime spins it (r = 0.30 m), the clip adds the lumpy bump of a stone that is not quite round",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "sleep_enter",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Sits down heavily on its round bottom, feet out in front, hugs itself, the eyes close in two heavy blinks and the crystals fold in and start to breathe",
+   "events": {
+    "clunk": 18,
+    "dust_puff": 18
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "sleep_loop",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Curled up asleep on its bottom, hugging itself: 4 s breaths rock it back and up a little, the mittens rise with each, the crystals breathe light in and out with them, the mouth puffs",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "pet_loop",
+   "frames": 40,
+   "duration_s": 1.3333333333333333,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "Q",
+    "R",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Rubbed: leans into the hand, rocking a little with it, ^^ eyes, a deep blush, the crystals glowing and twinkling, the feet tapping",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "grabbed_kick",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "P",
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Picked up: a start (eyes popping, the crystals bristling), then panic, eyes shut tight, arms flailing and legs running in the air, the crystals flickering; then it peeks down and goes still",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "grabbed_dangle",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "P",
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Held up: dangling, worried, the little legs paddling slowly, the mittens clutched, a look down, the crystals flickering now and then",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "fall_tumble",
+   "frames": 20,
+   "duration_s": 0.6666666666666666,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Falling: arms and legs flung out, mouth an o, eyes wide, the crystals bristling and flickering; the runtime spins it",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "land_bounce",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "R",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Lands like a stone: a thud (3 percent), a dust puff, a heavy rock forward and back, limbs flop",
+   "events": {
+    "impact": 0,
+    "dust_puff": 0
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "cling_wall_loop",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Pressed flat to a wall on its left (+X), both arms gripping up the wall, the feet scrabbling, worried glances down",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "wall_hop_down",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Pushes off the wall, half a turn back to the user, drops and lands with a thud and a dust puff",
+   "events": {
+    "push_off": 5,
+    "land": 15,
+    "dust_puff": 15
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "hang_top_loop",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "P"
+   ],
+   "hold_last_frame": false,
+   "description": "Hanging from the top edge by one mitten: the stone tipped over under it, the arm stretched up, the other arm dangling and pawing, legs paddling, crystals folded in, a worried look up",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "hang_snap_drop",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "The mitten slips off the edge with a squeak: it drops, the stone righting itself, arms up, eyes wide, the crystals ringing",
+   "events": {
+    "snap": 1
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "chase_hoop_jump",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "Q",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A crouch and a heavy leap up at the pointer, both mittens clapping round it at the top, a thud landing (no hole: it catches the pointer between its hands)",
+   "events": {
+    "launch": 7,
+    "through_hoop": 14,
+    "land": 21,
+    "dust_puff": 21,
+    "film_formed": 30,
+    "branch": 36
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "eat_berry",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Takes a berry from the dish, a little toss into its mouth, three crunchy chews (a stone eats loudly), a swallow that lights the geode from inside, a tiny sparkle burp",
+   "events": {
+    "berry_grab": 16,
+    "berry_toss": 23,
+    "berry_in_mouth": 27,
+    "swallow": 56,
+    "film_flash": 62,
+    "crystal_flash": 62,
+    "burp_bubble": 73
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "suds_hiccup",
+   "frames": 48,
+   "duration_s": 1.6,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "Two small hiccups jolt the stone (the crystals clink), a big one drops a clump of foam",
+   "events": {
+    "hiccup_1": 7,
+    "hiccup_2": 18,
+    "foam_drop": 33
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "think_loop",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Thinking: a mitten at its chin, eyes up and aside, a slow sway, the crystals chasing a light round and round (a loading ring)",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "proud_bubble",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Done! The crystals light up all at once, a tiny happy hop with its arms up, a thud and a puff of dust; then chin up, mittens on its hips, the crystals twinkling, a sparkle rising off them, a proud little nod",
+   "events": {
+    "crystal_flash": 3,
+    "jump": 6,
+    "land": 15,
+    "dust_puff": 15,
+    "bubble_grow": 19,
+    "sparkle": 20,
+    "proud_bubble_spawn": 31
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "sad_droop",
+   "frames": 45,
+   "duration_s": 1.5,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": true,
+   "description": "Slumps: the stone tips forward and sinks, the arms hang, eyes wet, a frown, the crystals fold and go dim (holds its last frame)",
+   "events": {
+    "drip": 40
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "nudge_knock",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "R"
+   ],
+   "hold_last_frame": false,
+   "description": "A hop toward you, two knocks on the glass with its mitten, the crystals twinkling: something waits",
+   "events": {
+    "knock_1": 15,
+    "knock_2": 19
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "surprised_pop",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A start: a jump on the spot, eyes wide, mouth an o, the crystals bristling open, and a thud down",
+   "events": {
+    "film_pop": 2,
+    "jump": 3,
+    "land": 12,
+    "dust_puff": 12
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "dance_loop",
+   "frames": 240,
+   "duration_s": 8.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "F",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A stone that cannot help dancing: it stomps from foot to foot, tipped over the foot that lands, the other lifted out to its side and that arm thrown up, the crystals flaring on each stomp; it gets into it, both arms up, nearly topples, windmills, catches itself with a clumsy double stomp, glances at you and blushes, then rocks its whole shell like a pair of maracas, its crystals jingling; it charges them and takes its heavy turn arms out like a tightrope walker, landing with a thud and a puff of dust",
+   "events": {
+    "beat": 0,
+    "dust_puff": 120,
+    "dust_puff_2": 232,
+    "sparkle": 233,
+    "sparkle_2": 154
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "focus_loop",
+   "frames": 180,
+   "duration_s": 6.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Sits calm and still while a Focus is on: half lids, 6 s breaths, the crystals breathing slowly",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "hide_burrow",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Into the floor: a deep crouch with a mischievous grin, a spring up, limbs tucked and crystals folded with a little twist, and down it plunges like the stone it is, faster and faster, the crystal tips glinting as they go",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "hide_dive",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "A hop backwards off the edge: a crouch, a heavy lean back, arms flung up, a squeak of delight",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "peek_loop",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Burrowed: the crystals are its periscope, turning and twitching over the floor, the eyes looking round under them, two blinks; risen to look, its mittens grip the floor's edge, a shy glance away and a blush. It rides 0.19 m up in the floor so its crystals show where the jelly's antenna does",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "peek_side_loop",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Round a side edge: leant far over, a mitten holding the edge, one eye and the crystals round it, blinks and a shy bob",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "roll_start",
+   "frames": 14,
+   "duration_s": 0.4666666666666667,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "In a hurry: a crouch, a lean into the way it goes, and in two blinks the limbs pull in, the crystals fold and the eyes shut: a pebble ready to roll (ends in roll_loop's pose)",
+   "events": {
+    "push_off": 7
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "roll_stop",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Out of a roll: the limbs pop out, it lands on its feet with a clunk and a puff of dust, rocks to and fro, blinks the dizziness away, the crystals spring back up",
+   "events": {
+    "clunk": 5,
+    "dust_puff": 5
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "stumble_catch",
+   "frames": 40,
+   "duration_s": 1.3333333333333333,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Mid-walk a toe catches: the heavy stone lurches forward, arms windmilling, one quick foot shoots out and saves it; a wobble back, a relieved puff, on it goes",
+   "events": {
+    "clunk": 14,
+    "dust_puff": 14
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "fall_brace",
+   "frames": 8,
+   "duration_s": 0.26666666666666666,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S"
+   ],
+   "hold_last_frame": true,
+   "description": "The floor rushing up: it braces for the hit, eyes squeezed shut, mittens up and back, legs reaching down, the crystals folding in (played the last instant of a fall; holds its last frame)",
+   "events": {},
+   "caillou_only": true
+  },
+  {
+   "name": "land_heavy",
+   "frames": 40,
+   "duration_s": 1.3333333333333333,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "R",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A hard landing: the thud (3 percent) and a big dust puff, the little legs buckle and it plonks down on its round bottom, rocking side to side, dizzy; shakes its head clear and heaves itself back up onto its feet",
+   "events": {
+    "impact": 0,
+    "dust_puff": 0,
+    "clunk": 5,
+    "clunk_2": 36
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "shy_peek",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Shy of the pointer: it notices it, freezes, hides its face behind both mittens and turns away; one mitten slides down and an eye peeks; caught looking, it hides again with a blush; then dares to come out",
+   "events": {},
+   "caillou_only": true
+  },
+  {
+   "name": "shy_hide_loop",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Hiding its face from the pointer behind both mittens, turned away, fidgeting; now and then one mitten slides down for a quick peek",
+   "events": {},
+   "caillou_only": true
+  },
+  {
+   "name": "dare_touch",
+   "frames": 72,
+   "duration_s": 2.4,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Gathers its courage (a gulp, a frown of resolve), a brave little hop closer, leans and slowly stretches a mitten to the pointer (the runtime aims it there), taps it, startles with its crystals flashing and hops back, peeks at it from behind its mitten, then beams, proud of itself, and shuffles back",
+   "events": {
+    "tap": 40,
+    "crystal_flash": 40,
+    "clunk": 47
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "delighted_bristle",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "Delighted: the crystals snap open and bristle with a flash, a happy shiver runs through the stone, sparkle eyes, arms up, a little bounce on its toes",
+   "events": {
+    "crystal_flash": 7,
+    "sparkle": 8
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "grabbed_panic_loop",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "P",
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Carried fast or shaken: full panic, eyes squeezed shut, the little arms windmilling in whole circles from over its head down to its hips, out of step, legs kicking in the air, mouth wide, the stone jolting and tipping, the crystals flickering hard and buzzing",
+   "events": {},
+   "caillou_only": true
+  },
+  {
+   "name": "wake_shy",
+   "frames": 66,
+   "duration_s": 2.2,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Waking up shy (from sleep_loop's pose): a stir, one eye opens, then the other, it sees you watching, blushes, hides behind its mittens and peeks, then heaves itself up onto its feet with a shy smile while its crystals brighten",
+   "events": {},
+   "caillou_only": true
+  },
+  {
+   "name": "watch_glance",
+   "frames": 45,
+   "duration_s": 1.5,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "A meeting soon: it lifts its mitten and glances at its wrist as at a watch, eyes wide, oh!; the crystals blink twice like a little clock; a quick nod to you",
+   "events": {},
+   "caillou_only": true
+  },
+  {
+   "name": "idle_lookaround",
+   "frames": 72,
+   "duration_s": 2.4,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Glances left and right, the eyes first and the heavy stone turning after them, a look up, a blink",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "dizzy",
+   "frames": 45,
+   "duration_s": 1.5,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "Q",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Spiral eyes, the stone wobbling round in a slow circle on its feet, crystals dimming, then a shake",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "sleepy_yawn",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A big yawn: leans back, little arms up in a stretch, mouth wide, eyes squeezed, then sinks a little with heavy lids and dim crystals",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "play_marble",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "L",
+    "S",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Bats the marble, catches it, sets it on its crystals and balances it there with tiny steps, tips it off with a giggle and goes after it",
+   "events": {
+    "bat": 13,
+    "through_hole": 24,
+    "on_loop": 50,
+    "drop": 76,
+    "chase": 106
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "quiet_call_loop",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": true,
+   "priority": 2,
+   "layers": [
+    "L",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Sits still during a call, a mitten over its mouth, the crystals dimmed, a slow breath",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "recolor_wash",
+   "frames": 48,
+   "duration_s": 1.6,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A new colour: the crystals flash, a shiver runs through the stone as the colour washes over it, a pleased look at itself",
+   "events": {
+    "film_pop": 14,
+    "crystal_flash": 15,
+    "wipe_start": 15,
+    "shake": 22
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "idle_stretch",
+   "frames": 75,
+   "duration_s": 2.5,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A big stretch: up on its toes, arms up in a V, leaning back with a squeak, then a heavy flop back down that rattles the crystals and a happy little shake",
+   "events": {
+    "clunk": 49,
+    "shake": 52
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "idle_wave",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "L",
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A shy little wave at the pointer: half hidden behind its other mitten, three small waves, then a blush and a look away",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "idle_sneeze",
+   "frames": 66,
+   "duration_s": 2.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Dust tickles: its nose twitches, ah... ah... it rises on its toes, eyes squeezed, the crystals bristling; ATCHOO, a puff of dust blown out in front and a jolt that hops the whole stone; dazed, it rubs its nose with a mitten and sniffs",
+   "events": {
+    "sneeze_dust": 27,
+    "sparkle": 28
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "idle_peek",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Startled by a sparkle: a glint pops off its own crystals behind it; it jumps, lands with a thud, spins round to look behind, peeks one side and the other; the crystals twinkle again and it understands, a little embarrassed giggle, a proud pat on its crystals",
+   "events": {
+    "sparkle": 18,
+    "crystal_flash": 18,
+    "land": 28,
+    "clunk": 28,
+    "sparkle_2": 65
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "idle_hop",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "A tiny happy hop, as much as a stone can: a deep crouch, 5 cm of air, a thud and a dust puff, a proud wobble",
+   "events": {
+    "jump": 8,
+    "land": 19,
+    "dust_puff": 19
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "idle_hum",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Hums with its eyes closed, rocking slowly from foot to foot, the crystals breathing light with the tune; it opens its eyes, rolls them up to its crystals and gazes at them, smitten, a happy sigh",
+   "events": {
+    "sparkle": 58
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "idle_trip",
+   "frames": 78,
+   "duration_s": 2.6,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Trips over nothing: a toe catches, it pitches over, arms windmilling, hops once and plonks down on its round bottom with a puff of dust; rocks, dazed; heaves itself up, pats the dust off, and stands chin up, mittens on its hips, as if it meant it; then sees you saw, and blushes",
+   "events": {
+    "pat_1": 51,
+    "pat_2": 58,
+    "pat_3": 65,
+    "clunk": 25,
+    "dust_puff": 25,
+    "sparkle": 69
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "idle_balance",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Practises being brave: plants its feet wide, flexes both little arms, the crystals bristling up like a crest, a fierce frown; strikes a hero pose, one mitten to the sky; then sees you watching, freezes, blushes to the crystals, folds them down and hides its face behind its mittens; peeks",
+   "events": {
+    "crystal_flash": 21,
+    "sparkle": 42
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "idle_slow_blink",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "L",
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Looked at a while: holds your gaze with a small smile, a slow blink, the blush creeps up and up, the crystals warm; its eyes slide away, come back, and it squirms, a mitten to its cheek, a foot scuffing the floor",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "idle_check_time",
+   "frames": 72,
+   "duration_s": 2.4,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Looks at its mitten like at a watch, taps it, holds it to its ear, nods: a meeting soon",
+   "events": {},
+   "caillou_only": false
+  },
+  {
+   "name": "come_back_tada",
+   "frames": 40,
+   "duration_s": 1.3333333333333333,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "Back from hiding: a crouch, arms up in a V, sparkle eyes, the crystals bristling and flashing, a shimmy that rattles them",
+   "events": {
+    "tada": 9,
+    "sparkle": 9
+   },
+   "caillou_only": false
+  },
+  {
+   "name": "happy_glow",
+   "frames": 48,
+   "duration_s": 1.6,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "L",
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Happy: its crystals light up softly from within and twinkle, ^^ eyes, a little hug of itself and a contented sway",
+   "events": {},
+   "caillou_only": true
+  },
+  {
+   "name": "blush_shy",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "L",
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Blushes deep: looks down and away, mittens together in front, scuffs a little foot, rocks on its feet, a shy glance back",
+   "events": {},
+   "caillou_only": true
+  },
+  {
+   "name": "dust_off",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "After a tumble: a look down at itself, three brisk pats (little puffs of dust), a brush of its crystals, then chin up, proud, as if nothing happened",
+   "events": {
+    "pat_1": 8,
+    "pat_2": 16,
+    "pat_3": 24,
+    "sparkle": 44
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "sleep_turn",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Asleep, it stirs: rocks over onto one side with a sigh, smacks its lips, the crystals flare and settle, and rocks back into its curl (starts and ends in sleep_loop's pose)",
+   "events": {},
+   "caillou_only": true
+  },
+  {
+   "name": "idle_polish",
+   "frames": 96,
+   "duration_s": 3.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A rare moment of vanity: tips its crystals toward its mitten, breathes on one (hah), polishes it round and round, admires it; it sparkles; a proud little smile",
+   "events": {
+    "sparkle": 70
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "idle_rock_back",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Tries to sit down, overdoes it and tips over backwards onto its round back, little legs waving in the air; rocks, rocks harder, and with a heave rolls back up onto its feet; a glance round, a blush",
+   "events": {
+    "clunk": 22,
+    "clunk_2": 70,
+    "dust_puff": 70
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "idle_juggle",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "A sly look round, and from behind its back it brings out a little pebble; shows it off, tosses it from mitten to mitten, its eyes following it; throws it too high, shuffles under it and clonk, it lands on its crystals (they flash); dazed, it rubs its crystals while the pebble bounces off behind it; looks at you, sheepish, a blush",
+   "events": {
+    "sparkle": 20,
+    "clunk": 62,
+    "crystal_flash": 62,
+    "sparkle_2": 62,
+    "clunk_2": 76
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "idle_roll_fun",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "For fun: a gleeful wiggle, it tucks into a pebble and rolls off one way, back the other way and back again, faster and faster; pops out onto its feet with a clunk and a puff of dust, way too dizzy: eyes spinning, it staggers, wobbles round in circles, shakes its head, grins",
+   "events": {
+    "push_off": 10,
+    "clunk": 44,
+    "dust_puff": 44
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "pebble_notice",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "A pebble rolls in: startled, its crystals prick up, mittens to its cheeks; it peeks and sees a little stone like itself: its eyes sparkle, it blushes and gives it a tiny shy wave",
+   "events": {
+    "sparkle": 24
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "pebble_poke",
+   "frames": 72,
+   "duration_s": 2.4,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "A shy poke: it tips over toward the pebble, a mitten out, hesitates, a glance at you, and pokes it; it rolls off a little; eep, it snaps upright and hides behind its mittens, peeks after it, giggles",
+   "events": {
+    "tap": 25
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "pebble_roll",
+   "frames": 96,
+   "duration_s": 3.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "A careful roll: it tips down low behind the pebble, shuts one eye and lines it up, the tip of its tongue out; draws its mitten back and sends it rolling away; a mitten to its brow it watches it go, its crystals breathing light, and rocks on its feet, proud",
+   "events": {
+    "tap": 41
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "pebble_polish",
+   "frames": 150,
+   "duration_s": 5.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Polished: it tips down over the pebble, a mitten on it, bends close and breathes on it (hah), rubs it round and round on the floor, its tongue out; lifts it up by its face to look at it: it gleams, its own crystals twinkle back; puts it back down, gently",
+   "events": {
+    "sparkle": 95
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "pebble_cuddle",
+   "frames": 132,
+   "duration_s": 4.4,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "A cuddle: it takes the pebble up to its cheek, shuts its eyes and leans into it, blushing, rocking a little, its crystals glowing soft; puts it back down and pats it twice",
+   "events": {
+    "pat": 112,
+    "pat_2": 118
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "pebble_bye",
+   "frames": 66,
+   "duration_s": 2.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Enough play: a contented sigh, its crystals breathing light; a little wave to the pebble, a blush",
+   "events": {},
+   "caillou_only": true
+  },
+  {
+   "name": "toy_sigh",
+   "frames": 48,
+   "duration_s": 1.6,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "It cannot get to it: a sigh, its arms droop, a scuff of its foot, a glance down",
+   "events": {},
+   "caillou_only": true
+  },
+  {
+   "name": "shards_notice",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Crystal shards! its own crystals spring open and flash, mittens to its cheeks, eyes sparkling, a little hop of joy; then a shy look round (for me?) and a blush",
+   "events": {
+    "crystal_flash": 3,
+    "sparkle": 4,
+    "dust_puff": 22
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "shard_nibble",
+   "frames": 102,
+   "duration_s": 3.4,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "A shy nibble: it takes a shard, holds it to its mouth, the other mitten tucked in; three tiny crunches, its geode lighting up from inside a little more each time; a gulp, a happy wiggle",
+   "events": {
+    "tap": 40,
+    "tap_2": 52,
+    "sparkle": 64
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "shard_light",
+   "frames": 114,
+   "duration_s": 3.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Held up to the light: it takes a shard and lifts it by its face, turning it; it sparkles, and its own crystals twinkle back; then pop, into its mouth: crunch crunch, cheeks pink, and a delighted shiver that flashes its crystals",
+   "events": {
+    "sparkle": 44,
+    "crystal_flash": 90,
+    "sparkle_2": 90
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "shard_secret",
+   "frames": 108,
+   "duration_s": 3.6,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "A secret crunch: it takes a shard, holds it to its chest and looks round, left, right; turns away, hunched, and crunches it; its crystals light up and give it away; a glance back at you: caught! mittens to its cheeks, a deep blush",
+   "events": {
+    "crystal_flash": 66,
+    "sparkle": 66
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "shards_glow",
+   "frames": 72,
+   "duration_s": 2.4,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "All eaten: it pats its belly twice, its geode glowing full from inside, its crystals breathing; a tiny hiccup of sparkles, a mitten to its mouth, a giggle",
+   "events": {
+    "pat": 9,
+    "pat_2": 16,
+    "sparkle": 40
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "idle_crystal_count",
+   "frames": 165,
+   "duration_s": 5.5,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Counts its crystals, pointing up at each cluster as it rings: one, two, three... three? Counts again, faster: three. One is missing: a gasp, a look all round the floor, under a foot; then the one at the back it cannot see rings on its own, and it beams, relieved, mittens to its cheeks",
+   "events": {
+    "sparkle": 127,
+    "crystal_flash": 138
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "idle_nod_off",
+   "frames": 156,
+   "duration_s": 5.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Dozes off standing: its lids grow heavy, its light dims and breathes, the heavy stone tips forward a little, jerks back, tips again, further and further over its feet until a foot has to stamp forward to catch it; clunk, wide awake, crystals flickering; a dart of the eyes, did anyone see? you did; a stiff, very awake pose, then a sheepish smile",
+   "events": {
+    "clunk": 98,
+    "crystal_flash": 99
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "idle_rumble_blame",
+   "frames": 144,
+   "duration_s": 4.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "A rumble runs through the stone, its geode glowing from inside: it freezes, eyes wide, looks down at itself, mittens on its tummy; another rumble; it glances at you, blushes, and quickly points at the floor, frowning: it was the floor; stamps on it twice (dust), nods, mittens on its hips, smug; a third little rumble gives it away: mittens to its cheeks, a deep blush",
+   "events": {
+    "clunk": 10,
+    "clunk_2": 40,
+    "clunk_3": 78,
+    "dust_puff": 78,
+    "clunk_4": 89,
+    "dust_puff_2": 89,
+    "clunk_5": 113
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "idle_wave_mistake",
+   "frames": 132,
+   "duration_s": 4.4,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Someone off to its side seems to wave: it lights up and waves back with all its heart, up on its toes; slows; looks behind itself, there was someone else; freezes, mitten still up, and turns the wave into a scratch of its crystals, whistling, looking elsewhere; the blush catches up, mittens together, a scuffing foot",
+   "events": {},
+   "caillou_only": true
+  },
+  {
+   "name": "idle_growth_spurt",
+   "frames": 150,
+   "duration_s": 5.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "A tingle in its crystals, and pop: the middle one shoots up a third taller with a flash; a startled hop; it peers up at it cross-eyed, reaches up and touches it: taller! it preens; the crystal shrinks back with a fizzle and it droops; it strains, eyes squeezed shut, trembling, its geode glowing, and all its crystals burst open in a flash; a happy bounce, mittens to its cheeks",
+   "events": {
+    "crystal_flash": 21,
+    "clunk": 27,
+    "tap": 51,
+    "sparkle": 52,
+    "crystal_flash_2": 104,
+    "sparkle_2": 105,
+    "clunk_2": 111,
+    "dust_puff": 111
+   },
+   "caillou_only": true
+  },
+  {
+   "name": "idle_just_a_rock",
+   "frames": 168,
+   "duration_s": 5.6,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "It feels watched: freezes, and in a blink plays at being just a rock, limbs pulled in, crystals folded and dark, eyes shut, down on the floor with a clunk; holds very still; one eye opens a crack, you are still there, it shuts; its blush creeps up and its crystals glow back on despite it; it gives up with a sheepish giggle, unfolds and heaves itself up, a mitten to its cheek",
+   "events": {
+    "clunk": 22,
+    "dust_puff": 22,
+    "clunk_2": 118
+   },
+   "caillou_only": true
+  }
+ ],
+ "simulation_owned_bones": [],
+ "rigid": {
+  "shell": "caillou_body is weighted to the cog alone: one rigid piece. Clips scale the cog only on hard landings, within squash.limits; the runtime's squash layer must stay within them too.",
+  "no_jelly_bones": [
+   "crown",
+   "belly_bar",
+   "pillar_L",
+   "pillar_R",
+   "hole",
+   "film_center",
+   "cheek_L",
+   "cheek_R",
+   "antenna_01..04",
+   "antenna_loop",
+   "ctrl_film"
+  ],
+  "look": "no crown: the head is the whole stone, a look turns the cog (a few degrees) and the eyes"
+ },
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0,
+    0.1
+   ],
+   "deform": false
+  },
+  {
+   "name": "cog",
+   "parent": "root",
+   "head": [
+    0,
+    0,
+    0.385
+   ],
+   "tail": [
+    0,
+    0,
+    0.485
+   ],
+   "deform": true
+  },
+  {
+   "name": "geode",
+   "parent": "cog",
+   "head": [
+    0.0,
+    -0.0701,
+    0.5776
+   ],
+   "tail": [
+    0.0,
+    -0.0645,
+    0.6574
+   ],
+   "deform": true
+  },
+  {
+   "name": "crystal_mid",
+   "parent": "geode",
+   "head": [
+    -0.0074,
+    -0.0937,
+    0.546
+   ],
+   "tail": [
+    -0.0105,
+    -0.1076,
+    0.6853
+   ],
+   "deform": true
+  },
+  {
+   "name": "crystal_L",
+   "parent": "geode",
+   "head": [
+    0.0653,
+    -0.0993,
+    0.5651
+   ],
+   "tail": [
+    0.1205,
+    -0.104,
+    0.6624
+   ],
+   "deform": true
+  },
+  {
+   "name": "crystal_R",
+   "parent": "geode",
+   "head": [
+    -0.0637,
+    -0.0976,
+    0.5658
+   ],
+   "tail": [
+    -0.1177,
+    -0.1035,
+    0.6541
+   ],
+   "deform": true
+  },
+  {
+   "name": "crystal_back",
+   "parent": "geode",
+   "head": [
+    -0.0052,
+    -0.0318,
+    0.5961
+   ],
+   "tail": [
+    -0.0107,
+    0.0152,
+    0.6779
+   ],
+   "deform": true
+  },
+  {
+   "name": "eye_L",
+   "parent": "cog",
+   "head": [
+    0.104,
+    -0.2,
+    0.455
+   ],
+   "tail": [
+    0.104,
+    -0.25,
+    0.455
+   ],
+   "deform": true
+  },
+  {
+   "name": "eye_R",
+   "parent": "cog",
+   "head": [
+    -0.104,
+    -0.2,
+    0.455
+   ],
+   "tail": [
+    -0.104,
+    -0.25,
+    0.455
+   ],
+   "deform": true
+  },
+  {
+   "name": "arm_L_01",
+   "parent": "cog",
+   "head": [
+    0.316,
+    -0.015,
+    0.318
+   ],
+   "tail": [
+    0.3628,
+    -0.0216,
+    0.2811
+   ],
+   "deform": true
+  },
+  {
+   "name": "hand_L",
+   "parent": "arm_L_01",
+   "head": [
+    0.3628,
+    -0.0216,
+    0.2811
+   ],
+   "tail": [
+    0.4299,
+    -0.031,
+    0.2281
+   ],
+   "deform": true
+  },
+  {
+   "name": "arm_R_01",
+   "parent": "cog",
+   "head": [
+    -0.316,
+    -0.015,
+    0.318
+   ],
+   "tail": [
+    -0.3628,
+    -0.0216,
+    0.2811
+   ],
+   "deform": true
+  },
+  {
+   "name": "hand_R",
+   "parent": "arm_R_01",
+   "head": [
+    -0.3628,
+    -0.0216,
+    0.2811
+   ],
+   "tail": [
+    -0.4299,
+    -0.031,
+    0.2281
+   ],
+   "deform": true
+  },
+  {
+   "name": "leg_L",
+   "parent": "cog",
+   "head": [
+    0.12,
+    -0.01,
+    0.195
+   ],
+   "tail": [
+    0.122,
+    -0.014,
+    0.062
+   ],
+   "deform": true
+  },
+  {
+   "name": "foot_L",
+   "parent": "leg_L",
+   "head": [
+    0.122,
+    -0.014,
+    0.062
+   ],
+   "tail": [
+    0.125,
+    -0.078,
+    0.03
+   ],
+   "deform": true
+  },
+  {
+   "name": "leg_R",
+   "parent": "cog",
+   "head": [
+    -0.12,
+    -0.01,
+    0.195
+   ],
+   "tail": [
+    -0.122,
+    -0.014,
+    0.062
+   ],
+   "deform": true
+  },
+  {
+   "name": "foot_R",
+   "parent": "leg_R",
+   "head": [
+    -0.122,
+    -0.014,
+    0.062
+   ],
+   "tail": [
+    -0.125,
+    -0.078,
+    0.03
+   ],
+   "deform": true
+  },
+  {
+   "name": "pebble",
+   "parent": "cog",
+   "head": [
+    0.0,
+    0.0,
+    0.25
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    0.3
+   ],
+   "deform": true
+  },
+  {
+   "name": "ctrl_gaze",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.9
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.95
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_lid_L",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.8
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.85
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_lid_R",
+   "parent": "root",
+   "head": [
+    0.7,
+    0,
+    0.8
+   ],
+   "tail": [
+    0.7,
+    0,
+    0.85
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_mouth",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.7
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.75
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_fx",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.6
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.65
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_geode",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.5
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.55
+   ],
+   "deform": false
+  }
+ ],
+ "sockets": [
+  {
+   "name": "socket_mouth",
+   "parent_bone": "cog",
+   "rest_position": [
+    0.0,
+    -0.2496,
+    0.372
+   ],
+   "rest_position_gltf": [
+    0.0,
+    0.372,
+    0.2496
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_hand_L",
+   "parent_bone": "hand_L",
+   "rest_position": [
+    0.4299,
+    -0.031,
+    0.2281
+   ],
+   "rest_position_gltf": [
+    0.4299,
+    0.2281,
+    0.031
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_hand_R",
+   "parent_bone": "hand_R",
+   "rest_position": [
+    -0.4299,
+    -0.031,
+    0.2281
+   ],
+   "rest_position_gltf": [
+    -0.4299,
+    0.2281,
+    0.031
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_grab",
+   "parent_bone": "cog",
+   "rest_position": [
+    0.0,
+    0.0,
+    0.6
+   ],
+   "rest_position_gltf": [
+    0.0,
+    0.6,
+    -0.0
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_cling_L",
+   "parent_bone": "cog",
+   "rest_position": [
+    0.3412,
+    0.0,
+    0.36
+   ],
+   "rest_position_gltf": [
+    0.3412,
+    0.36,
+    -0.0
+   ],
+   "contact_normal": [
+    1,
+    0,
+    0
+   ],
+   "contact_normal_gltf": [
+    1,
+    0,
+    0
+   ],
+   "orientation": "glTF: socket +Y points along the contact normal (Blender +Z before the Y-up conversion)"
+  },
+  {
+   "name": "socket_cling_R",
+   "parent_bone": "cog",
+   "rest_position": [
+    -0.3412,
+    0.0,
+    0.36
+   ],
+   "rest_position_gltf": [
+    -0.3412,
+    0.36,
+    -0.0
+   ],
+   "contact_normal": [
+    -1,
+    0,
+    0
+   ],
+   "contact_normal_gltf": [
+    -1,
+    0,
+    0
+   ],
+   "orientation": "glTF: socket +Y points along the contact normal (Blender +Z before the Y-up conversion)"
+  },
+  {
+   "name": "socket_cling_top",
+   "parent_bone": "crystal_mid",
+   "rest_position": [
+    -0.0,
+    -0.0782,
+    0.8105
+   ],
+   "rest_position_gltf": [
+    -0.0,
+    0.8105,
+    0.0782
+   ],
+   "contact_normal": [
+    0,
+    0,
+    1
+   ],
+   "contact_normal_gltf": [
+    0,
+    1,
+    0
+   ],
+   "orientation": "glTF: socket +Y points along the contact normal (Blender +Z before the Y-up conversion)"
+  },
+  {
+   "name": "socket_bubble",
+   "parent_bone": "geode",
+   "rest_position": [
+    0.0,
+    -0.0631,
+    0.6774
+   ],
+   "rest_position_gltf": [
+    0.0,
+    0.6774,
+    0.0631
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_chat",
+   "parent_bone": "cog",
+   "rest_position": [
+    0.0,
+    0.0,
+    0.9
+   ],
+   "rest_position_gltf": [
+    0.0,
+    0.9,
+    -0.0
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_palm_L",
+   "parent_bone": "hand_L",
+   "rest_position": [
+    0.3972,
+    -0.0264,
+    0.254
+   ],
+   "rest_position_gltf": [
+    0.3972,
+    0.254,
+    0.0264
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_palm_R",
+   "parent_bone": "hand_R",
+   "rest_position": [
+    -0.3972,
+    -0.0264,
+    0.254
+   ],
+   "rest_position_gltf": [
+    -0.3972,
+    0.254,
+    0.0264
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  }
+ ],
+ "socket_roles": {
+  "socket_grab": "picked up by the top of the shell (no hole)",
+  "socket_cling_top": "the tallest crystal's point (the marble balances there); it hangs from the top edge by its left mitten instead (hang_top_loop: the runtime hooks the mitten)",
+  "socket_bubble": "over the crystals: where sparkles and the proud sparkle rise",
+  "socket_cling_L": "its left flank against a wall",
+  "socket_cling_R": "its right flank against a wall"
+ },
+ "footprint": {
+  "body_box": {
+   "width": 0.7,
+   "height": 0.68,
+   "z_min": 0.0,
+   "z_max": 0.68
+  },
+  "crystal_box": {
+   "width": 0.3,
+   "height": 0.12,
+   "z_min": 0.64,
+   "z_max": 0.77
+  },
+  "arms_band": {
+   "width": 0.82,
+   "z_min": 0.16,
+   "z_max": 0.36
+  },
+  "window": {
+   "width": 1.2,
+   "height": 1.2,
+   "note": "room for the arms, a tumble and the crystals"
+  },
+  "ground_z": 0.0,
+  "roll_radius": 0.3
+ },
+ "palette": {
+  "slots": [
+   "stone",
+   "speckle",
+   "rim",
+   "cavity",
+   "crystal",
+   "crystal_glow",
+   "cheek",
+   "limbs",
+   "iris"
+  ],
+  "slot_roles": {
+   "stone": "the shell's albedo and the eyelids (M_body)",
+   "speckle": "the faint speckles (mask B)",
+   "rim": "the agate band round the geode's cut (mask R)",
+   "cavity": "the geode's bowl (mask A)",
+   "crystal": "the crystals' body colour (M_crystal)",
+   "crystal_glow": "the crystals' light (ctrl_fx.y), the bowl's inner light (ctrl_fx.z) and the spill on the stone near the opening (COLOR_0.a of the shell)",
+   "cheek": "the blush (mask G, ctrl_fx.x) and the tongue",
+   "limbs": "the arms and legs (M_feet)",
+   "iris": "both irises"
+  },
+  "default": "amethyst",
+  "variants": {
+   "amethyst": {
+    "name": {
+     "en": "Amethyst",
+     "fr": "Améthyste"
+    },
+    "stone": "#A59C94",
+    "speckle": "#6F665F",
+    "rim": "#EEE6F4",
+    "cavity": "#47305F",
+    "crystal": "#9A6AD8",
+    "crystal_glow": "#D9BCFF",
+    "cheek": "#F2899C",
+    "limbs": "#807163",
+    "iris": "#7A5CC6"
+   },
+   "citrine": {
+    "name": {
+     "en": "Citrine",
+     "fr": "Citrine"
+    },
+    "stone": "#C9B899",
+    "speckle": "#8F7C5D",
+    "rim": "#FFF4DC",
+    "cavity": "#6A4718",
+    "crystal": "#F2A63A",
+    "crystal_glow": "#FFE08C",
+    "cheek": "#F0897A",
+    "limbs": "#A18C66",
+    "iris": "#C07A2A"
+   },
+   "aquamarine": {
+    "name": {
+     "en": "Aquamarine",
+     "fr": "Aigue-marine"
+    },
+    "stone": "#8E9BA5",
+    "speckle": "#5C6873",
+    "rim": "#E2F4F3",
+    "cavity": "#1C4C54",
+    "crystal": "#4CC0BC",
+    "crystal_glow": "#A9F6EE",
+    "cheek": "#F0919F",
+    "limbs": "#5F7281",
+    "iris": "#2E8E94"
+   },
+   "rose_quartz": {
+    "name": {
+     "en": "Rose quartz",
+     "fr": "Quartz rose"
+    },
+    "stone": "#DAD1CB",
+    "speckle": "#A79B95",
+    "rim": "#FFF0F4",
+    "cavity": "#7B3D53",
+    "crystal": "#F1A2BE",
+    "crystal_glow": "#FFD8E6",
+    "cheek": "#F27C95",
+    "limbs": "#AB998E",
+    "iris": "#C65E7E"
+   }
+  },
+  "fixed": {
+   "pupil": "#1C1726",
+   "sclera": "#FFF8EF",
+   "mouth_interior": "#55263C",
+   "shadow": "#1E1A22",
+   "dust": "#CFC4B8"
+  },
+  "material_slots": {
+   "M_body": "stone",
+   "M_crystal": "crystal",
+   "M_feet": "limbs",
+   "M_eye_L": "iris",
+   "M_eye_R": "iris"
+  }
+ },
+ "materials": [
+  "M_body",
+  "M_crystal",
+  "M_feet",
+  "M_eye_L",
+  "M_eye_R"
+ ],
+ "material_roles": {
+  "M_body": "the stone shell, opaque, faintly polished (a river pebble); masks and COLOR_0 say where the speckles, the agate rim, the bowl and the cheeks are; the mouth decal on TEXCOORD_1",
+  "M_crystal": "faceted crystals, flat shaded (each facet its own vertices), glassy, lit by ctrl_fx.y",
+  "M_feet": "the arms and legs, a matte clay a shade darker than the stone",
+  "M_eye_L": "a lens the shader draws the eye on, as the jelly's",
+  "M_eye_R": "same"
+ },
+ "objects": [
+  "caillou_body",
+  "caillou_crystals",
+  "caillou_eye_L",
+  "caillou_eye_R",
+  "caillou_arms",
+  "caillou_legs",
+  "caillou_pebble"
+ ],
+ "ctrl": {
+  "contract": "parameter = delta of the bone's glTF local translation from its bind translation, in glTF parent axes (root's glTF frame equals the creature frame: +X creature left, +Y up, +Z toward the viewer). Enum channels are keyed CONSTANT and rounded by the runtime. ctrl_gaze, ctrl_lid_*, ctrl_mouth and ctrl_fx keep the jelly's names and meanings; ctrl_fx.y lights the crystals where the jelly's lights its freckles; ctrl_geode is Caillou's own; there is no ctrl_film.",
+  "channels": {
+   "ctrl_gaze": {
+    "x": "gaze x -1..1 (+ = creature left / screen right)",
+    "y": "gaze y -1..1 (+ = up)",
+    "z": "wet look 0..1",
+    "scale_x": "pupil size multiplier (as the jelly's)"
+   },
+   "ctrl_lid_L": {
+    "x": "upper lid 0..1 (0 open)",
+    "y": "lower lid 0..1",
+    "z": "eye shape enum (0 open,1 happy,2 closed,3 dizzy,4 wide,5 sparkle)",
+    "rotation": "lid tilt about glTF local +Z, radians, + = counter-clockwise seen by the viewer"
+   },
+   "ctrl_lid_R": {
+    "x": "upper lid 0..1",
+    "y": "lower lid 0..1",
+    "z": "eye shape enum",
+    "rotation": "lid tilt, same convention"
+   },
+   "ctrl_mouth": {
+    "x": "shape enum (0 smile,1 o,2 wobbly,3 open smile,4 yawn,5 chew,6 flat,7 pout)",
+    "y": "openness 0..1",
+    "z": "width and curve -1..1 (as the jelly's, MOUTH_W is Caillou's)"
+   },
+   "ctrl_fx": {
+    "x": "blush 0..1 (mask G, the cheeks)",
+    "y": "crystal light 0..1 (the jelly's freckle channel: what lights the jelly's freckles lights Caillou's crystals); values >= 1 are a chase over the crystal ids, fract = phase",
+    "z": "inner light 0..1: the geode's bowl glowing from inside (mask A)"
+   },
+   "ctrl_geode": {
+    "x": "bristle -1..1: 1 the crystals splay open and stand taller, -1 folded in (the clips bake the same pose into the crystal_* bones; see crystals.bristle)",
+    "y": "flicker 0..1: how much the crystal light jitters (panic)",
+    "z": "crystal mode enum (0 calm,1 twinkle,2 flicker,3 breathe,4 flash,5 dim)"
+   }
+  },
+  "enum_channels": [
+   "ctrl_geode.z",
+   "ctrl_lid_L.z",
+   "ctrl_lid_R.z",
+   "ctrl_mouth.x"
+  ],
+  "crystal_modes": [
+   "calm",
+   "twinkle",
+   "flicker",
+   "breathe",
+   "flash",
+   "dim"
+  ],
+  "rest": "all deltas 0: gaze centred, lids open, mouth smile, no blush, crystals unlit and at rest"
+ },
+ "crystals": {
+  "count": 12,
+  "ids": "COLOR_0.g of caillou_crystals = (i + 0.5) / count; the chase of ctrl_fx.y >= 1 runs over i",
+  "list": [
+   {
+    "id": 0,
+    "bone": "crystal_mid",
+    "base": [
+     0.0,
+     -0.0693,
+     0.5556
+    ],
+    "axis": [
+     -0.0,
+     -0.0349,
+     0.9994
+    ],
+    "radius": 0.046,
+    "length": 0.2,
+    "tip": 0.055
+   },
+   {
+    "id": 1,
+    "bone": "crystal_mid",
+    "base": [
+     -0.0147,
+     -0.1181,
+     0.5364
+    ],
+    "axis": [
+     -0.0573,
+     -0.2019,
+     0.9777
+    ],
+    "radius": 0.03,
+    "length": 0.125,
+    "tip": 0.036
+   },
+   {
+    "id": 2,
+    "bone": "crystal_L",
+    "base": [
+     0.0511,
+     -0.0698,
+     0.5703
+    ],
+    "axis": [
+     0.4067,
+     0.0637,
+     0.9113
+    ],
+    "radius": 0.037,
+    "length": 0.16,
+    "tip": 0.044
+   },
+   {
+    "id": 3,
+    "bone": "crystal_R",
+    "base": [
+     -0.0524,
+     -0.0663,
+     0.5728
+    ],
+    "axis": [
+     -0.4384,
+     0.0627,
+     0.8966
+    ],
+    "radius": 0.035,
+    "length": 0.148,
+    "tip": 0.042
+   },
+   {
+    "id": 4,
+    "bone": "crystal_L",
+    "base": [
+     0.0889,
+     -0.0963,
+     0.5794
+    ],
+    "axis": [
+     0.6841,
+     -0.0702,
+     0.726
+    ],
+    "radius": 0.025,
+    "length": 0.094,
+    "tip": 0.03
+   },
+   {
+    "id": 5,
+    "bone": "crystal_R",
+    "base": [
+     -0.0895,
+     -0.092,
+     0.5817
+    ],
+    "axis": [
+     -0.7036,
+     -0.1007,
+     0.7034
+    ],
+    "radius": 0.024,
+    "length": 0.088,
+    "tip": 0.029
+   },
+   {
+    "id": 6,
+    "bone": "crystal_back",
+    "base": [
+     0.0209,
+     -0.0206,
+     0.5886
+    ],
+    "axis": [
+     0.0521,
+     0.4347,
+     0.899
+    ],
+    "radius": 0.032,
+    "length": 0.135,
+    "tip": 0.04
+   },
+   {
+    "id": 7,
+    "bone": "crystal_back",
+    "base": [
+     -0.0382,
+     -0.0284,
+     0.5909
+    ],
+    "axis": [
+     -0.265,
+     0.4834,
+     0.8343
+    ],
+    "radius": 0.026,
+    "length": 0.104,
+    "tip": 0.033
+   },
+   {
+    "id": 8,
+    "bone": "crystal_L",
+    "base": [
+     0.0558,
+     -0.1319,
+     0.5456
+    ],
+    "axis": [
+     0.3716,
+     -0.2733,
+     0.8873
+    ],
+    "radius": 0.019,
+    "length": 0.06,
+    "tip": 0.022
+   },
+   {
+    "id": 9,
+    "bone": "crystal_R",
+    "base": [
+     -0.0493,
+     -0.1346,
+     0.543
+    ],
+    "axis": [
+     -0.3938,
+     -0.2946,
+     0.8707
+    ],
+    "radius": 0.018,
+    "length": 0.056,
+    "tip": 0.021
+   },
+   {
+    "id": 10,
+    "bone": "crystal_back",
+    "base": [
+     0.0727,
+     -0.036,
+     0.6029
+    ],
+    "axis": [
+     0.5126,
+     0.4809,
+     0.7113
+    ],
+    "radius": 0.019,
+    "length": 0.064,
+    "tip": 0.024
+   },
+   {
+    "id": 11,
+    "bone": "crystal_back",
+    "base": [
+     -0.0763,
+     -0.0422,
+     0.6021
+    ],
+    "axis": [
+     -0.5321,
+     0.4956,
+     0.6864
+    ],
+    "radius": 0.018,
+    "length": 0.06,
+    "tip": 0.022
+   }
+  ],
+  "bones": [
+   "crystal_mid",
+   "crystal_L",
+   "crystal_R",
+   "crystal_back"
+  ],
+  "bristle": {
+   "crystal_mid": {
+    "rot_deg_world": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "lscale_along_bone": 1.16,
+    "move_along_cluster_axis_m": 0.012
+   },
+   "crystal_L": {
+    "rot_deg_world": [
+     0.0,
+     16.0,
+     0.0
+    ],
+    "lscale_along_bone": 1.12,
+    "move_along_cluster_axis_m": 0.006
+   },
+   "crystal_R": {
+    "rot_deg_world": [
+     0.0,
+     -16.0,
+     0.0
+    ],
+    "lscale_along_bone": 1.12,
+    "move_along_cluster_axis_m": 0.006
+   },
+   "crystal_back": {
+    "rot_deg_world": [
+     -14.0,
+     0.0,
+     0.0
+    ],
+    "lscale_along_bone": 1.1,
+    "move_along_cluster_axis_m": 0.004
+   }
+  },
+  "fold": {
+   "crystal_mid": {
+    "rot_deg_world": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "lscale_along_bone": 0.88,
+    "move_along_cluster_axis_m": -0.016
+   },
+   "crystal_L": {
+    "rot_deg_world": [
+     0.0,
+     -9.0,
+     0.0
+    ],
+    "lscale_along_bone": 0.9,
+    "move_along_cluster_axis_m": -0.01
+   },
+   "crystal_R": {
+    "rot_deg_world": [
+     0.0,
+     9.0,
+     0.0
+    ],
+    "lscale_along_bone": 0.9,
+    "move_along_cluster_axis_m": -0.01
+   },
+   "crystal_back": {
+    "rot_deg_world": [
+     8.0,
+     0.0,
+     0.0
+    ],
+    "lscale_along_bone": 0.92,
+    "move_along_cluster_axis_m": -0.008
+   }
+  },
+  "bristle_note": "ctrl_geode.x = b: for b > 0 each crystal bone takes b times its bristle pose, for b < 0 |b| times its fold pose (world-axis rotation about the bone head, then the stretch along the bone, then the move along the cluster axis); the clips bake exactly this"
+ },
+ "masks": {
+  "file": "caillou_masks.png",
+  "size": [
+   1024,
+   512
+  ],
+  "format": "RGBA 8-bit, non-colour, sampled with TEXCOORD_0 of caillou_body (linear filtering)",
+  "channels": {
+   "R": "rim: the agate band round the geode's cut, from 25.5 to 34.0 degrees off the geode axis (the inner wall and the lip), palette slot rim",
+   "G": "cheeks: two soft ellipses 0.064 x 0.038 m at x = +-0.172, z = 0.392 (front), the blush, palette slot cheek, scaled by ctrl_fx.x",
+   "B": "speckles: 120 faint dots (6 to 14 mm, strength 0.45 to 1 baked into the value), none on the face or in the geode, palette slot speckle",
+   "A": "cavity: the geode's bowl, 1 deep inside, 0 from the agate band out, palette slot cavity; ctrl_fx.z lights it from within"
+  },
+  "uv0": "U = ((theta - 270deg) mod 360)/360 with theta the angle round +X (0 at +Y, 90 at +Z, 270 at -Z: the seam under the belly); V = phi/180, phi the angle from +X (V 0 at the creature's left pole, 1 at its right pole, both under the arms)",
+  "uv1": "TEXCOORD_1 = front planar projection in meters, origin at the mouth: (x, z - 0.372)",
+  "color_0_body": {
+   "R": "AO (16 BVH rays, 0.15 m)",
+   "G": "convexity, 0.5 flat, 1 a ridge (the lip), 0 a crease",
+   "B": "height over the shell, 0 at its bottom (z 0.115), 1 at its top (z 0.675)",
+   "A": "geode proximity: 1 inside the opening, falling to 0 at 2.2 times its half angle (where the crystals' light spills on the stone)"
+  },
+  "color_0_crystals": {
+   "R": "facet shade, a fixed random 0..1 per facet (sparkle)",
+   "G": "crystal id: (i + 0.5) / 12, i in caillou_spec.CRYSTALS order",
+   "B": "along the crystal: 0 at its foot, 1 at its point",
+   "A": "1"
+  },
+  "color_0_parts": "(AO, thickness, 0, 1): AO 1 on the eyes; the arms and legs darken where they meet the shell (0.06 m rays); on the eyes B and A carry the shell's normal under each vertex, glTF x and y as 0.5 + 0.5 n (its lids lie flush with the stone)"
+ },
+ "files": {
+  "glb": "caillou.glb",
+  "masks": "caillou_masks.png",
+  "meta": "caillou.meta.json"
+ },
+ "walk": {
+  "clip": "walk_waddle",
+  "stride_m": 0.1,
+  "steps_per_loop": 2,
+  "speed_m_s": 0.25,
+  "note": "little quick steps, the shell rocking from foot to foot; the runtime adds the yaw"
+ },
+ "roll": {
+  "clip": "roll_loop",
+  "radius_m": 0.3,
+  "enter": "roll_start",
+  "exit": "roll_stop",
+  "note": "when it hurries: roll_start tucks it in, roll_loop while the runtime spins it, roll_stop pops it back on its feet"
+ },
+ "squash": {
+  "limits": [
+   0.97,
+   1.03
+  ],
+  "hole_counter_fraction": 0.0,
+  "eye_counter_fraction": 0.0,
+  "note": "a stone: no squash and stretch; 2 to 3 percent on a hard landing only"
+ },
+ "eye_units": "lens half-width, UV 0..1 -> -1..1",
+ "face": {
+  "eye_lens": {
+   "width": 0.108,
+   "height": 0.128,
+   "centers": [
+    [
+     0.104,
+     0.455
+    ],
+    [
+     -0.104,
+     0.455
+    ]
+   ],
+   "protrude": 0.01
+  },
+  "mouth": {
+   "center_z": 0.372,
+   "width": 0.058,
+   "socket": "socket_mouth",
+   "texcoord_1_origin": [
+    0.0,
+    0.372
+   ]
+  },
+  "cheeks": {
+   "x": 0.172,
+   "z": 0.392,
+   "width": 0.064,
+   "height": 0.038
+  },
+  "eye_shading": "as the jelly's (jelly.meta.json face.eye_shading), the lids in the stone colour"
+ },
+ "events": {
+  "known": [
+   "impact",
+   "push_off",
+   "land",
+   "snap",
+   "launch",
+   "through_hoop",
+   "film_formed",
+   "branch",
+   "berry_grab",
+   "berry_toss",
+   "berry_in_mouth",
+   "swallow",
+   "film_flash",
+   "burp_bubble",
+   "hiccup",
+   "foam_drop",
+   "bubble_grow",
+   "proud_bubble_spawn",
+   "drip",
+   "knock",
+   "film_pop",
+   "jump",
+   "beat",
+   "wipe_start",
+   "shake",
+   "bat",
+   "through_hole",
+   "on_loop",
+   "drop",
+   "chase",
+   "sneeze",
+   "tada"
+  ],
+  "new": {
+   "dust_puff": "a small cloud of dust at its feet (a thud, a landing, a pat): at the ground under the cog",
+   "sparkle": "a few sparkles off the crystals (socket_bubble)",
+   "crystal_flash": "the crystals flash once (the shader can also read ctrl_geode.z = flash)",
+   "tap": "its mitten touches the pointer (dare_touch): socket_hand_L",
+   "pat": "a mitten pats the stone: a tiny dust puff at socket_hand_L or _R",
+   "clunk": "a step or a rock lands heavy enough to sound",
+   "sneeze_dust": "a sneeze blows a puff of dust out of its mouth (socket_mouth)"
+  },
+  "film_events": "the jelly's film_* events keep their frames so the engine's timing holds; Caillou has no film: film_flash is a crystal flash, film_pop a pop of light, film_formed nothing"
+ },
+ "clip_roles": {
+  "idle_breathe": "shared",
+  "idle_lookaround": "shared",
+  "walk_waddle": "shared",
+  "roll_loop": "shared",
+  "dizzy": "shared",
+  "sleep_enter": "shared",
+  "sleep_loop": "shared",
+  "sleepy_yawn": "shared",
+  "pet_loop": "shared",
+  "grabbed_kick": "shared",
+  "grabbed_dangle": "shared",
+  "fall_tumble": "shared",
+  "land_bounce": "shared",
+  "cling_wall_loop": "shared",
+  "wall_hop_down": "shared",
+  "hang_top_loop": "shared",
+  "hang_snap_drop": "shared",
+  "chase_hoop_jump": "shared",
+  "eat_berry": "shared",
+  "play_marble": "shared",
+  "suds_hiccup": "shared",
+  "think_loop": "shared",
+  "proud_bubble": "shared",
+  "sad_droop": "shared",
+  "nudge_knock": "shared",
+  "surprised_pop": "shared",
+  "dance_loop": "shared",
+  "quiet_call_loop": "shared",
+  "focus_loop": "shared",
+  "recolor_wash": "shared",
+  "idle_stretch": "shared",
+  "idle_wave": "shared",
+  "idle_sneeze": "shared",
+  "idle_peek": "shared",
+  "idle_hop": "shared",
+  "idle_hum": "shared",
+  "idle_trip": "shared",
+  "idle_balance": "shared",
+  "idle_slow_blink": "shared",
+  "idle_check_time": "shared",
+  "come_back_tada": "shared",
+  "hide_burrow": "shared",
+  "hide_dive": "shared",
+  "peek_loop": "shared",
+  "peek_side_loop": "shared",
+  "roll_start": "caillou",
+  "roll_stop": "caillou",
+  "stumble_catch": "caillou",
+  "fall_brace": "caillou",
+  "land_heavy": "caillou",
+  "shy_peek": "caillou",
+  "shy_hide_loop": "caillou",
+  "dare_touch": "caillou",
+  "happy_glow": "caillou",
+  "blush_shy": "caillou",
+  "delighted_bristle": "caillou",
+  "grabbed_panic_loop": "caillou",
+  "dust_off": "caillou",
+  "sleep_turn": "caillou",
+  "wake_shy": "caillou",
+  "idle_polish": "caillou",
+  "idle_rock_back": "caillou",
+  "idle_juggle": "caillou",
+  "idle_roll_fun": "caillou",
+  "watch_glance": "caillou",
+  "pebble_notice": "caillou",
+  "pebble_poke": "caillou",
+  "pebble_roll": "caillou",
+  "pebble_polish": "caillou",
+  "pebble_cuddle": "caillou",
+  "pebble_bye": "caillou",
+  "toy_sigh": "caillou",
+  "shards_notice": "caillou",
+  "shard_nibble": "caillou",
+  "shard_light": "caillou",
+  "shard_secret": "caillou",
+  "shards_glow": "caillou",
+  "idle_crystal_count": "caillou",
+  "idle_nod_off": "caillou",
+  "idle_rumble_blame": "caillou",
+  "idle_wave_mistake": "caillou",
+  "idle_growth_spurt": "caillou",
+  "idle_just_a_rock": "caillou"
+ },
+ "build": {
+  "blender": "5.3.0",
+  "vertex_color_stats": {
+   "caillou_body": {
+    "ao_min": 0.0038041658626752906,
+    "ao_mean": 0.941795632176546,
+    "convexity_min": 0.2131790052206468,
+    "convexity_max": 1.0
+   }
+  }
+ }
+}

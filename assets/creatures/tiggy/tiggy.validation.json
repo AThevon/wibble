@@ -1,0 +1,885 @@
+{
+ "glb": {
+  "joints": 32,
+  "sockets": 11,
+  "animations": 90,
+  "durations_ok": true,
+  "loop_seam_max": 0.0,
+  "enum_channels_integral": true,
+  "hold_ok": true,
+  "height": 0.8396,
+  "materials": [
+   "M_body",
+   "M_eye_L",
+   "M_eye_R",
+   "M_feet",
+   "M_nose",
+   "M_prop",
+   "M_whisker"
+  ],
+  "morph_targets": 0,
+  "size_bytes": 10181524
+ },
+ "ctrl_round_trip": {
+  "ctrl_gaze": [
+   0.37,
+   -0.52,
+   0.11
+  ],
+  "ctrl_lid_L": [
+   0.8,
+   0.25,
+   3.0
+  ],
+  "ctrl_lid_R": [
+   0.15,
+   0.6,
+   5.0
+  ],
+  "ctrl_mouth": [
+   8.0,
+   0.7,
+   -0.35
+  ],
+  "ctrl_fx": [
+   0.9,
+   1.25,
+   0.4
+  ],
+  "ctrl_tail": [
+   0.6,
+   0.8,
+   3.0
+  ],
+  "max_error": 3.5762786865234375e-07
+ },
+ "readability": {
+  "pupil_luminance": 0.0256,
+  "fur_luminance": 0.3234,
+  "eye_fur_contrast": 4.94,
+  "ear_px_over_head_64": 22,
+  "tail_px_beside_body_64": 48
+ },
+ "motion": {
+  "cog_scale_range": {
+   "idle_breathe": [
+    0.9892,
+    1.022
+   ],
+   "walk_waddle": [
+    0.95,
+    1.035
+   ],
+   "roll_loop": [
+    0.94,
+    1.0314
+   ],
+   "sleep_enter": [
+    0.94,
+    1.0314
+   ],
+   "sleep_loop": [
+    0.9829,
+    1.035
+   ],
+   "pet_loop": [
+    0.9877,
+    1.025
+   ],
+   "grabbed_kick": [
+    0.9535,
+    1.1
+   ],
+   "grabbed_dangle": [
+    0.9713,
+    1.06
+   ],
+   "fall_tumble": [
+    0.9759,
+    1.05
+   ],
+   "land_bounce": [
+    0.88,
+    1.066
+   ],
+   "cling_wall_loop": [
+    1.0,
+    1.0
+   ],
+   "wall_hop_down": [
+    0.88,
+    1.1
+   ],
+   "hang_top_loop": [
+    1.0,
+    1.0
+   ],
+   "hang_snap_drop": [
+    0.9623,
+    1.08
+   ],
+   "chase_hoop_jump": [
+    0.88,
+    1.12
+   ],
+   "eat_berry": [
+    0.96,
+    1.04
+   ],
+   "suds_hiccup": [
+    0.9535,
+    1.1
+   ],
+   "think_loop": [
+    1.0,
+    1.0
+   ],
+   "proud_bubble": [
+    0.92,
+    1.1
+   ],
+   "sad_droop": [
+    0.95,
+    1.03
+   ],
+   "nudge_knock": [
+    1.0,
+    1.0
+   ],
+   "surprised_pop": [
+    0.9,
+    1.12
+   ],
+   "dance_loop": [
+    0.9,
+    1.08
+   ],
+   "focus_loop": [
+    0.9911,
+    1.018
+   ],
+   "hide_burrow": [
+    1.0,
+    1.0
+   ],
+   "hide_dive": [
+    0.9,
+    1.1
+   ],
+   "peek_loop": [
+    1.0,
+    1.0
+   ],
+   "peek_side_loop": [
+    1.0,
+    1.0
+   ],
+   "stalk_crouch": [
+    0.9,
+    1.0541
+   ],
+   "butt_wiggle": [
+    0.88,
+    1.066
+   ],
+   "pounce": [
+    0.86,
+    1.14
+   ],
+   "pounce_catch": [
+    0.86,
+    1.0783
+   ],
+   "strut": [
+    0.95,
+    1.04
+   ],
+   "prowl": [
+    1.0,
+    1.0
+   ],
+   "land_cat": [
+    0.86,
+    1.0783
+   ],
+   "land_overdo": [
+    0.86,
+    1.1
+   ],
+   "grabbed_cool": [
+    0.9759,
+    1.05
+   ],
+   "grabbed_flail": [
+    0.9535,
+    1.1
+   ],
+   "fall_brace": [
+    0.9713,
+    1.06
+   ],
+   "wake_up": [
+    0.92,
+    1.13
+   ],
+   "swat": [
+    0.88,
+    1.066
+   ],
+   "watch_glance": [
+    1.0,
+    1.0
+   ],
+   "gallop": [
+    0.86,
+    1.12
+   ],
+   "gallop_drop": [
+    0.91,
+    1.1202
+   ],
+   "gallop_rise": [
+    0.9,
+    1.0541
+   ],
+   "gallop_skid": [
+    0.8792,
+    1.0714
+   ],
+   "yarn_notice": [
+    0.9,
+    1.08
+   ],
+   "yarn_pounce": [
+    0.88,
+    1.12
+   ],
+   "yarn_bat": [
+    0.92,
+    1.0426
+   ],
+   "yarn_kick": [
+    1.0,
+    1.0
+   ],
+   "feather_notice": [
+    0.9,
+    1.0541
+   ],
+   "feather_leap": [
+    0.87,
+    1.13
+   ],
+   "feather_swats": [
+    0.87,
+    1.0721
+   ],
+   "feather_sneeze": [
+    0.88,
+    1.12
+   ],
+   "idle_lookaround": [
+    1.0,
+    1.0
+   ],
+   "dizzy": [
+    1.0,
+    1.0
+   ],
+   "sleepy_yawn": [
+    0.96,
+    1.08
+   ],
+   "play_marble": [
+    1.0,
+    1.0
+   ],
+   "quiet_call_loop": [
+    1.0,
+    1.0
+   ],
+   "recolor_wash": [
+    0.94,
+    1.06
+   ],
+   "idle_stretch": [
+    0.94,
+    1.1
+   ],
+   "idle_wave": [
+    1.0,
+    1.0
+   ],
+   "idle_sneeze": [
+    0.88,
+    1.1
+   ],
+   "idle_peek": [
+    0.88,
+    1.13
+   ],
+   "idle_hop": [
+    0.88,
+    1.12
+   ],
+   "idle_hum": [
+    1.0,
+    1.0
+   ],
+   "idle_trip": [
+    0.86,
+    1.1
+   ],
+   "idle_balance": [
+    1.0,
+    1.0
+   ],
+   "idle_slow_blink": [
+    1.0,
+    1.0
+   ],
+   "idle_check_time": [
+    1.0,
+    1.0
+   ],
+   "come_back_tada": [
+    0.88,
+    1.1
+   ],
+   "tiny_roar": [
+    0.92,
+    1.12
+   ],
+   "sleep_curl": [
+    0.96,
+    1.0206
+   ],
+   "ear_twitch": [
+    1.0,
+    1.0
+   ],
+   "tail_chase": [
+    0.9,
+    1.0541
+   ],
+   "groom_paw": [
+    1.0,
+    1.0
+   ],
+   "knock_off": [
+    1.0,
+    1.0
+   ],
+   "flex": [
+    0.94,
+    1.07
+   ],
+   "stretch_cat": [
+    1.0,
+    1.0
+   ],
+   "yawn_big": [
+    0.9535,
+    1.1
+   ],
+   "strut_lap": [
+    0.95,
+    1.05
+   ],
+   "snub_turn": [
+    0.95,
+    1.06
+   ],
+   "sniff_stink": [
+    0.95,
+    1.026
+   ],
+   "crab_hop": [
+    0.9,
+    1.1
+   ],
+   "knead_biscuits": [
+    0.97,
+    1.06
+   ],
+   "fly_snap": [
+    0.95,
+    1.07
+   ],
+   "loaf_doze": [
+    0.92,
+    1.0426
+   ],
+   "tail_scold": [
+    0.97,
+    1.04
+   ],
+   "yarn_done": [
+    1.0,
+    1.0
+   ],
+   "feather_trophy": [
+    0.94,
+    1.07
+   ]
+  },
+  "planted_foot_skate_max_m": {
+   "idle_breathe": 0.0004,
+   "pet_loop": 0.001,
+   "eat_berry": 0.0009,
+   "suds_hiccup": 0.0016,
+   "think_loop": 0.0,
+   "proud_bubble": 0.0026,
+   "sad_droop": 0.0022,
+   "nudge_knock": 0.0,
+   "focus_loop": 0.0004,
+   "watch_glance": 0.0,
+   "idle_lookaround": 0.0,
+   "dizzy": 0.0,
+   "sleepy_yawn": 0.0013,
+   "quiet_call_loop": 0.0,
+   "recolor_wash": 0.0013,
+   "idle_stretch": 0.0017,
+   "idle_wave": 0.0,
+   "idle_hum": 0.0014,
+   "idle_slow_blink": 0.0,
+   "idle_check_time": 0.0,
+   "tiny_roar": 0.0045,
+   "ear_twitch": 0.0,
+   "groom_paw": 0.0,
+   "knock_off": 0.0,
+   "flex": 0.002,
+   "yawn_big": 0.0015,
+   "snub_turn": 0.0008,
+   "sniff_stink": 0.001,
+   "crab_hop": 0.0041,
+   "knead_biscuits": 0.001,
+   "fly_snap": 0.0011,
+   "loaf_doze": 0.0028,
+   "tail_scold": 0.0007,
+   "yarn_done": 0.0
+  },
+  "lowest_point_m": {
+   "idle_breathe": 0.0022,
+   "walk_waddle": 0.0018,
+   "sleep_enter": 0.0008,
+   "sleep_loop": 0.0211,
+   "pet_loop": 0.0021,
+   "land_bounce": 0.0008,
+   "chase_hoop_jump": 0.0005,
+   "eat_berry": 0.0021,
+   "suds_hiccup": 0.0018,
+   "think_loop": 0.0022,
+   "proud_bubble": 0.0021,
+   "sad_droop": 0.0021,
+   "nudge_knock": 0.0022,
+   "surprised_pop": 0.0021,
+   "dance_loop": -0.002,
+   "focus_loop": 0.0021,
+   "stalk_crouch": -0.0004,
+   "butt_wiggle": -0.0021,
+   "pounce": -0.0037,
+   "pounce_catch": -0.0037,
+   "strut": 0.0013,
+   "prowl": 0.001,
+   "land_cat": -0.003,
+   "land_overdo": -0.0033,
+   "wake_up": 0.0022,
+   "swat": -0.0018,
+   "watch_glance": 0.0022,
+   "gallop": -0.002,
+   "gallop_drop": 0.0005,
+   "gallop_rise": 0.0005,
+   "gallop_skid": -0.0028,
+   "yarn_notice": 0.0022,
+   "yarn_pounce": -0.0029,
+   "yarn_bat": 0.0019,
+   "yarn_kick": 0.0016,
+   "feather_notice": 0.0002,
+   "feather_leap": 0.0012,
+   "feather_swats": -0.0031,
+   "feather_sneeze": 0.0011,
+   "idle_lookaround": 0.0022,
+   "dizzy": 0.0022,
+   "sleepy_yawn": 0.0022,
+   "play_marble": 0.0022,
+   "quiet_call_loop": 0.0017,
+   "recolor_wash": 0.002,
+   "idle_stretch": 0.0022,
+   "idle_wave": 0.0022,
+   "idle_sneeze": -0.0007,
+   "idle_peek": -0.0035,
+   "idle_hop": 0.0014,
+   "idle_hum": 0.0022,
+   "idle_trip": -0.0006,
+   "idle_balance": 0.002,
+   "idle_slow_blink": 0.0022,
+   "idle_check_time": 0.0022,
+   "come_back_tada": 0.0019,
+   "tiny_roar": 0.0018,
+   "sleep_curl": 0.0008,
+   "ear_twitch": 0.0032,
+   "tail_chase": -0.0005,
+   "groom_paw": 0.0014,
+   "knock_off": 0.0022,
+   "flex": 0.0022,
+   "stretch_cat": 0.0007,
+   "yawn_big": 0.0022,
+   "strut_lap": 0.0018,
+   "snub_turn": 0.0022,
+   "sniff_stink": 0.0022,
+   "crab_hop": 0.001,
+   "knead_biscuits": 0.002,
+   "fly_snap": 0.002,
+   "loaf_doze": 0.0021,
+   "tail_scold": 0.0021,
+   "yarn_done": 0.0022,
+   "feather_trophy": 0.0014
+  },
+  "paw_depth_max_m": {
+   "idle_breathe": 0.0,
+   "walk_waddle": 0.0314,
+   "roll_loop": 0.0416,
+   "sleep_enter": 0.0285,
+   "sleep_loop": 0.0164,
+   "pet_loop": 0.0,
+   "grabbed_kick": 0.015,
+   "grabbed_dangle": 0.0226,
+   "fall_tumble": 0.0,
+   "land_bounce": 0.0077,
+   "cling_wall_loop": 0.021,
+   "wall_hop_down": 0.0127,
+   "hang_top_loop": 0.0,
+   "hang_snap_drop": 0.0,
+   "chase_hoop_jump": 0.0166,
+   "eat_berry": 0.003,
+   "suds_hiccup": 0.0141,
+   "think_loop": 0.0149,
+   "proud_bubble": 0.0194,
+   "sad_droop": 0.0236,
+   "nudge_knock": 0.003,
+   "surprised_pop": 0.0034,
+   "dance_loop": 0.0021,
+   "focus_loop": 0.0011,
+   "hide_burrow": 0.0236,
+   "hide_dive": 0.0192,
+   "peek_loop": 0.0,
+   "peek_side_loop": 0.0318,
+   "stalk_crouch": 0.0049,
+   "butt_wiggle": 0.0,
+   "pounce": 0.0142,
+   "pounce_catch": 0.0107,
+   "strut": 0.0098,
+   "prowl": 0.0212,
+   "land_cat": 0.0349,
+   "land_overdo": 0.0328,
+   "grabbed_cool": 0.015,
+   "grabbed_flail": 0.0143,
+   "fall_brace": 0.003,
+   "wake_up": 0.0164,
+   "swat": 0.0153,
+   "watch_glance": 0.0031,
+   "gallop": 0.035,
+   "gallop_drop": 0.0289,
+   "gallop_rise": 0.0268,
+   "gallop_skid": 0.0268,
+   "yarn_notice": 0.0095,
+   "yarn_pounce": 0.0191,
+   "yarn_bat": 0.0309,
+   "yarn_kick": 0.0176,
+   "feather_notice": 0.0042,
+   "feather_leap": 0.0112,
+   "feather_swats": 0.019,
+   "feather_sneeze": 0.0333,
+   "idle_lookaround": 0.003,
+   "dizzy": 0.0196,
+   "sleepy_yawn": 0.0095,
+   "play_marble": 0.0129,
+   "quiet_call_loop": 0.0,
+   "recolor_wash": 0.0096,
+   "idle_stretch": 0.0136,
+   "idle_wave": 0.0175,
+   "idle_sneeze": 0.0071,
+   "idle_peek": 0.0285,
+   "idle_hop": 0.0134,
+   "idle_hum": 0.003,
+   "idle_trip": 0.0043,
+   "idle_balance": 0.003,
+   "idle_slow_blink": 0.003,
+   "idle_check_time": 0.0066,
+   "come_back_tada": 0.0106,
+   "tiny_roar": 0.024,
+   "sleep_curl": 0.0165,
+   "ear_twitch": 0.003,
+   "tail_chase": 0.003,
+   "groom_paw": 0.0451,
+   "knock_off": 0.003,
+   "flex": 0.0275,
+   "stretch_cat": 0.003,
+   "yawn_big": 0.0198,
+   "strut_lap": 0.003,
+   "snub_turn": 0.0148,
+   "sniff_stink": 0.0,
+   "crab_hop": 0.0203,
+   "knead_biscuits": 0.0,
+   "fly_snap": 0.0,
+   "loaf_doze": 0.0055,
+   "tail_scold": 0.0,
+   "yarn_done": 0.003,
+   "feather_trophy": 0.0295
+  },
+  "pebble_out_m": {
+   "idle_breathe": 0.0,
+   "walk_waddle": 0.0,
+   "roll_loop": 0.0,
+   "sleep_enter": 0.0,
+   "sleep_loop": 0.0,
+   "pet_loop": 0.0,
+   "grabbed_kick": 0.0,
+   "grabbed_dangle": 0.0,
+   "fall_tumble": 0.0,
+   "land_bounce": 0.0,
+   "cling_wall_loop": 0.0,
+   "wall_hop_down": 0.0,
+   "hang_top_loop": 0.0,
+   "hang_snap_drop": 0.0,
+   "chase_hoop_jump": 0.0,
+   "eat_berry": 0.0,
+   "suds_hiccup": 0.0,
+   "think_loop": 0.0,
+   "proud_bubble": 0.0,
+   "sad_droop": 0.0,
+   "nudge_knock": 0.0,
+   "surprised_pop": 0.0,
+   "dance_loop": 0.0,
+   "focus_loop": 0.0,
+   "hide_burrow": 0.0,
+   "hide_dive": 0.0,
+   "peek_loop": 0.0,
+   "peek_side_loop": 0.0,
+   "stalk_crouch": 0.0,
+   "butt_wiggle": 0.0,
+   "pounce": 0.0,
+   "pounce_catch": 0.0,
+   "strut": 0.0,
+   "prowl": 0.0,
+   "land_cat": 0.0,
+   "land_overdo": 0.0,
+   "grabbed_cool": 0.0,
+   "grabbed_flail": 0.0,
+   "fall_brace": 0.0,
+   "wake_up": 0.0,
+   "swat": 0.0,
+   "watch_glance": 0.0,
+   "gallop": 0.0,
+   "gallop_drop": 0.0,
+   "gallop_rise": 0.0,
+   "gallop_skid": 0.0,
+   "yarn_notice": 0.0,
+   "yarn_pounce": 0.0,
+   "yarn_bat": 0.0,
+   "yarn_kick": 0.0,
+   "feather_notice": 0.0,
+   "feather_leap": 0.0,
+   "feather_swats": 0.0,
+   "feather_sneeze": 0.0,
+   "idle_lookaround": 0.0,
+   "dizzy": 0.0,
+   "sleepy_yawn": 0.0,
+   "play_marble": 0.0,
+   "quiet_call_loop": 0.0,
+   "recolor_wash": 0.0,
+   "idle_stretch": 0.0,
+   "idle_wave": 0.0,
+   "idle_sneeze": 0.0,
+   "idle_peek": 0.0,
+   "idle_hop": 0.0,
+   "idle_hum": 0.0,
+   "idle_trip": 0.0,
+   "idle_balance": 0.0,
+   "idle_slow_blink": 0.0,
+   "idle_check_time": 0.0,
+   "come_back_tada": 0.0,
+   "tiny_roar": 0.0,
+   "sleep_curl": 0.0,
+   "ear_twitch": 0.0,
+   "tail_chase": 0.0,
+   "groom_paw": 0.0,
+   "flex": 0.0,
+   "stretch_cat": 0.0,
+   "yawn_big": 0.0,
+   "strut_lap": 0.0,
+   "snub_turn": 0.0,
+   "sniff_stink": 0.0,
+   "crab_hop": 0.0,
+   "knead_biscuits": 0.0,
+   "fly_snap": 0.0,
+   "loaf_doze": 0.0,
+   "tail_scold": 0.0,
+   "yarn_done": 0.0,
+   "feather_trophy": 0.0
+  },
+  "reach_m": {
+   "idle_breathe": 0.4879,
+   "walk_waddle": 0.5151,
+   "roll_loop": 0.3661,
+   "sleep_enter": 0.5235,
+   "sleep_loop": 0.541,
+   "pet_loop": 0.4281,
+   "grabbed_kick": 0.4894,
+   "grabbed_dangle": 0.3486,
+   "fall_tumble": 0.461,
+   "land_bounce": 0.475,
+   "cling_wall_loop": 0.5422,
+   "wall_hop_down": 0.5249,
+   "hang_top_loop": 0.3539,
+   "hang_snap_drop": 0.7856,
+   "chase_hoop_jump": 0.5328,
+   "eat_berry": 0.4552,
+   "suds_hiccup": 0.4761,
+   "think_loop": 0.4305,
+   "proud_bubble": 0.4688,
+   "sad_droop": 0.5329,
+   "nudge_knock": 0.4856,
+   "surprised_pop": 0.5106,
+   "dance_loop": 0.5507,
+   "focus_loop": 0.3536,
+   "hide_burrow": 0.5341,
+   "hide_dive": 0.534,
+   "peek_loop": 0.4591,
+   "peek_side_loop": 0.5806,
+   "stalk_crouch": 0.518,
+   "butt_wiggle": 0.5215,
+   "pounce": 0.5426,
+   "pounce_catch": 0.5321,
+   "strut": 0.4917,
+   "prowl": 0.5384,
+   "land_cat": 0.4546,
+   "land_overdo": 0.5222,
+   "grabbed_cool": 0.5181,
+   "grabbed_flail": 0.5003,
+   "fall_brace": 0.443,
+   "wake_up": 0.5219,
+   "swat": 0.5215,
+   "watch_glance": 0.4982,
+   "gallop": 0.4891,
+   "gallop_drop": 0.5067,
+   "gallop_rise": 0.5151,
+   "gallop_skid": 0.4886,
+   "yarn_notice": 0.4984,
+   "yarn_pounce": 0.5594,
+   "yarn_bat": 0.5212,
+   "yarn_kick": 0.5555,
+   "feather_notice": 0.5208,
+   "feather_leap": 0.5169,
+   "feather_swats": 0.5238,
+   "feather_sneeze": 0.5425,
+   "idle_lookaround": 0.4583,
+   "dizzy": 0.542,
+   "sleepy_yawn": 0.5539,
+   "play_marble": 0.5122,
+   "quiet_call_loop": 0.3509,
+   "recolor_wash": 0.5361,
+   "idle_stretch": 0.4901,
+   "idle_wave": 0.511,
+   "idle_sneeze": 0.521,
+   "idle_peek": 0.5541,
+   "idle_hop": 0.5338,
+   "idle_hum": 0.4738,
+   "idle_trip": 0.5587,
+   "idle_balance": 0.4814,
+   "idle_slow_blink": 0.475,
+   "idle_check_time": 0.4792,
+   "come_back_tada": 0.478,
+   "tiny_roar": 0.5166,
+   "sleep_curl": 0.5217,
+   "ear_twitch": 0.443,
+   "tail_chase": 0.5125,
+   "groom_paw": 0.4774,
+   "knock_off": 0.4431,
+   "flex": 0.4749,
+   "stretch_cat": 0.4915,
+   "yawn_big": 0.5322,
+   "strut_lap": 0.5069,
+   "snub_turn": 0.5192,
+   "sniff_stink": 0.5367,
+   "crab_hop": 0.5255,
+   "knead_biscuits": 0.4747,
+   "fly_snap": 0.5383,
+   "loaf_doze": 0.4757,
+   "tail_scold": 0.5381,
+   "yarn_done": 0.4492,
+   "feather_trophy": 0.5327
+  },
+  "summary": {
+   "cog_scale": [
+    0.86,
+    1.14
+   ],
+   "planted_foot_skate_max_m": 0.0045,
+   "lowest_point_m": -0.0037,
+   "paw_depth_max_m": 0.0451,
+   "reach_max_m": 0.5594,
+   "pebble_moved_max_m": 0.0,
+   "limits": {
+    "cog_scale": [
+     0.86,
+     1.14
+    ],
+    "skate": 0.005,
+    "floor": -0.004,
+    "paw_depth": 0.035,
+    "pebble_moved": 0.0,
+    "reach": 0.56
+   }
+  }
+ },
+ "reimport": {
+  "bones": 32,
+  "sockets": 11,
+  "actions": 90,
+  "materials": 7
+ },
+ "weights": {
+  "tiggy_body": {
+   "max_sum_error": 4.284083843231201e-08,
+   "max_influences": 3
+  },
+  "tiggy_eye_L": {
+   "max_sum_error": 0.0,
+   "max_influences": 1
+  },
+  "tiggy_eye_R": {
+   "max_sum_error": 0.0,
+   "max_influences": 1
+  },
+  "tiggy_nose": {
+   "max_sum_error": 0.0,
+   "max_influences": 1
+  },
+  "tiggy_whiskers": {
+   "max_sum_error": 0.0,
+   "max_influences": 1
+  },
+  "tiggy_ears": {
+   "max_sum_error": 0.0,
+   "max_influences": 1
+  },
+  "tiggy_arms": {
+   "max_sum_error": 2.9802322387695312e-08,
+   "max_influences": 2
+  },
+  "tiggy_legs": {
+   "max_sum_error": 2.9802322387695312e-08,
+   "max_influences": 2
+  },
+  "tiggy_tail": {
+   "max_sum_error": 2.9802322387695312e-08,
+   "max_influences": 2
+  },
+  "tiggy_pebble": {
+   "max_sum_error": 0.0,
+   "max_influences": 1
+  }
+ }
+}

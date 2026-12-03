@@ -1,0 +1,3420 @@
+{
+ "name": "melow",
+ "kind": {
+  "id": "melow",
+  "name": {
+   "en": "Melow",
+   "fr": "Melow"
+  },
+  "character": {
+   "en": "Super chill",
+   "fr": "Très cool"
+  }
+ },
+ "version": 1,
+ "units": "meters, 1.0 m = 150 pt at the default size",
+ "coordinates": {
+  "blender": "Z up, faces -Y, creature left = +X, bones use _L/_R",
+  "gltf": "Y up, faces +Z",
+  "origin": "on the ground between the feet",
+  "positions": "bones and socket rest_position are Blender meters (Z up); *_gltf fields are glTF (Y up)",
+  "total_height": 0.8151,
+  "head_top": 0.7105,
+  "camera": "orthographic, looking toward the creature, pitched 6 deg down"
+ },
+ "fps": 30,
+ "clips": [
+  {
+   "name": "idle_breathe",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "B",
+    "F",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Chilling: the weight on one foot, leaning back a touch, a slow deep breath that swells the melon, the head nodding to a beat only it hears, a toe tapping it; the leaf sways, one brow lifts",
+   "events": {},
+   "melow_only": false
+  },
+  {
+   "name": "walk_waddle",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "Q",
+    "F",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Its stroll toward +X, nonchalant (two steps of 0.12 m, 0.30 m/s at 1x, its 0.18 m/s stroll at 0.6x): turned into its travel and laid back, chin up; each shoe lands on its heel, rolls flat and peels off its toe, planted while it carries the weight, toes a little out; the hips sway over the planted foot with a soft dip after each step and a rise, the arms hang loose and low and swing lazily against the steps a beat late, the head nods each step to a beat only it hears, the stem and the leaf bob after",
+   "events": {},
+   "melow_only": false
+  },
+  {
+   "name": "roll_loop",
+   "frames": 16,
+   "duration_s": 0.5333333333333333,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "A melon rolls well: tucked into a ball, one hand holding its glasses on, the other arm and the legs tucked, the leaf pressed flat, a calm smile; the runtime spins it (r = 0.31 m), the clip a little bump each half turn",
+   "events": {},
+   "melow_only": false
+  },
+  {
+   "name": "sleep_enter",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Kicks back for a nap: leans back as into a deck chair, laces its hands behind its head, stretches its legs out and crosses them; the glasses slide down a little and its eyes close over the frame with a contented sigh",
+   "events": {
+    "dust_puff": 38
+   },
+   "melow_only": false
+  },
+  {
+   "name": "sleep_loop",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Asleep lounging back, hands behind its head, legs crossed, the glasses slid down over shut eyes: two slow breaths that swell it, a tiny snore at each, a twitch of the foot, the leaf lifting with each breath",
+   "events": {
+    "snore": 26,
+    "snore_2": 86
+   },
+   "melow_only": false
+  },
+  {
+   "name": "pet_loop",
+   "frames": 40,
+   "duration_s": 1.3333333333333333,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "Q",
+    "R",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Enjoying a pat: it leans into the hand, hands behind its head, eyes shut happy (they show through the lenses), a big easy grin, a blush, the leaf wiggling, a slow sway",
+   "events": {},
+   "melow_only": false
+  },
+  {
+   "name": "grabbed_kick",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "P",
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Picked up by its stem: a little jolt, the brows up, the feet paddling once; then it shrugs it off and settles in, hands behind its head, legs crossed: carry on",
+   "events": {},
+   "melow_only": false
+  },
+  {
+   "name": "grabbed_dangle",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "P",
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Hanging by its stem like a ripe melon, totally relaxed: hands behind its head, legs crossed and swinging lazily, a slow look round, a small 'carry on' nod",
+   "events": {},
+   "melow_only": false
+  },
+  {
+   "name": "fall_tumble",
+   "frames": 20,
+   "duration_s": 0.6666666666666666,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Falling, and keeping it together: one hand holds its glasses on, the other arm out for balance, the legs out, the brows up but the smile still there, the leaf flapping in the wind; the runtime spins it",
+   "events": {},
+   "melow_only": false
+  },
+  {
+   "name": "land_bounce",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "R",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Lands soft as a skater: a round squash, the arms out level for balance, a little glide on the spot; up, smoothing its leaf back with a palm, cool",
+   "events": {
+    "dust_puff": 0,
+    "impact": 0
+   },
+   "melow_only": false
+  },
+  {
+   "name": "cling_wall_loop",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Stuck to a wall on its left, a hand flat on it, the other on its hip, unbothered: leaning on it like at a party, legs crossed; a lowered-glasses glance down at the drop, a raised brow, the glasses back up",
+   "events": {},
+   "melow_only": false
+  },
+  {
+   "name": "wall_hop_down",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Pushes off the wall on its left with both feet, a smooth half spin in the air, lands light and slides a touch, dusting its hands",
+   "events": {
+    "dust_puff": 15,
+    "push_off": 5,
+    "land": 15
+   },
+   "melow_only": false
+  },
+  {
+   "name": "hang_top_loop",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "P"
+   ],
+   "hold_last_frame": false,
+   "description": "Hung from the top edge by its stem, the curl hooked over it like a coat hook: hands behind its head, legs crossed, swinging lazily from the stem, a little whistle; not a care in the world",
+   "events": {},
+   "melow_only": false
+  },
+  {
+   "name": "hang_snap_drop",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "Its stem slips off the edge (snap): the brows shoot up, one hand grabs its glasses, the other reaches out, the feet reach for the floor; a stiff little smile on the way down",
+   "events": {
+    "snap": 1
+   },
+   "melow_only": false
+  },
+  {
+   "name": "chase_hoop_jump",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "Q",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A cool hop through the hoop: a slow crouch, a smooth spring, a full lazy spin in the air with its arms tucked, a soft landing that slides into a finger gun",
+   "events": {
+    "dust_puff": 21,
+    "pew": 31,
+    "launch": 7,
+    "through_hoop": 14,
+    "land": 21,
+    "film_formed": 30,
+    "branch": 36
+   },
+   "melow_only": false
+  },
+  {
+   "name": "eat_berry",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Takes a juice box off its tray: a lean to it, the right hand picks one up (berry_grab) and brings it up for a look over its glasses, a brow up; the straw to its mouth (berry_in_mouth), a long sip, the cheeks working, a swallow (swallow); the empty box tucked away behind its back, an approving nod, a glint of its lenses, and a polite little burp behind its fist",
+   "events": {
+    "berry_grab": 16,
+    "berry_toss": 23,
+    "berry_in_mouth": 27,
+    "swallow": 56,
+    "film_flash": 62,
+    "burp_bubble": 73
+   },
+   "melow_only": false
+  },
+  {
+   "name": "suds_hiccup",
+   "frames": 48,
+   "duration_s": 1.6,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "Hiccups: two little ones that bump its glasses up its face, a look of mild surprise; a big one brings up a clump of foam (foam_drop); a fist to its chest, 'pardon me', cool again",
+   "events": {
+    "hiccup_1": 7,
+    "hiccup_2": 18,
+    "foam_drop": 33
+   },
+   "melow_only": false
+  },
+  {
+   "name": "think_loop",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Mulling it over: chin on its fist, the glasses down a little so its eyes look up over them, one brow up, a finger tapping its cheek; a slow sway",
+   "events": {},
+   "melow_only": false
+  },
+  {
+   "name": "proud_bubble",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Done: a slow celebration, eyes shut and smiling: a dip, then it raises the roof twice, lazily, palms up over its shoulders, the hips swaying under it (bubble_grow); a hand comes down to its shoulder for a crisp snap (finger_snap), the other a finger gun at you, a ting across its lenses and a wink (proud_bubble_spawn); a lean back, cool",
+   "events": {
+    "finger_snap": 33,
+    "ting": 33,
+    "bubble_grow": 19,
+    "proud_bubble_spawn": 31
+   },
+   "melow_only": false
+  },
+  {
+   "name": "sad_droop",
+   "frames": 45,
+   "duration_s": 1.5,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": true,
+   "description": "Bummed (it holds its last frame): the melon sags, the arms hang, the leaf droops over, the glasses slide down its face, the brows tip up in the middle, a little flat mouth",
+   "events": {
+    "drip": 40
+   },
+   "melow_only": false
+  },
+  {
+   "name": "nudge_knock",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "R"
+   ],
+   "hold_last_frame": false,
+   "description": "Leans in toward you with a raised brow, two knuckle taps on the glass (knock), 'hey', and a little chin-up nod",
+   "events": {
+    "knock_1": 15,
+    "knock_2": 19
+   },
+   "melow_only": false
+  },
+  {
+   "name": "surprised_pop",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A jolt: it hops, the glasses jump up off its face and come back down crooked, the brows shoot up; a finger sets them straight and it is cool again, as if nothing happened",
+   "events": {
+    "glasses_push": 17,
+    "film_pop": 2,
+    "jump": 3,
+    "land": 12
+   },
+   "melow_only": false
+  },
+  {
+   "name": "dance_loop",
+   "frames": 240,
+   "duration_s": 8.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "F",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A laid-back groove at half time: a step out to one side, the hips out over it and the top rolled back, the other foot touching in beside it, a snap of the fingers out by its shoulder on the backbeat, the brows up and the lips pursed, a nod on every beat; once a phrase it glides to the side leaning back, stops and looks at you over its glasses, a brow up, nods and pushes them back up (ting); then it laces its hands behind its head, leans back into them, crosses its ankles and lets the music turn it round, slowly, as in a hammock",
+   "events": {
+    "beat": 0,
+    "finger_snap": 15,
+    "finger_snap_2": 45,
+    "finger_snap_3": 75,
+    "finger_snap_4": 105,
+    "glasses_push": 173,
+    "ting": 175
+   },
+   "melow_only": false
+  },
+  {
+   "name": "focus_loop",
+   "frames": 180,
+   "duration_s": 6.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "In the zone: arms folded, the glasses on, perfectly still but for long slow breaths; the leaf still",
+   "events": {},
+   "melow_only": false
+  },
+  {
+   "name": "hide_burrow",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Into the floor, no fuss: a two-finger salute off its brow as it sinks into a crouch, a lazy hop with its hands laced behind its head, and it drops straight in like an elevator, legs together, the leaf last with a flick",
+   "events": {
+    "tap": 8
+   },
+   "melow_only": false
+  },
+  {
+   "name": "hide_dive",
+   "frames": 24,
+   "duration_s": 0.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Leans back off the edge with a lazy salute and lets itself fall away, arms behind its head",
+   "events": {
+    "tap": 8
+   },
+   "melow_only": false
+  },
+  {
+   "name": "peek_loop",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Burrowed, its stem, leaf, brows and the top of its shades first: it rides 0.31 m up in the floor; the glasses slid down a little so its eyes look over them when it rises, sliding one way then the other, a brow going up; the leaf flicks now and then; risen to look, its hands rest on the floor's edge, fingers drumming",
+   "events": {},
+   "melow_only": false
+  },
+  {
+   "name": "peek_side_loop",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Round a side edge (on its left): leant over, a hand on the edge, the glasses lowered so one eye looks round over the frame, the leaf poking out; a brow raised, a slow blink",
+   "events": {},
+   "melow_only": false
+  },
+  {
+   "name": "walk_start",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Sets off from a standstill, as the behaviour eases into its stroll: square to you, a little shrug (the shoulders up, the hand off its hip, the head down a touch), the near foot steps out as the melon turns into its travel, the far foot swings through, and it lands in the stroll's first frame",
+   "events": {},
+   "melow_only": true
+  },
+  {
+   "name": "jog",
+   "frames": 20,
+   "duration_s": 0.6666666666666666,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "F",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "In a hurry, an easy jog toward +X, still cool (two bounding steps of a third of a metre, 1 m/s at 1x): a light lope off each foot, a float between, the feet planted while they push; laid back a little and turned into its travel, the elbows bent and the arms swinging loose against the legs, the head riding the bounce, the leaf flapping after",
+   "events": {},
+   "melow_only": true
+  },
+  {
+   "name": "walk_stop",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Out of the stroll's frame 0 (its left foot just down), standing: the back foot comes through and sets down by the other, the front one shifts in beside it as the melon turns back square to you; the weight drops onto its right hip with a little dip, the hip out over that foot and the top rolled back, the other leg loose, its foot flat as its rest has it, the right hand flat on its hip, the elbow out; a slow nod",
+   "events": {},
+   "melow_only": true
+  },
+  {
+   "name": "walk_stop_right",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Out of the stroll's frame 12 (its right foot just down), standing: the back foot comes through and sets down by the other, the front one shifts in beside it as the melon turns back square to you; the weight drops onto its right hip with a little dip, the hip out over that foot and the top rolled back, the other leg loose, its foot flat as its rest has it, the right hand flat on its hip, the elbow out; a slow nod",
+   "events": {},
+   "melow_only": true
+  },
+  {
+   "name": "walk_turn",
+   "frames": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Turns round under way with an easy pivot: up on the balls of its feet it swivels square to you (the runtime flips its facing there, so the flip never shows), the head already round with a look its new way over its glasses slid down its nose (the chin dipped, a brow up, held a beat), then the near foot steps out into the stroll as the melon turns into its travel, the glasses pushed back on with a nod, and it lands in the stroll's first frame",
+   "events": {},
+   "melow_only": true
+  },
+  {
+   "name": "grabbed_chill",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "P",
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Held and fine with it: hands behind its head, legs crossed and swinging, then one hand comes out for a lazy 'carry on' flick of the fingers, a nod, and back behind its head",
+   "events": {},
+   "melow_only": true
+  },
+  {
+   "name": "grabbed_spin_grab_glasses",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": true,
+   "priority": 1,
+   "layers": [
+    "P",
+    "S"
+   ],
+   "hold_last_frame": false,
+   "description": "Spun round fast: one hand clamps its glasses on, the other arm and the legs fly out, the leaf flapping, the brows up over a stiff little smile; a wobble, and it keeps its cool (just)",
+   "events": {},
+   "melow_only": true
+  },
+  {
+   "name": "land_cool",
+   "frames": 48,
+   "duration_s": 1.6,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "Q",
+    "R",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A hard landing (impact) taken cool, like a skater off a ramp: a deep round squash, turned three quarters, one hand low ahead and the other arm out level behind for balance, and the glasses slip all the way down its nose with a little bounce, its eyes over them; a beat; one hand comes up beside its face and a finger pushes them back up (glasses_push), a ting, a nod: nailed it",
+   "events": {
+    "impact": 0,
+    "dust_puff": 0,
+    "glasses_push": 34,
+    "ting": 36
+   },
+   "melow_only": true
+  },
+  {
+   "name": "fall_brace",
+   "frames": 8,
+   "duration_s": 0.26666666666666666,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S"
+   ],
+   "hold_last_frame": true,
+   "description": "The floor rushing up: a hand holds its glasses on, the other arm out, the feet reaching down for it, the brows up, the leaf streaming up (holds its last frame)",
+   "events": {},
+   "melow_only": true
+  },
+  {
+   "name": "wake_up",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Wakes from sleep_loop's lounge: a snort that jolts it, its eyes open over the slipped glasses, a blink; a long yawning stretch, both arms up out of behind its head and the legs out, toes pointed; still lying back, one hand comes up and a finger pushes the glasses back up (glasses_push); then it rocks forward, the legs swinging under it, up onto its feet with a little hop and a cool nod",
+   "events": {
+    "glasses_push": 53,
+    "snore": 4
+   },
+   "melow_only": true
+  },
+  {
+   "name": "finger_guns",
+   "frames": 40,
+   "duration_s": 1.3333333333333333,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Double finger guns at the pointer (toward +X): a lean in, both hands come up, fire (pew) with a cock of the wrists, a click of the tongue and a ting across the lenses; it blows on a fingertip and holsters them",
+   "events": {
+    "pew": 14,
+    "pew_2": 22,
+    "ting": 14
+   },
+   "melow_only": true
+  },
+  {
+   "name": "shaka",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A lazy shaka at the pointer: it turns to it easy, the hand comes up slow, thumb and pinky out, a few loose wiggles of the wrist, a slow nod and an easy grin, a brow up; hang loose, and the hand drifts back down",
+   "events": {},
+   "melow_only": true
+  },
+  {
+   "name": "lazy_high_five",
+   "frames": 40,
+   "duration_s": 1.3333333333333333,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "L",
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A lazy high five with the pointer up toward +X: the hand floats up slow, palm out, the fingers spread; the pointer meets it (high_five) with a little bounce of the hand; it shakes it out, cool",
+   "events": {
+    "high_five": 20
+   },
+   "melow_only": true
+  },
+  {
+   "name": "snap_nod",
+   "frames": 66,
+   "duration_s": 2.2,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Nods along to a beat only it hears, snapping its fingers on it with one hand then the other (finger_snap), eyes shut behind the shades, a little shoulder roll and a toe tap; it opens its eyes, a slow 'yeah' nod and a smile",
+   "events": {
+    "finger_snap": 8,
+    "finger_snap_2": 20,
+    "finger_snap_3": 32,
+    "finger_snap_4": 44
+   },
+   "melow_only": true
+  },
+  {
+   "name": "watch_glance",
+   "frames": 45,
+   "duration_s": 1.5,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "A meeting soon: a finger draws its glasses down its nose, it lifts its wrist and checks it as a watch over the frame, a brow going up; unbothered, it lowers the wrist slowly and pushes the glasses back up with one finger (glasses_push)",
+   "events": {
+    "glasses_push": 35
+   },
+   "melow_only": true
+  },
+  {
+   "name": "remark_cool",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 1,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "A remark said, the Melow way: chin up to glance at its bubble over the frame of its glasses, a brow up; a lazy nod at you and a little point of the finger: 'you know it'",
+   "events": {},
+   "melow_only": true
+  },
+  {
+   "name": "idle_lookaround",
+   "frames": 72,
+   "duration_s": 2.4,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Checks the scene: a lazy turn one way, the glasses slid down a little to look over them, the other way, a brow up at something; a finger pushes the glasses home and a little nod: all good",
+   "events": {
+    "glasses_push": 50
+   },
+   "melow_only": false
+  },
+  {
+   "name": "dizzy",
+   "frames": 45,
+   "duration_s": 1.5,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "Q",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Woozy after a hard landing: the melon wobbles round, the glasses knocked crooked, the brows wobbling, the leaf flopping; a shake, a hand straightens the glasses, and it is cool again",
+   "events": {},
+   "melow_only": false
+  },
+  {
+   "name": "sleepy_yawn",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A slow, enormous yawn behind a polite fist, the brows up, one arm stretching lazily up; the glasses slip a little and it leaves them there, eyes heavy over the frame",
+   "events": {},
+   "melow_only": false
+  },
+  {
+   "name": "play_marble",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "L",
+    "S",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Plays it like a footbag: taps the marble up with its foot (bat), heads it, catches it on top in its stem's curl and balances it there, hands behind its head (on_loop); lets it roll off down its back (drop), a lazy point after it (chase)",
+   "events": {
+    "bat": 13,
+    "through_hole": 24,
+    "on_loop": 50,
+    "drop": 76,
+    "chase": 106
+   },
+   "melow_only": false
+  },
+  {
+   "name": "quiet_call_loop",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": true,
+   "priority": 2,
+   "layers": [
+    "L",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Hush, a call: a finger to its lips, swaying slowly, the brows easy, a slow nod now and then",
+   "events": {},
+   "melow_only": false
+  },
+  {
+   "name": "recolor_wash",
+   "frames": 48,
+   "duration_s": 1.6,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A new look: a slow spin on the spot to show it off (film_pop: a ting), a palm smoothing the new rind (wipe_start), a little shimmy (shake), the brows up: not bad",
+   "events": {
+    "film_pop": 14,
+    "wipe_start": 15,
+    "shake": 22
+   },
+   "melow_only": false
+  },
+  {
+   "name": "idle_stretch",
+   "frames": 75,
+   "duration_s": 2.5,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A long lazy stretch: arms up high and wide, up on its toes, leaning back, the brows up; a smooth shimmy of the whole melon (shake) and it lets the arms fall into hands behind its head",
+   "events": {
+    "shake": 52
+   },
+   "melow_only": false
+  },
+  {
+   "name": "idle_wave",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "L",
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A two-finger salute off its brow at the pointer, a lazy flick of the hand out, a raised brow and a small nod: 'sup'",
+   "events": {
+    "tap": 28
+   },
+   "melow_only": false
+  },
+  {
+   "name": "idle_sneeze",
+   "frames": 66,
+   "duration_s": 2.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Ah... ah... (the brows climbing, the melon swelling back), a sneeze (sneeze) that jolts its glasses down its nose, crooked, its eyes blinking over them; a beat, a sniff, then one finger finds the bridge from the side and pushes them back up (glasses_push), a little nod: still cool",
+   "events": {
+    "sneeze": 26,
+    "glasses_push": 48
+   },
+   "melow_only": false
+  },
+  {
+   "name": "idle_peek",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Lowers its glasses with one finger to peek over them, one way then the other, a brow up at whatever it sees; pushes them back up and nods, unimpressed",
+   "events": {
+    "glasses_push": 63
+   },
+   "melow_only": false
+  },
+  {
+   "name": "idle_hop",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "A smooth little hop with a heel click to the side, landing soft in a slide, arms easy",
+   "events": {
+    "tap": 13,
+    "jump": 8,
+    "land": 19
+   },
+   "melow_only": false
+  },
+  {
+   "name": "idle_hum",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Humming a smooth tune, the eyes shut behind the shades: a slow sway, the head bobbing, a lazy snap on the off-beat, one hand conducting; it opens one eye to see if you were listening",
+   "events": {
+    "finger_snap": 20,
+    "finger_snap_2": 60,
+    "finger_snap_3": 100
+   },
+   "melow_only": false
+  },
+  {
+   "name": "idle_trip",
+   "frames": 78,
+   "duration_s": 2.6,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Gliding along it catches a toe on nothing: a lurch, the glasses fly off, arms windmilling; it catches the glasses mid-air, slides them back on in one smooth move, and leans on an invisible wall as if it meant all of it",
+   "events": {
+    "drop": 18,
+    "glasses_push": 36
+   },
+   "melow_only": false
+  },
+  {
+   "name": "idle_balance",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Surfs: up on one foot, the other out behind, arms out low like a surfer, swaying with a wave only it rides, the leaf streaming; steps down with a shaka",
+   "events": {},
+   "melow_only": false
+  },
+  {
+   "name": "idle_slow_blink",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "L",
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Lowers its glasses just enough to look at you over them, a slow fond blink, a little smile, and slides them back up",
+   "events": {
+    "glasses_push": 43
+   },
+   "melow_only": false
+  },
+  {
+   "name": "idle_check_time",
+   "frames": 72,
+   "duration_s": 2.4,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A meeting soon: a finger draws its glasses down its nose, it lifts its wrist and checks it as a watch over the frame, a brow up; a look at you, at the wrist again; a slow shrug, plenty of time, and the glasses pushed back up with one finger (glasses_push), a ting",
+   "events": {
+    "glasses_push": 60
+   },
+   "melow_only": false
+  },
+  {
+   "name": "come_back_tada",
+   "frames": 40,
+   "duration_s": 1.3333333333333333,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "Q"
+   ],
+   "hold_last_frame": false,
+   "description": "Back: lands soft, slides a little, and strikes a pose (tada): one hand behind its head, the other a finger gun at you, a ting across its lenses and a sheen over its rind, a wink you only half see",
+   "events": {
+    "sparkle": 9,
+    "pew": 12,
+    "tada": 9
+   },
+   "melow_only": false
+  },
+  {
+   "name": "hands_behind_head",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Kicks back where it stands: laces its hands behind its head, leans back, crosses one foot over the other, a long contented sigh; a lazy brow, a slow look round, and it uncrosses",
+   "events": {},
+   "melow_only": true
+  },
+  {
+   "name": "sleep_lounge",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "Stirs in its lounge: a hand comes out from behind its head to scratch its rind lazily, a mumble, the legs uncross and cross the other way, a snore, and the hand goes back (starts and ends in sleep_loop's pose)",
+   "events": {
+    "snore": 72
+   },
+   "melow_only": true
+  },
+  {
+   "name": "glasses_peek",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "L",
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Hooks a finger on the bridge and lowers its glasses to give you a long look over the frame, one brow up, a slow smirk; a wink, and it slides them back up",
+   "events": {
+    "glasses_push": 39
+   },
+   "melow_only": true
+  },
+  {
+   "name": "leaf_flick",
+   "frames": 36,
+   "duration_s": 1.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A hair flick: a toss of its head and the leaf flips up and over, then it smooths it back with its palm and looks at you: still got it",
+   "events": {},
+   "melow_only": true
+  },
+  {
+   "name": "yawn_stretch_cool",
+   "frames": 75,
+   "duration_s": 2.5,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "M"
+   ],
+   "hold_last_frame": false,
+   "description": "A big yawn that turns into a stretch, both arms up and wide, leaning back; it lets them fall into hands behind its head with a satisfied smirk",
+   "events": {
+    "shake": 44
+   },
+   "melow_only": true
+  },
+  {
+   "name": "sunbathe",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B"
+   ],
+   "hold_last_frame": false,
+   "description": "Catches some rays: sits back on its bottom, leans back on its hands, face up to the sun, the legs stretched out and crossed; the lenses glint and the rind gleams, a long satisfied sigh; then it sits up again",
+   "events": {},
+   "melow_only": true
+  },
+  {
+   "name": "slow_dance",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A slow groove, eyes shut: the hips sway, the arms roll in a slow wave out and in, a lazy turn one way and back, a shoulder shimmy; it ends with a little snap and a smile",
+   "events": {
+    "finger_snap": 110
+   },
+   "melow_only": true
+  },
+  {
+   "name": "air_guitar",
+   "frames": 78,
+   "duration_s": 2.6,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Air guitar: the left hand up on the neck out to its side, the right strumming at its belly (strum), the head banging slow to it, a lean back on the big note; a windmill strum up high, a ting, and it holds the pose",
+   "events": {
+    "strum": 12,
+    "strum_2": 20,
+    "strum_3": 28,
+    "strum_4": 36,
+    "strum_5": 44,
+    "strum_6": 52
+   },
+   "melow_only": true
+  },
+  {
+   "name": "sip_juice",
+   "frames": 90,
+   "duration_s": 3.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Pulls a little juice box from behind its back and sips from the straw (sip), the cheeks working, a long 'ahh', an approving nod at the box; one more sip: empty, a long slurp (sip_2), the cheeks sucked in; it holds the box out and peers at it over its glasses, gives it a little shake, a shrug, tucks it away behind its back and pushes its glasses back up",
+   "events": {
+    "sip": 26,
+    "sip_2": 54,
+    "glasses_push": 86
+   },
+   "melow_only": true
+  },
+  {
+   "name": "moonwalk_lap",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A moonwalk lap: a pop of the shoulders and it turns its side to you, its face still yours; it slides back four steps, one foot up on its toe while the other slides flat behind it, swapping on the beat, the head nodding it, arms loose; a smooth spin on the spot, and it glides back to where it was leaning into it; square to you again it slides its glasses up a touch with one finger, a ting, and leans back",
+   "events": {
+    "glasses_push": 76,
+    "ting": 77
+   },
+   "melow_only": true
+  },
+  {
+   "name": "ball_notice",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Its beach ball rolls in: its head turns to it, slow; a finger draws its glasses down and it looks at the ball over the frame, a brow up, a slow smirk; a crisp nod and a snap pointed at it: game on",
+   "events": {
+    "finger_snap": 42,
+    "glasses_push": 50
+   },
+   "melow_only": true
+  },
+  {
+   "name": "ball_flick_up",
+   "frames": 72,
+   "duration_s": 2.4,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "The beach ball at its feet: it does not bend for it; the weight on its right foot, a hand on its hip, its left toe hooks under the ball and flicks it up, lazy; the ball floats up over its hand, which slides under it, and lands on the tip of its raised left index, spinning; a little hop on the fingertip, a look at it over its glasses, a slow smirk",
+   "events": {},
+   "melow_only": true
+  },
+  {
+   "name": "ball_headers",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Out of its finger spin: a pop off the fingertip and the ball lands on its forehead, over its glasses; lazy headers, its hands on its hips, chin up, a little dip under each touch, the glasses steady and the leaf bobbing after; three of them, and the last one nods the ball off forward, out to the side; it watches it go over its glasses, a slow nod: still got it",
+   "events": {},
+   "melow_only": true
+  },
+  {
+   "name": "ball_backhand",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Out of its finger spin: it tips the ball off its fingertip and looks at you instead, bored; the ball drops past its side and the back of its left hand swats it away, a lazy backhand, no look; the hand follows through, a flick of the wrist; a brow up as it hears it land, a slow smile",
+   "events": {
+    "glasses_push": 53
+   },
+   "melow_only": true
+  },
+  {
+   "name": "ball_foot_lounge",
+   "frames": 156,
+   "duration_s": 5.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Out of its finger spin: it lies back as on a deck chair, the ball still spinning on its finger; a foot comes up, sole to the sky, it drops the ball onto it and balances it there spinning, hands behind its head, a few lazy corrections of the foot, eyes half shut, the rind gleaming; then a lazy kick sends it off and it rocks back up onto its feet",
+   "events": {},
+   "melow_only": true
+  },
+  {
+   "name": "ball_done",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Done with the ball: a slow look after it over its glasses, it pushes them back up with one finger (a ting), then a finger gun at you, a wink, pew; it blows on the fingertip: too easy",
+   "events": {
+    "glasses_push": 25,
+    "ting": 25,
+    "pew": 35
+   },
+   "melow_only": true
+  },
+  {
+   "name": "juice_notice",
+   "frames": 54,
+   "duration_s": 1.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Its juice tray comes out: a cool glance at it and away, then a double take over its lowered glasses, both brows up, 'oh yes'; a hair flick of the leaf and the glasses pushed back up",
+   "events": {
+    "glasses_push": 44
+   },
+   "melow_only": true
+  },
+  {
+   "name": "juice_settle",
+   "frames": 60,
+   "duration_s": 2.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "By its tray: a lazy look down at it, and it lowers itself onto the ground beside it, a soft plop and a little bounce, legs stretched out and crossed at the ankles, leaning back on its right hand; a long contented sigh",
+   "events": {},
+   "melow_only": true
+  },
+  {
+   "name": "juice_sip",
+   "frames": 112,
+   "duration_s": 3.7333333333333334,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Sitting by its tray: it takes a juice box without looking, sips it through the straw, the cheeks working (sip); lowers it with a long satisfied 'ahh', head back, eyes shut, the rind gleaming; one more pull: empty, a long slurp, the cheeks sucked in (sip_2); it peers at the box over its glasses, crumples it in its fist and opens its hand: gone; leans back on its hand again",
+   "events": {
+    "sip": 34,
+    "sip_2": 68
+   },
+   "melow_only": true
+  },
+  {
+   "name": "juice_toast",
+   "frames": 112,
+   "duration_s": 3.7333333333333334,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Sitting by its tray: it takes a box and raises it to you, cheers, a nod and a wink; then it leans back on its elbow, face to the sun, and drinks it in one long pull, eyes shut, the lenses glinting; the last slurp, a crumple in its fist, and it sits up again, smiling",
+   "events": {
+    "sip": 56,
+    "sip_2": 76,
+    "ting": 35
+   },
+   "melow_only": true
+  },
+  {
+   "name": "juice_done",
+   "frames": 84,
+   "duration_s": 2.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "The tray empty: two pats on its belly, a long contented sigh; it rocks up onto its feet, pushes its glasses up with one finger (a ting) and a shaka at you",
+   "events": {
+    "glasses_push": 63,
+    "ting": 63
+   },
+   "melow_only": true
+  },
+  {
+   "name": "shades_polish",
+   "frames": 152,
+   "duration_s": 5.066666666666666,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Takes its shades off by the bridge, turning them round in its hand (its eyes show, blinking at the light), huffs on the lenses and wipes them clean with the fingertips of its other hand in slow circles; holds them out at arm's length to look them over, a glint and a ting: spotless; slides them back on and a finger pushes them home (glasses_push), a smug little nod",
+   "events": {
+    "ting": 108,
+    "glasses_push": 128
+   },
+   "melow_only": true
+  },
+  {
+   "name": "belly_bongos",
+   "frames": 120,
+   "duration_s": 4.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Plays bongos on its own belly, eyes shut, to a beat only it hears: lazy slaps one hand then the other, the melon jiggling under each, the head bobbing, a toe tapping; a quick fill, ba-dum, and a cymbal flick of the right hand up by its head (finger_snap): tss. One eye opens: you heard that",
+   "events": {
+    "finger_snap": 98
+   },
+   "melow_only": true
+  },
+  {
+   "name": "doze_catch",
+   "frames": 150,
+   "duration_s": 5.0,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Nods off standing: its lids sink, its head dips and comes back, then lolls to its side for good, the hands slide off its hip, the glasses slip down its nose, a snore; it jolts awake, eyes wide over the frame, the leaf flicked up; a look one way and the other (nobody saw), a finger pushes the glasses home (glasses_push, a ting) and a slow nod: meant that",
+   "events": {
+    "snore": 70,
+    "glasses_push": 117,
+    "ting": 118
+   },
+   "melow_only": true
+  },
+  {
+   "name": "air_coin_flip",
+   "frames": 126,
+   "duration_s": 4.2,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "A coin trick with nothing: an invisible coin rolled over its knuckles, cocked on its thumb and flicked up (tap: it glints); its eyes follow it up, then it looks at you instead and catches it blind, slaps it on the back of its other hand (tap), peeks under, a brow up: heads, of course; a slow nod",
+   "events": {
+    "tap": 46,
+    "tap_2": 77
+   },
+   "melow_only": true
+  },
+  {
+   "name": "nail_buff",
+   "frames": 114,
+   "duration_s": 3.8,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Blows on its fingertips, buffs them on its rind with a few lazy strokes, whistling, and holds the hand out, the fingers curled, to admire them: they gleam (tap), the gleam in its lenses, a brow up, a pleased little smirk",
+   "events": {
+    "tap": 77
+   },
+   "melow_only": true
+  },
+  {
+   "name": "cloud_gaze",
+   "frames": 165,
+   "duration_s": 5.5,
+   "loop": false,
+   "priority": 2,
+   "layers": [
+    "S",
+    "B",
+    "F"
+   ],
+   "hold_last_frame": false,
+   "description": "Looks up at the sky over its lowered glasses and follows a cloud drifting across; a brow up, it sees a shape in it and traces it in the air with a lazy finger, a round and a little curl on top: a melon, like itself; a chuckle, the glasses pushed back up (glasses_push)",
+   "events": {
+    "glasses_push": 144
+   },
+   "melow_only": true
+  }
+ ],
+ "simulation_owned_bones": [],
+ "soft": {
+  "body": "melow_body rides the cog (its lower half) and the crown (its upper half, over its middle at z 0.415), blended from z 0.33 to 0.53: a lean or a tilt of the crown bends the one round melon; the eyes, brows, glasses, stem and leaf ride the crown",
+  "squash": "clips squash and stretch the cog within squash.limits, the feet kept on the floor: rounder and slower than the tiggy's",
+  "look": "the crown is the upper half of the melon: the runtime's look turns it as the jelly's crown"
+ },
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0,
+    0.1
+   ],
+   "deform": false
+  },
+  {
+   "name": "cog",
+   "parent": "root",
+   "head": [
+    0,
+    0,
+    0.3
+   ],
+   "tail": [
+    0,
+    0,
+    0.4
+   ],
+   "deform": true
+  },
+  {
+   "name": "crown",
+   "parent": "cog",
+   "head": [
+    0.0,
+    0.0,
+    0.415
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    0.7
+   ],
+   "deform": true
+  },
+  {
+   "name": "stem_01",
+   "parent": "crown",
+   "head": [
+    0.0,
+    0.0,
+    0.706
+   ],
+   "tail": [
+    0.004,
+    0.002,
+    0.748
+   ],
+   "deform": true
+  },
+  {
+   "name": "stem_02",
+   "parent": "stem_01",
+   "head": [
+    0.004,
+    0.002,
+    0.748
+   ],
+   "tail": [
+    0.047,
+    0.004,
+    0.792
+   ],
+   "deform": true
+  },
+  {
+   "name": "stem_03",
+   "parent": "stem_02",
+   "head": [
+    0.047,
+    0.004,
+    0.792
+   ],
+   "tail": [
+    0.054,
+    0.0,
+    0.75
+   ],
+   "deform": true
+  },
+  {
+   "name": "leaf",
+   "parent": "stem_01",
+   "head": [
+    -0.004,
+    -0.008,
+    0.724
+   ],
+   "tail": [
+    -0.152,
+    -0.044,
+    0.786
+   ],
+   "deform": true
+  },
+  {
+   "name": "eye_L",
+   "parent": "crown",
+   "head": [
+    0.094,
+    -0.2,
+    0.56
+   ],
+   "tail": [
+    0.094,
+    -0.25,
+    0.56
+   ],
+   "deform": true
+  },
+  {
+   "name": "eye_R",
+   "parent": "crown",
+   "head": [
+    -0.094,
+    -0.2,
+    0.56
+   ],
+   "tail": [
+    -0.094,
+    -0.25,
+    0.56
+   ],
+   "deform": true
+  },
+  {
+   "name": "brow_L",
+   "parent": "crown",
+   "head": [
+    0.104,
+    -0.1756,
+    0.652
+   ],
+   "tail": [
+    0.14,
+    -0.1756,
+    0.652
+   ],
+   "deform": true
+  },
+  {
+   "name": "brow_R",
+   "parent": "crown",
+   "head": [
+    -0.104,
+    -0.1756,
+    0.652
+   ],
+   "tail": [
+    -0.14,
+    -0.1756,
+    0.652
+   ],
+   "deform": true
+  },
+  {
+   "name": "glasses",
+   "parent": "crown",
+   "head": [
+    0.0,
+    0.03,
+    0.548
+   ],
+   "tail": [
+    0.0,
+    -0.25,
+    0.548
+   ],
+   "deform": true
+  },
+  {
+   "name": "arm_L_01",
+   "parent": "cog",
+   "head": [
+    0.302,
+    -0.08,
+    0.43
+   ],
+   "tail": [
+    0.3412,
+    -0.0976,
+    0.3419
+   ],
+   "deform": true
+  },
+  {
+   "name": "arm_L_02",
+   "parent": "arm_L_01",
+   "head": [
+    0.3412,
+    -0.0976,
+    0.3419
+   ],
+   "tail": [
+    0.3763,
+    -0.1134,
+    0.2628
+   ],
+   "deform": true
+  },
+  {
+   "name": "hand_L",
+   "parent": "arm_L_02",
+   "head": [
+    0.3763,
+    -0.1134,
+    0.2628
+   ],
+   "tail": [
+    0.4007,
+    -0.1244,
+    0.208
+   ],
+   "deform": true
+  },
+  {
+   "name": "arm_R_01",
+   "parent": "cog",
+   "head": [
+    -0.302,
+    -0.08,
+    0.43
+   ],
+   "tail": [
+    -0.3412,
+    -0.0976,
+    0.3419
+   ],
+   "deform": true
+  },
+  {
+   "name": "arm_R_02",
+   "parent": "arm_R_01",
+   "head": [
+    -0.3412,
+    -0.0976,
+    0.3419
+   ],
+   "tail": [
+    -0.3763,
+    -0.1134,
+    0.2628
+   ],
+   "deform": true
+  },
+  {
+   "name": "hand_R",
+   "parent": "arm_R_02",
+   "head": [
+    -0.3763,
+    -0.1134,
+    0.2628
+   ],
+   "tail": [
+    -0.4007,
+    -0.1244,
+    0.208
+   ],
+   "deform": true
+  },
+  {
+   "name": "thumb_L",
+   "parent": "hand_L",
+   "head": [
+    0.3838,
+    -0.1423,
+    0.2408
+   ],
+   "tail": [
+    0.3896,
+    -0.1637,
+    0.2316
+   ],
+   "deform": true
+  },
+  {
+   "name": "index_L",
+   "parent": "hand_L",
+   "head": [
+    0.3979,
+    -0.1383,
+    0.2173
+   ],
+   "tail": [
+    0.4101,
+    -0.1493,
+    0.191
+   ],
+   "deform": true
+  },
+  {
+   "name": "middle_L",
+   "parent": "hand_L",
+   "head": [
+    0.3991,
+    -0.1237,
+    0.2116
+   ],
+   "tail": [
+    0.4119,
+    -0.1294,
+    0.1828
+   ],
+   "deform": true
+  },
+  {
+   "name": "pinky_L",
+   "parent": "hand_L",
+   "head": [
+    0.3975,
+    -0.1078,
+    0.2121
+   ],
+   "tail": [
+    0.4073,
+    -0.1073,
+    0.1891
+   ],
+   "deform": true
+  },
+  {
+   "name": "thumb_R",
+   "parent": "hand_R",
+   "head": [
+    -0.3838,
+    -0.1423,
+    0.2408
+   ],
+   "tail": [
+    -0.3896,
+    -0.1637,
+    0.2316
+   ],
+   "deform": true
+  },
+  {
+   "name": "index_R",
+   "parent": "hand_R",
+   "head": [
+    -0.3979,
+    -0.1383,
+    0.2173
+   ],
+   "tail": [
+    -0.4101,
+    -0.1493,
+    0.191
+   ],
+   "deform": true
+  },
+  {
+   "name": "middle_R",
+   "parent": "hand_R",
+   "head": [
+    -0.3991,
+    -0.1237,
+    0.2116
+   ],
+   "tail": [
+    -0.4119,
+    -0.1294,
+    0.1828
+   ],
+   "deform": true
+  },
+  {
+   "name": "pinky_R",
+   "parent": "hand_R",
+   "head": [
+    -0.3975,
+    -0.1078,
+    0.2121
+   ],
+   "tail": [
+    -0.4073,
+    -0.1073,
+    0.1891
+   ],
+   "deform": true
+  },
+  {
+   "name": "leg_L",
+   "parent": "cog",
+   "head": [
+    0.112,
+    -0.025,
+    0.185
+   ],
+   "tail": [
+    0.118,
+    -0.035,
+    0.052
+   ],
+   "deform": true
+  },
+  {
+   "name": "foot_L",
+   "parent": "leg_L",
+   "head": [
+    0.118,
+    -0.035,
+    0.052
+   ],
+   "tail": [
+    0.121,
+    -0.11,
+    0.03
+   ],
+   "deform": true
+  },
+  {
+   "name": "leg_R",
+   "parent": "cog",
+   "head": [
+    -0.112,
+    -0.025,
+    0.185
+   ],
+   "tail": [
+    -0.118,
+    -0.035,
+    0.052
+   ],
+   "deform": true
+  },
+  {
+   "name": "foot_R",
+   "parent": "leg_R",
+   "head": [
+    -0.118,
+    -0.035,
+    0.052
+   ],
+   "tail": [
+    -0.121,
+    -0.11,
+    0.03
+   ],
+   "deform": true
+  },
+  {
+   "name": "juice",
+   "parent": "cog",
+   "head": [
+    0.0,
+    0.0,
+    0.38
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    0.43
+   ],
+   "deform": true
+  },
+  {
+   "name": "toy",
+   "parent": "root",
+   "head": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    0.06
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_gaze",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.9
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.95
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_lid_L",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.8
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.85
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_lid_R",
+   "parent": "root",
+   "head": [
+    0.7,
+    0,
+    0.8
+   ],
+   "tail": [
+    0.7,
+    0,
+    0.85
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_mouth",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.7
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.75
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_fx",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.6
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.65
+   ],
+   "deform": false
+  },
+  {
+   "name": "ctrl_glasses",
+   "parent": "root",
+   "head": [
+    0.6,
+    0,
+    0.5
+   ],
+   "tail": [
+    0.6,
+    0,
+    0.55
+   ],
+   "deform": false
+  }
+ ],
+ "sockets": [
+  {
+   "name": "socket_mouth",
+   "parent_bone": "crown",
+   "rest_position": [
+    0.0,
+    -0.3068,
+    0.366
+   ],
+   "rest_position_gltf": [
+    0.0,
+    0.366,
+    0.3068
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_hand_L",
+   "parent_bone": "hand_L",
+   "rest_position": [
+    0.3883,
+    -0.1188,
+    0.2358
+   ],
+   "rest_position_gltf": [
+    0.3883,
+    0.2358,
+    0.1188
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_hand_R",
+   "parent_bone": "hand_R",
+   "rest_position": [
+    -0.3883,
+    -0.1188,
+    0.2358
+   ],
+   "rest_position_gltf": [
+    -0.3883,
+    0.2358,
+    0.1188
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_grab",
+   "parent_bone": "stem_01",
+   "rest_position": [
+    0.004,
+    0.002,
+    0.748
+   ],
+   "rest_position_gltf": [
+    0.004,
+    0.748,
+    -0.002
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_cling_L",
+   "parent_bone": "cog",
+   "rest_position": [
+    0.3269,
+    0.0,
+    0.42
+   ],
+   "rest_position_gltf": [
+    0.3269,
+    0.42,
+    -0.0
+   ],
+   "contact_normal": [
+    1,
+    0,
+    0
+   ],
+   "contact_normal_gltf": [
+    1,
+    0,
+    0
+   ],
+   "orientation": "glTF: socket +Y points along the contact normal (Blender +Z before the Y-up conversion)"
+  },
+  {
+   "name": "socket_cling_R",
+   "parent_bone": "cog",
+   "rest_position": [
+    -0.3269,
+    0.0,
+    0.42
+   ],
+   "rest_position_gltf": [
+    -0.3269,
+    0.42,
+    -0.0
+   ],
+   "contact_normal": [
+    -1,
+    0,
+    0
+   ],
+   "contact_normal_gltf": [
+    -1,
+    0,
+    0
+   ],
+   "orientation": "glTF: socket +Y points along the contact normal (Blender +Z before the Y-up conversion)"
+  },
+  {
+   "name": "socket_cling_top",
+   "parent_bone": "stem_03",
+   "rest_position": [
+    0.047,
+    0.004,
+    0.792
+   ],
+   "rest_position_gltf": [
+    0.047,
+    0.792,
+    -0.004
+   ],
+   "contact_normal": [
+    0,
+    0,
+    1
+   ],
+   "contact_normal_gltf": [
+    0,
+    1,
+    0
+   ],
+   "orientation": "glTF: socket +Y points along the contact normal (Blender +Z before the Y-up conversion)"
+  },
+  {
+   "name": "socket_bubble",
+   "parent_bone": "crown",
+   "rest_position": [
+    0.0,
+    0.0,
+    0.8651
+   ],
+   "rest_position_gltf": [
+    0.0,
+    0.8651,
+    -0.0
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_chat",
+   "parent_bone": "cog",
+   "rest_position": [
+    0.0,
+    0.0,
+    0.96
+   ],
+   "rest_position_gltf": [
+    0.0,
+    0.96,
+    -0.0
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_glasses",
+   "parent_bone": "glasses",
+   "rest_position": [
+    0.0,
+    -0.3177,
+    0.5614
+   ],
+   "rest_position_gltf": [
+    0.0,
+    0.5614,
+    0.3177
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_leaf_tip",
+   "parent_bone": "leaf",
+   "rest_position": [
+    -0.152,
+    -0.044,
+    0.786
+   ],
+   "rest_position_gltf": [
+    -0.152,
+    0.786,
+    0.044
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  },
+  {
+   "name": "socket_toy",
+   "parent_bone": "toy",
+   "rest_position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_position_gltf": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "contact_normal": null,
+   "contact_normal_gltf": null,
+   "orientation": "aligned with the creature frame"
+  }
+ ],
+ "socket_roles": {
+  "socket_grab": "picked up by its stem, just over the melon (stem_01)",
+  "socket_cling_top": "the top of the stem's curl (stem_03): it hangs from the top edge by its stem, hooked over it (hang_top_loop holds the curl up there); the runtime raises it until this point is on the edge",
+  "socket_bubble": "over the stem: where sparkles, z's and the proud sparkle rise",
+  "socket_cling_L": "its left side against a wall",
+  "socket_cling_R": "its right side against a wall",
+  "socket_glasses": "the bridge of its sunglasses (the glasses bone): where a ting's star shines",
+  "socket_leaf_tip": "the leaf's tip (leaf): where a hair flick's sparkle is"
+ },
+ "footprint": {
+  "body_box": {
+   "width": 0.66,
+   "height": 0.72,
+   "z_min": 0.0,
+   "z_max": 0.72
+  },
+  "stem_box": {
+   "width": 0.22,
+   "height": 0.1,
+   "z_min": 0.7,
+   "z_max": 0.815,
+   "note": "the stem's curl over its left (screen right), the leaf over its right (screen left)"
+  },
+  "arms_band": {
+   "width": 0.8,
+   "z_min": 0.15,
+   "z_max": 0.46
+  },
+  "window": {
+   "width": 1.2,
+   "height": 1.5,
+   "note": "the jelly's: room for the arms, a glide's lean, a spin"
+  },
+  "ground_z": 0.0,
+  "roll_radius": 0.31
+ },
+ "palette": {
+  "slots": [
+   "rind",
+   "stripe",
+   "net",
+   "cheek",
+   "limb",
+   "stem",
+   "leaf",
+   "frame",
+   "iris"
+  ],
+  "slot_roles": {
+   "rind": "the melon's rind, the base of M_body, and the eyelids",
+   "stripe": "the stripes (mask R): a watermelon's dark bands, the others' faint sutures",
+   "net": "the netting (mask B): a cantaloupe's net; the rind's colour where there is none",
+   "cheek": "the blush (mask G, ctrl_fx.x) and the tongue",
+   "limb": "the arms, hands, legs and feet (M_feet); the soles a lighter tone",
+   "stem": "the stem (M_stem), the eyebrows (M_brow), the mouth's line (a darker tone)",
+   "leaf": "the leaf (M_leaf); its veins a darker tone",
+   "frame": "the sunglasses' frame (M_glasses_frame), glossy: a colour of its own per variant",
+   "iris": "both irises (seen when the glasses are lowered)"
+  },
+  "app_slots": {
+   "note": "the app's eight Palette slots on a melon (src/creature/palette.rs), and Variant::extra",
+   "body": "rind",
+   "freckle": "stripe",
+   "lining": "net",
+   "cheek": "cheek",
+   "feet": "limb",
+   "loop_": "stem",
+   "iris_left": "iris",
+   "iris_right": "iris",
+   "extra": [
+    "leaf",
+    "frame"
+   ]
+  },
+  "default": "honeydew",
+  "variants": {
+   "honeydew": {
+    "name": {
+     "en": "Honeydew",
+     "fr": "Melon miel"
+    },
+    "rind": "#CFE5A2",
+    "stripe": "#C4DD95",
+    "net": "#CFE5A2",
+    "cheek": "#EDC79C",
+    "limb": "#4F8A3A",
+    "stem": "#6B5B34",
+    "leaf": "#5FA046",
+    "frame": "#1E2233",
+    "iris": "#4E7A3A"
+   },
+   "watermelon": {
+    "name": {
+     "en": "Watermelon",
+     "fr": "Pastèque"
+    },
+    "rind": "#3E8A44",
+    "stripe": "#1C4F27",
+    "net": "#3E8A44",
+    "cheek": "#FF6F7D",
+    "limb": "#A8D46F",
+    "stem": "#6A5530",
+    "leaf": "#4E9C3B",
+    "frame": "#E5333F",
+    "iris": "#3B2A22"
+   },
+   "cantaloupe": {
+    "name": {
+     "en": "Cantaloupe",
+     "fr": "Cantaloup"
+    },
+    "rind": "#D9A86F",
+    "stripe": "#CDA46C",
+    "net": "#F4E4C4",
+    "cheek": "#FF9468",
+    "limb": "#5E9440",
+    "stem": "#7A6034",
+    "leaf": "#5D9A3F",
+    "frame": "#1E9C96",
+    "iris": "#6A4A2A"
+   },
+   "canary": {
+    "name": {
+     "en": "Canary",
+     "fr": "Melon jaune"
+    },
+    "rind": "#F6D13A",
+    "stripe": "#EEC531",
+    "net": "#F6D13A",
+    "cheek": "#FF9C7E",
+    "limb": "#4F9A3E",
+    "stem": "#6E5A2C",
+    "leaf": "#58A442",
+    "frame": "#5B3FA8",
+    "iris": "#3E6FA8"
+   }
+  },
+  "fixed": {
+   "pupil": "#1A1A20",
+   "sclera": "#FFFDF6",
+   "mouth_interior": "#6A2C34",
+   "shadow": "#1C2018",
+   "lens": "#221A3E",
+   "lens_sky": "#FF8A4C",
+   "speckle": "#FFFFFF",
+   "juice": "#FF8A3D",
+   "juice_label": "#FFF4E0",
+   "straw": "#FF5A6A",
+   "dust": "#E8DCCB"
+  },
+  "speckle_mix": 0.32,
+  "material_slots": {
+   "M_body": "rind",
+   "M_feet": "limb",
+   "M_eye_L": "iris",
+   "M_eye_R": "iris",
+   "M_brow": "stem",
+   "M_stem": "stem",
+   "M_leaf": "leaf",
+   "M_glasses_frame": "frame",
+   "M_glasses_lens": "fixed.lens",
+   "M_prop": "fixed.juice"
+  }
+ },
+ "materials": [
+  "M_body",
+  "M_feet",
+  "M_eye_L",
+  "M_eye_R",
+  "M_brow",
+  "M_stem",
+  "M_leaf",
+  "M_glasses_frame",
+  "M_glasses_lens",
+  "M_prop"
+ ],
+ "material_roles": {
+  "M_body": "the melon: a smooth waxy rind (a soft broad highlight, a little sheen), the masks' stripes, netting, speckles and blush, the face kept smooth (COLOR_0.a), the mouth decal on TEXCOORD_1",
+  "M_feet": "the arms, hands, legs and feet: a soft matte vine green (palette slot limb), the mask atlas (TEXCOORD_0) for the soles",
+  "M_eye_L": "a lens the shader draws the eye on, as the jelly's; behind the sunglasses, seen when they are lowered (and through them as ctrl_glasses.y)",
+  "M_eye_R": "same",
+  "M_brow": "the eyebrows: two little matte bars over the frame (palette slot stem)",
+  "M_stem": "the curly stem: matte, a little fibrous (palette slot stem)",
+  "M_leaf": "the leaf: thin, both faces, a little waxy; the veins from the mask atlas (R)",
+  "M_glasses_frame": "the frame: glossy plastic (palette slot frame), a crisp highlight along the brow bar",
+  "M_glasses_lens": "the lenses: mirror shades with a retro sunset in them, over a horizon a little under their middle the sky from gold through fixed.lens_sky, coral and pink up into the deep glass (fixed.lens), under it the sea with ripples of the sun; two crisp bars of light across each upper corner; ctrl_glasses.x brightens it (>= 1 a sweep across both lenses along TEXCOORD_1.x), ctrl_glasses.y lets the eyes show through; drawn after the eyes, never seen through when y is 0",
+  "M_prop": "the juice box (sip_juice): fixed.juice carton, fixed.juice_label band (COLOR_0.b), fixed.straw straw (COLOR_0.g), matte"
+ },
+ "objects": [
+  "melow_body",
+  "melow_eye_L",
+  "melow_eye_R",
+  "melow_brows",
+  "melow_stem",
+  "melow_leaf",
+  "melow_glasses_frame",
+  "melow_glasses_lens",
+  "melow_arms",
+  "melow_hands",
+  "melow_legs",
+  "melow_juice"
+ ],
+ "ctrl": {
+  "contract": "parameter = delta of the bone's glTF local translation from its bind translation, in glTF parent axes (root's glTF frame equals the creature frame: +X creature left, +Y up, +Z toward the viewer). Enum channels are keyed CONSTANT and rounded by the runtime. ctrl_gaze, ctrl_lid_*, ctrl_mouth and ctrl_fx keep the jelly's names and meanings (the eyes behind the glasses); ctrl_fx.y is the rind's sheen where the jelly lights its freckles; ctrl_glasses is Melow's own; there is no ctrl_film. The glasses, brows, stem and leaf are real bones the clips key (the glasses slide down and up, come off in a hand).",
+  "channels": {
+   "ctrl_gaze": {
+    "x": "gaze x -1..1 (+ = creature left / screen right)",
+    "y": "gaze y -1..1 (+ = up)",
+    "z": "wet look 0..1",
+    "scale_x": "pupil size multiplier (as the jelly's)"
+   },
+   "ctrl_lid_L": {
+    "x": "upper lid 0..1 (0 open)",
+    "y": "lower lid 0..1",
+    "z": "eye shape enum (0 open,1 happy,2 closed,3 dizzy,4 wide,5 sparkle)",
+    "rotation": "lid tilt about glTF local +Z, radians, + = counter-clockwise seen by the viewer"
+   },
+   "ctrl_lid_R": {
+    "x": "upper lid 0..1",
+    "y": "lower lid 0..1",
+    "z": "eye shape enum",
+    "rotation": "lid tilt, same convention"
+   },
+   "ctrl_mouth": {
+    "x": "shape enum (0 smile,1 o,2 wobbly,3 open smile,4 yawn,5 chew,6 flat,7 pout); Melow's smile (0) is a small relaxed one, a touch higher at its left corner (screen right); 7 is its lips round a straw (sip_juice); no 8",
+    "y": "openness 0..1",
+    "z": "width and curve -1..1 (as the jelly's, MOUTH_W is Melow's)"
+   },
+   "ctrl_fx": {
+    "x": "blush 0..1 (mask G, the cheeks)",
+    "y": "rind sheen 0..1 (the jelly's freckle channel): a cool glossy sheen over the rind, pleased with itself; values >= 1 are a sweep of light across the rind from its left to its right, fract = phase",
+    "z": "unused (0)"
+   },
+   "ctrl_glasses": {
+    "x": "lens glint 0..1: the sunset in the lenses brightens; values >= 1 are a 'ting' of light sweeping across both lenses from its left to its right, fract = phase",
+    "y": "see-through 0..1: 0 the lenses dark (the eyes hidden behind them), toward 1 the eyes show faintly through them (a surprise, a wink behind the shades)",
+    "z": "unused (0)"
+   }
+  },
+  "enum_channels": [
+   "ctrl_lid_L.z",
+   "ctrl_lid_R.z",
+   "ctrl_mouth.x"
+  ],
+  "rest": "all deltas 0: gaze centred, lids open, its small smile, no blush, no sheen, the lenses dark"
+ },
+ "glasses": {
+  "bone": "glasses",
+  "pivot": [
+   0.0,
+   0.03,
+   0.548
+  ],
+  "lowered": {
+   "rot_deg_world_x": 4.5,
+   "slide_centre": [
+    0.0,
+    0.15,
+    0.47
+   ],
+   "forward_m": 0.026,
+   "down_m": 0.0373,
+   "ease": "k = 1 - (1 - down)^1.6 for down in 0..1 (half way is 0.67 of the turn)",
+   "note": "glasses(down) turns the glasses k x rot about world X round slide_centre (a point inside the melon, so the frame follows the face down), slides them k x down_m straight down (a small turn and a slide: the wrapped frame stays a rigid piece, never tipping into a V) and k x forward_m toward the viewer, keyed on the glasses bone as that turn about its head and a loc: lowered all the way (1) the brow bar crosses the middle of the eyes, the eyes look over it; half way the tops of the eyes show"
+  },
+  "in_hand": "clips that take them off key the glasses bone frame by frame to follow a hand",
+  "lens_uv0": "0..1 over each lens: u toward screen right, v up (the sunset's horizon, the bars of light)",
+  "lens_uv1": "(x, z - 0.526) meters across both lenses at rest: a sweep of light runs along x"
+ },
+ "brows": {
+  "bones": [
+   "brow_L",
+   "brow_R"
+  ],
+  "raise_m": 0.012,
+  "note": "keyed by the clips: up (along the face) and a tilt about world Y (+ the inner end up, worried; - down, cool or cross); they sit over the frame, so Melow stays expressive with its glasses on"
+ },
+ "fingers": {
+  "bones": [
+   "thumb_L",
+   "index_L",
+   "middle_L",
+   "pinky_L",
+   "thumb_R",
+   "index_R",
+   "middle_R",
+   "pinky_R"
+  ],
+  "poses": {
+   "open": {
+    "thumb": {
+     "curl_deg": 0.0,
+     "spread_deg": 6.0
+    },
+    "index": {
+     "curl_deg": 0.0,
+     "spread_deg": 6.0
+    },
+    "middle": {
+     "curl_deg": 0.0,
+     "spread_deg": 0.0
+    },
+    "pinky": {
+     "curl_deg": 0.0,
+     "spread_deg": -8.0
+    }
+   },
+   "spread": {
+    "thumb": {
+     "curl_deg": -10.0,
+     "spread_deg": 16.0
+    },
+    "index": {
+     "curl_deg": -4.0,
+     "spread_deg": 14.0
+    },
+    "middle": {
+     "curl_deg": -4.0,
+     "spread_deg": 0.0
+    },
+    "pinky": {
+     "curl_deg": -4.0,
+     "spread_deg": -18.0
+    }
+   },
+   "relaxed": {
+    "thumb": {
+     "curl_deg": 18.0,
+     "spread_deg": 0.0
+    },
+    "index": {
+     "curl_deg": 24.0,
+     "spread_deg": 2.0
+    },
+    "middle": {
+     "curl_deg": 32.0,
+     "spread_deg": 0.0
+    },
+    "pinky": {
+     "curl_deg": 40.0,
+     "spread_deg": -2.0
+    }
+   },
+   "rest": {
+    "thumb": {
+     "curl_deg": 8.0,
+     "spread_deg": 2.0
+    },
+    "index": {
+     "curl_deg": 12.0,
+     "spread_deg": 4.0
+    },
+    "middle": {
+     "curl_deg": 14.0,
+     "spread_deg": 0.0
+    },
+    "pinky": {
+     "curl_deg": 16.0,
+     "spread_deg": -6.0
+    }
+   },
+   "fist": {
+    "thumb": {
+     "curl_deg": 62.0,
+     "spread_deg": 0.0
+    },
+    "index": {
+     "curl_deg": 108.0,
+     "spread_deg": 0.0
+    },
+    "middle": {
+     "curl_deg": 110.0,
+     "spread_deg": 0.0
+    },
+    "pinky": {
+     "curl_deg": 108.0,
+     "spread_deg": 0.0
+    }
+   },
+   "gun": {
+    "thumb": {
+     "curl_deg": -14.0,
+     "spread_deg": 10.0
+    },
+    "index": {
+     "curl_deg": 0.0,
+     "spread_deg": 0.0
+    },
+    "middle": {
+     "curl_deg": 108.0,
+     "spread_deg": 0.0
+    },
+    "pinky": {
+     "curl_deg": 108.0,
+     "spread_deg": 0.0
+    }
+   },
+   "shaka": {
+    "thumb": {
+     "curl_deg": -18.0,
+     "spread_deg": 24.0
+    },
+    "index": {
+     "curl_deg": 108.0,
+     "spread_deg": 0.0
+    },
+    "middle": {
+     "curl_deg": 110.0,
+     "spread_deg": 0.0
+    },
+    "pinky": {
+     "curl_deg": -6.0,
+     "spread_deg": -34.0
+    }
+   },
+   "point": {
+    "thumb": {
+     "curl_deg": 55.0,
+     "spread_deg": 0.0
+    },
+    "index": {
+     "curl_deg": 0.0,
+     "spread_deg": 0.0
+    },
+    "middle": {
+     "curl_deg": 108.0,
+     "spread_deg": 0.0
+    },
+    "pinky": {
+     "curl_deg": 108.0,
+     "spread_deg": 0.0
+    }
+   },
+   "snap_ready": {
+    "thumb": {
+     "curl_deg": 38.0,
+     "spread_deg": -6.0
+    },
+    "index": {
+     "curl_deg": 62.0,
+     "spread_deg": 0.0
+    },
+    "middle": {
+     "curl_deg": 44.0,
+     "spread_deg": 0.0
+    },
+    "pinky": {
+     "curl_deg": 92.0,
+     "spread_deg": 0.0
+    }
+   },
+   "snap": {
+    "thumb": {
+     "curl_deg": -6.0,
+     "spread_deg": 4.0
+    },
+    "index": {
+     "curl_deg": 66.0,
+     "spread_deg": 0.0
+    },
+    "middle": {
+     "curl_deg": 104.0,
+     "spread_deg": 0.0
+    },
+    "pinky": {
+     "curl_deg": 96.0,
+     "spread_deg": 0.0
+    }
+   },
+   "peace": {
+    "thumb": {
+     "curl_deg": 60.0,
+     "spread_deg": 0.0
+    },
+    "index": {
+     "curl_deg": 0.0,
+     "spread_deg": 14.0
+    },
+    "middle": {
+     "curl_deg": 0.0,
+     "spread_deg": -14.0
+    },
+    "pinky": {
+     "curl_deg": 108.0,
+     "spread_deg": 0.0
+    }
+   },
+   "hold": {
+    "thumb": {
+     "curl_deg": 40.0,
+     "spread_deg": 0.0
+    },
+    "index": {
+     "curl_deg": 58.0,
+     "spread_deg": 0.0
+    },
+    "middle": {
+     "curl_deg": 64.0,
+     "spread_deg": 0.0
+    },
+    "pinky": {
+     "curl_deg": 68.0,
+     "spread_deg": 0.0
+    }
+   },
+   "pinch": {
+    "thumb": {
+     "curl_deg": 34.0,
+     "spread_deg": -4.0
+    },
+    "index": {
+     "curl_deg": 48.0,
+     "spread_deg": -2.0
+    },
+    "middle": {
+     "curl_deg": 84.0,
+     "spread_deg": 0.0
+    },
+    "pinky": {
+     "curl_deg": 96.0,
+     "spread_deg": 0.0
+    }
+   },
+   "rock": {
+    "thumb": {
+     "curl_deg": 55.0,
+     "spread_deg": 0.0
+    },
+    "index": {
+     "curl_deg": 0.0,
+     "spread_deg": 10.0
+    },
+    "middle": {
+     "curl_deg": 108.0,
+     "spread_deg": 0.0
+    },
+    "pinky": {
+     "curl_deg": 0.0,
+     "spread_deg": -14.0
+    }
+   }
+  },
+  "note": "each finger curls about its hand's thumb axis into the palm and spreads about the back of the hand (the thumb across the palm); the clips key named poses: finger guns (gun), a shaka, a snap (snap_ready then snap), a point, a fist, open"
+ },
+ "stem": {
+  "bones": [
+   "stem_01",
+   "stem_02",
+   "stem_03"
+  ],
+  "leaf": "leaf",
+  "rest_points": [
+   [
+    0.0,
+    0.0,
+    0.706
+   ],
+   [
+    0.004,
+    0.002,
+    0.748
+   ],
+   [
+    0.02,
+    0.004,
+    0.784
+   ],
+   [
+    0.047,
+    0.004,
+    0.792
+   ],
+   [
+    0.064,
+    0.002,
+    0.771
+   ],
+   [
+    0.054,
+    0.0,
+    0.75
+   ]
+  ],
+  "secondary": {
+   "note": "the clips bake the stem's and the leaf's follow-through (each stem bone lags the one before, a spring of about 3.4 Hz, damping 0.30; the leaf flops after, 2.7 Hz, 0.28); a runtime sway over them should match",
+   "freq_hz": 3.4,
+   "damping": 0.3,
+   "leaf_freq_hz": 2.7,
+   "leaf_damping": 0.28
+  }
+ },
+ "masks": {
+  "file": "melow_masks.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "format": "RGBA 8-bit, non-colour, an atlas sampled with TEXCOORD_0 (melow_body with M_body; melow_arms, melow_hands, melow_legs with M_feet; melow_stem with M_stem, melow_leaf with M_leaf, melow_brows with M_brow), linear filtering",
+  "channels": {
+   "R": "the body: stripes, palette slot stripe: 16 dark wavy bands from the stem to the blossom end with ragged edges and a dark cap round each end (a watermelon's); on a variant whose stripe is close to its rind they are a faint mottling. The leaf's tile: its veins (a darker tone of the leaf)",
+   "G": "the body: cheeks, two soft ellipses 0.072 x 0.042 m at x = +-0.188, z = 0.420 (front), the blush, palette slot cheek, scaled by ctrl_fx.x",
+   "B": "the body: netting, palette slot net: a cantaloupe's raised net of small cells, faded over the face and in the dimples (the shader may lift it a little: a ridge); where net equals rind it is not seen. The feet's tile: the soles (a lighter tone of the limbs)",
+   "A": "the body: speckles, tiny pale flecks off the face: the rind mixed 0.32 toward fixed.speckle",
+   "base": "where R, B and A are 0: the rind (palette slot rind); the arms, hands, legs and feet the limb colour, the stem and the brows the stem colour, the leaf the leaf colour"
+  },
+  "tiles": {
+   "body": [
+    0.0,
+    0.0,
+    1.0,
+    0.5
+   ],
+   "leaf": [
+    0.0,
+    0.5,
+    0.25,
+    0.75
+   ],
+   "stem": [
+    0.25,
+    0.5,
+    0.5,
+    0.75
+   ],
+   "arm": [
+    0.5,
+    0.5,
+    0.75,
+    0.75
+   ],
+   "hand": [
+    0.75,
+    0.5,
+    1.0,
+    0.75
+   ],
+   "leg": [
+    0.0,
+    0.75,
+    0.25,
+    1.0
+   ],
+   "foot": [
+    0.25,
+    0.75,
+    0.5,
+    1.0
+   ],
+   "brow": [
+    0.5,
+    0.75,
+    0.75,
+    1.0
+   ],
+   "spare": [
+    0.75,
+    0.75,
+    1.0,
+    1.0
+   ]
+  },
+  "uv0": "an atlas (tiles in Blender UV, V 0 at the bottom row): the body in the lower half, U = ((theta - 90deg) mod 360)/360 with theta the angle round +Z from +X (the seam down its back), V = (latitude from the bottom pole)/180 / 2, from (0, 0, 0.42); the leaf (u across, v base to tip), stem, arms, hands, legs, feet and brows in their tiles (tubes: u round, v along; the round parts: u the angle, v the latitude)",
+  "uv1": "TEXCOORD_1 of melow_body = front planar projection in meters, origin at the mouth: (x, z - 0.366); of melow_glasses_lens = (x, z - 0.526) meters across both lenses at rest (a sweep of light runs along x)",
+  "color_0_body": {
+   "R": "AO (16 BVH rays, 0.15 m)",
+   "G": "convexity, 0.5 flat, 1 a ridge, 0 a crease (the ribs)",
+   "B": "height over the body, 0 at its bottom (z 0.120), 1 at its top (z 0.710)",
+   "A": "face: 1 over the face round the glasses, cheeks and mouth (the rind kept smooth there)"
+  },
+  "color_0_parts": "(AO, thickness, part id, along): part id 0.125 the arms, 0.25 the hands, 0.375 the legs and feet, 0.625 the stem, 0.75 the leaf, 0.875 the brows; along 0 at the stem's root to 1 at its tip, 0 at the leaf's base to 1 at its tip, the hands' finger (0 the palm, 0.25 thumb, 0.5 index, 0.75 middle, 1 pinky)",
+  "color_0_glasses": "the frame (1, 1, part, 1): part 0 the rims, 0.5 the bridge, 1 the hinges and the temples; the lenses (1, 1, 1, 1)",
+  "color_0_other": "eyes (1, thickness, 0, 1); the juice box (shade, straw, label, 1): G 1 on the straw, B 1 on the label band round the box"
+ },
+ "files": {
+  "glb": "melow.glb",
+  "masks": "melow_masks.png",
+  "meta": "melow.meta.json"
+ },
+ "walk": {
+  "clip": "walk_waddle",
+  "stride_m": 0.12,
+  "steps_per_loop": 2,
+  "speed_m_s": 0.3,
+  "note": "its stroll, nonchalant, its feet planted heel to toe; the runtime adds the yaw"
+ },
+ "gaits": {
+  "walk_waddle": {
+   "frames": 24,
+   "stride_m": 0.12,
+   "steps_per_loop": 2,
+   "speed_m_s": 0.3,
+   "note": "its stroll, nonchalant: each shoe planted heel to toe while the ground goes by at this speed (25 degrees toward the viewer from +X in the clip, the runtime's yaw); its 0.18 m/s stroll plays it at 0.6x"
+  },
+  "jog": {
+   "frames": 20,
+   "stride_m": 0.3333,
+   "steps_per_loop": 2,
+   "speed_m_s": 1.0,
+   "note": "in a hurry: an easy bounding jog, a float between steps, the feet planted while they push"
+  }
+ },
+ "roll": {
+  "clip": "roll_loop",
+  "radius_m": 0.31,
+  "note": "a melon rolls well: limbs tucked, the glasses held on with one hand"
+ },
+ "squash": {
+  "limits": [
+   0.88,
+   1.12
+  ],
+  "hole_counter_fraction": 0.0,
+  "eye_counter_fraction": 0.3,
+  "note": "a soft melon: a little squash into landings and stretch into a hop, slow and round"
+ },
+ "eye_units": "lens half-width, UV 0..1 -> -1..1",
+ "face": {
+  "eye_lens": {
+   "width": 0.078,
+   "height": 0.086,
+   "centers": [
+    [
+     0.094,
+     0.56
+    ],
+    [
+     -0.094,
+     0.56
+    ]
+   ],
+   "protrude": 0.005
+  },
+  "mouth": {
+   "center_z": 0.366,
+   "width": 0.064,
+   "socket": "socket_mouth",
+   "texcoord_1_origin": [
+    0.0,
+    0.366
+   ]
+  },
+  "cheeks": {
+   "x": 0.188,
+   "z": 0.42,
+   "width": 0.072,
+   "height": 0.042
+  },
+  "glasses": {
+   "lens_centres": [
+    [
+     0.108,
+     0.526
+    ],
+    [
+     -0.108,
+     0.526
+    ]
+   ],
+   "lens_width": 0.176,
+   "lens_height": 0.118,
+   "bridge": [
+    0.0,
+    -0.3177,
+    0.5614
+   ],
+   "note": "the eyes sit behind the lenses: hidden while the glasses are on"
+  },
+  "brows": {
+   "centres": [
+    [
+     0.104,
+     0.652
+    ],
+    [
+     -0.104,
+     0.652
+    ]
+   ],
+   "length": 0.072
+  },
+  "eye_shading": "as the jelly's (jelly.meta.json face.eye_shading), the lids in the rind colour"
+ },
+ "arms": {
+  "chains": [
+   [
+    "arm_L_01",
+    "arm_L_02",
+    "hand_L"
+   ],
+   [
+    "arm_R_01",
+    "arm_R_02",
+    "hand_R"
+   ]
+  ],
+  "body": {
+   "centre_gltf": [
+    0.0,
+    0.42,
+    -0.0
+   ],
+   "radii_gltf": [
+    0.33,
+    0.3,
+    0.312
+   ]
+  },
+  "note": "two-bone arms the engine blends as arms (the wrist round the shoulder, the elbow toward its pole, the hand the short way), the wrist kept out of the melon (docs/melow.md)"
+ },
+ "director_slots": {
+  "walk_start": "a walk begun from a standstill (slower than 0.3 m/s): its first steps, played out; it lands in walk_waddle's frame 0",
+  "jog": "in a hurry, in place of the roll (the behaviour's roll, a chase, faster than 0.62 m/s until under 0.52): gaits.jog",
+  "walk_stop": "a walk ending (it stops at its spot): from walk_waddle's frame 0, its feet together and the melon square to you, into the idle's stance",
+  "walk_stop_right": "as walk_stop, from walk_waddle's frame 12 (its right foot down): the engine stops from the foot last down, as far into the stop as the walk is past it",
+  "walk_turn": "a walk turning round (the facing flips): the pivot, square to you at the flip, into the walk",
+  "hands_behind_head": "an idle scene, among the fidgets",
+  "grabbed_chill": "GrabbedDangle's place: held, carried slowly (after the kick)",
+  "grabbed_spin_grab_glasses": "Panic (GrabbedPanicLoop's place): carried faster than 1.3 m/s or spun, until carried slowly for 0.8 s",
+  "land_cool": "LandHeavy: a landing at 6 m/s or more, the glasses slipping and pushed back up",
+  "fall_brace": "Brace: falling, the last 0.2 s before the floor (already played where the asset has it)",
+  "sleep_lounge": "SleepTurn: asleep 40 s, then every 35 to 80 s (starts and ends in sleep_loop's pose)",
+  "wake_up": "WakeUp: waking, from sleep_loop's pose, as made (already played where the asset has it)",
+  "watch_glance": "the MeetingSoon reaction, on the overlay (already played where the asset has it)",
+  "glasses_peek": "an antic: SlowBlink's other act (54 frames), at the pointer",
+  "finger_guns": "the pointer near and still while it rests: the play, in turn with the shaka",
+  "shaka": "an antic: Wave's other act (60 frames), at the pointer; and the play in turn with finger_guns",
+  "lazy_high_five": "the pointer resting over its hand within reach (0.3 to 0.7 m up, 0.2 to 0.6 m ahead): once, then 6 s before the next",
+  "snap_nod": "an antic: Sneeze's other act (66 frames)",
+  "slow_dance": "an antic: Hum's other act (120 frames); and once as music starts, before dance_loop",
+  "air_guitar": "an antic: Trip's other act (78 frames)",
+  "sip_juice": "an antic: Balance's other act (90 frames)",
+  "sunbathe": "an idle scene, among the fidgets (120 frames)",
+  "leaf_flick": "an antic: Hop's other act (36 frames); and after a petting",
+  "yawn_stretch_cool": "the Sleepy reaction, on the overlay (in place of sleepy_yawn), and Stretch's other act",
+  "moonwalk_lap": "an antic: PeekAround's other act (84 frames): a moonwalk back and a glide home",
+  "remark_cool": "the Remark reaction, on the overlay (in place of the procedural glance and nods)",
+  "shades_polish": "an idle scene, among the fidgets (152 frames): from its rest pose and back, the glasses off in its hand from frame 14 to 125",
+  "belly_bongos": "an idle scene, among the fidgets (120 frames): from its rest pose and back",
+  "doze_catch": "an idle scene, among the fidgets (150 frames): from its rest pose and back",
+  "air_coin_flip": "an idle scene, among the fidgets (126 frames): from its rest pose and back",
+  "nail_buff": "an idle scene, among the fidgets (114 frames): from its rest pose and back",
+  "cloud_gaze": "an idle scene, among the fidgets (165 frames): from its rest pose and back"
+ },
+ "events": {
+  "known": [
+   "impact",
+   "push_off",
+   "land",
+   "snap",
+   "launch",
+   "through_hoop",
+   "film_formed",
+   "branch",
+   "berry_grab",
+   "berry_toss",
+   "berry_in_mouth",
+   "swallow",
+   "film_flash",
+   "burp_bubble",
+   "hiccup",
+   "foam_drop",
+   "bubble_grow",
+   "proud_bubble_spawn",
+   "drip",
+   "knock",
+   "film_pop",
+   "jump",
+   "beat",
+   "wipe_start",
+   "shake",
+   "bat",
+   "through_hole",
+   "on_loop",
+   "drop",
+   "chase",
+   "sneeze",
+   "tada",
+   "dust_puff",
+   "sparkle",
+   "tap",
+   "snore"
+  ],
+  "new": {
+   "finger_snap": "a snap of its fingers (a sound; none yet): socket_hand_L or socket_hand_R, whichever is up",
+   "ting": "the light sweeps across its lenses (ctrl_glasses.x over 1): a little star at socket_glasses",
+   "glasses_push": "its finger pushes the glasses back up (a tiny click; none yet): socket_glasses",
+   "sip": "a sip from the juice box's straw (a sound; none yet): socket_mouth",
+   "strum": "an air guitar strum (a sound; none yet)",
+   "pew": "a finger gun fires (a tiny 'pew' puff at the index tip; none yet): socket_hand_L",
+   "high_five": "its hand meets the pointer (a little clap): socket_hand_L"
+  },
+  "film_events": "the jelly's film_* events keep their frames so the engine's timing holds; Melow has no film: film_flash is a ting of its lenses, film_pop a pop, film_formed nothing"
+ },
+ "clip_roles": {
+  "idle_breathe": "shared",
+  "idle_lookaround": "shared",
+  "walk_waddle": "shared",
+  "roll_loop": "shared",
+  "dizzy": "shared",
+  "sleep_enter": "shared",
+  "sleep_loop": "shared",
+  "sleepy_yawn": "shared",
+  "pet_loop": "shared",
+  "grabbed_kick": "shared",
+  "grabbed_dangle": "shared",
+  "fall_tumble": "shared",
+  "land_bounce": "shared",
+  "cling_wall_loop": "shared",
+  "wall_hop_down": "shared",
+  "hang_top_loop": "shared",
+  "hang_snap_drop": "shared",
+  "chase_hoop_jump": "shared",
+  "eat_berry": "shared",
+  "play_marble": "shared",
+  "suds_hiccup": "shared",
+  "think_loop": "shared",
+  "proud_bubble": "shared",
+  "sad_droop": "shared",
+  "nudge_knock": "shared",
+  "surprised_pop": "shared",
+  "dance_loop": "shared",
+  "quiet_call_loop": "shared",
+  "focus_loop": "shared",
+  "recolor_wash": "shared",
+  "idle_stretch": "shared",
+  "idle_wave": "shared",
+  "idle_sneeze": "shared",
+  "idle_peek": "shared",
+  "idle_hop": "shared",
+  "idle_hum": "shared",
+  "idle_trip": "shared",
+  "idle_balance": "shared",
+  "idle_slow_blink": "shared",
+  "idle_check_time": "shared",
+  "come_back_tada": "shared",
+  "hide_burrow": "shared",
+  "hide_dive": "shared",
+  "peek_loop": "shared",
+  "peek_side_loop": "shared",
+  "walk_start": "melow",
+  "jog": "melow",
+  "walk_stop": "melow",
+  "walk_stop_right": "melow",
+  "walk_turn": "melow",
+  "hands_behind_head": "melow",
+  "grabbed_chill": "melow",
+  "grabbed_spin_grab_glasses": "melow",
+  "land_cool": "melow",
+  "sleep_lounge": "melow",
+  "glasses_peek": "melow",
+  "leaf_flick": "melow",
+  "yawn_stretch_cool": "melow",
+  "sunbathe": "melow",
+  "fall_brace": "melow",
+  "wake_up": "melow",
+  "finger_guns": "melow",
+  "shaka": "melow",
+  "lazy_high_five": "melow",
+  "snap_nod": "melow",
+  "slow_dance": "melow",
+  "air_guitar": "melow",
+  "sip_juice": "melow",
+  "watch_glance": "melow",
+  "moonwalk_lap": "melow",
+  "remark_cool": "melow",
+  "ball_notice": "melow",
+  "ball_flick_up": "melow",
+  "ball_headers": "melow",
+  "ball_backhand": "melow",
+  "ball_foot_lounge": "melow",
+  "ball_done": "melow",
+  "juice_notice": "melow",
+  "juice_settle": "melow",
+  "juice_sip": "melow",
+  "juice_toast": "melow",
+  "juice_done": "melow",
+  "shades_polish": "melow",
+  "belly_bongos": "melow",
+  "doze_catch": "melow",
+  "air_coin_flip": "melow",
+  "nail_buff": "melow",
+  "cloud_gaze": "melow"
+ },
+ "build": {
+  "blender": "5.3.0",
+  "vertex_color_stats": {
+   "melow_body": {
+    "ao_min": 0.01775824144715432,
+    "ao_mean": 0.9605448217493616,
+    "convexity_min": 0.07583821378648281,
+    "convexity_max": 0.7589005412667611
+   },
+   "melow_arms": {
+    "ao_min": 0.08961760753057513,
+    "ao_mean": 0.8540459367476978
+   },
+   "melow_hands": {
+    "ao_min": 0.007796810880083327,
+    "ao_mean": 0.601287490235483
+   },
+   "melow_legs": {
+    "ao_min": 0.14305799880579195,
+    "ao_mean": 0.8983586902532017
+   },
+   "melow_stem": {
+    "ao_min": 0.041856049372452575,
+    "ao_mean": 0.9087400920777984
+   },
+   "melow_leaf": {
+    "ao_min": 0.08200537963097698,
+    "ao_mean": 0.9037812523251044
+   },
+   "melow_brows": {
+    "ao_min": 0.2555465639282678,
+    "ao_mean": 0.812582448700369
+   }
+  }
+ }
+}

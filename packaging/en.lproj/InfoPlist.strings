@@ -1,0 +1,6 @@
+/* What macOS shows when Wibble first asks Music for the tempo. */
+"NSAppleEventsUsageDescription" = "Wibble asks Music the tempo of the song playing, so it can dance in time. It only asks when \"Ask Music the tempo\" is on in its settings.";
+/* What macOS shows when Wibble first asks to see the calendar (Agenda). */
+"NSCalendarsFullAccessUsageDescription" = "Wibble shows your next event on a card, and looks up at you a few minutes before it starts. It only looks when Agenda is turned on in its settings, and nothing leaves your Mac.";
+/* What macOS shows when Wibble first asks to see the reminders. */
+"NSRemindersFullAccessUsageDescription" = "Wibble shows what is due on a card, and ticks a reminder off when you press Done. It only looks when Reminders is turned on in its settings, and nothing leaves your Mac.";

@@ -1,0 +1,250 @@
+{
+ "about": "Sprig's own play with its toys (docs/sprig.md, \"Its play\"), written by its build (tools/blender/sprig_clips_toys.py): each cue's at_m is where the clip has the toy then (the toy names, dandelion and watering_can, are the ToyLook names the integration adds)",
+ "toys": {
+  "dandelion": {
+   "notice": {
+    "name": "it follows the puff drifting in, a gasp, a hop of joy",
+    "clip": "puff_notice"
+   },
+   "approach": {
+    "stand_m": 0.26,
+    "face": "toward"
+   },
+   "acts": [
+    {
+     "name": "blown on, it floats off a little way",
+     "clip": "puff_blow",
+     "weight": 1.0,
+     "repeat": [
+      1,
+      1
+     ],
+     "needs": "free",
+     "cues": [
+      {
+       "frame": 24,
+       "release_m_s": [
+        0.35,
+        0.45
+       ],
+       "at_m": [
+        0.26,
+        0.056,
+        0.02
+       ]
+      }
+     ]
+    },
+    {
+     "name": "scooped up, tossed and caught on a leaf",
+     "clip": "puff_toss_catch",
+     "weight": 1.2,
+     "repeat": [
+      1,
+      1
+     ],
+     "needs": "free",
+     "cues": [
+      {
+       "frame": 14,
+       "hold": "socket_toy",
+       "at_m": [
+        0.2735,
+        0.1242,
+        0.0263
+       ]
+      }
+     ]
+    },
+    {
+     "name": "it tickles: sneezed off the leaf",
+     "clip": "puff_sneeze",
+     "weight": 1.0,
+     "repeat": [
+      1,
+      1
+     ],
+     "needs": "held",
+     "cues": [
+      {
+       "frame": 28,
+       "release_m_s": [
+        0.727,
+        0.616
+       ],
+       "at_m": [
+        0.1031,
+        0.6084,
+        0.2165
+       ]
+      }
+     ]
+    },
+    {
+     "name": "flicked up off the leaf, it floats down by its feet",
+     "clip": "puff_flick",
+     "weight": 1.0,
+     "repeat": [
+      1,
+      1
+     ],
+     "needs": "held",
+     "cues": [
+      {
+       "frame": 20,
+       "release_m_s": [
+        0.775,
+        0.816
+       ],
+       "at_m": [
+        0.0482,
+        0.745,
+        -0.0208
+       ]
+      }
+     ]
+    }
+   ],
+   "rounds": [
+    4,
+    4
+   ],
+   "finish": {
+    "name": "let go gently, watched floating down to land by its feet, a happy sigh",
+    "clip": "puff_done",
+    "cues": [
+     {
+      "frame": 12,
+      "release_m_s": [
+       0.582,
+       0.416
+      ],
+      "at_m": [
+       0.131,
+       0.6904,
+       0.0181
+      ]
+     }
+    ]
+   },
+   "give_up": {
+    "name": "where did it go? a look round",
+    "clip": "idle_lookaround"
+   }
+  },
+  "watering_can": {
+   "notice": {
+    "name": "a double take, the leaves straight up, an eager bounce",
+    "clip": "can_notice"
+   },
+   "approach": {
+    "stand_m": 0.33,
+    "face": "toward"
+   },
+   "acts": [
+    {
+     "name": "tipped over its leaves, then shaken off",
+     "clip": "can_water",
+     "weight": 1.0,
+     "repeat": [
+      1,
+      1
+     ],
+     "needs": "free",
+     "cues": [
+      {
+       "frame": 16,
+       "hold": "socket_toy",
+       "at_m": [
+        0.2904,
+        0.2502,
+        0.0665
+       ]
+      },
+      {
+       "frame": 84,
+       "eat": true,
+       "at_m": [
+        0.33,
+        -0.2,
+        -0.0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "poured into its soil: it drinks and grows a little",
+     "clip": "can_drink",
+     "weight": 1.0,
+     "repeat": [
+      1,
+      1
+     ],
+     "needs": "free",
+     "cues": [
+      {
+       "frame": 16,
+       "hold": "socket_toy",
+       "at_m": [
+        0.2879,
+        0.2515,
+        0.0758
+       ]
+      },
+      {
+       "frame": 80,
+       "eat": true,
+       "at_m": [
+        0.33,
+        -0.2,
+        -0.0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "a shower over its head, twirling",
+     "clip": "can_shower",
+     "weight": 0.8,
+     "repeat": [
+      1,
+      1
+     ],
+     "needs": "free",
+     "cues": [
+      {
+       "frame": 16,
+       "hold": "socket_toy",
+       "at_m": [
+        0.2879,
+        0.2515,
+        0.0758
+       ]
+      },
+      {
+       "frame": 82,
+       "eat": true,
+       "at_m": [
+        0.33,
+        -0.2,
+        -0.0
+       ]
+      }
+     ]
+    }
+   ],
+   "rounds": [
+    3,
+    3
+   ],
+   "finish": {
+    "name": "the last drops shaken off, a pat of its soil, a half bloom",
+    "clip": "can_done"
+   },
+   "give_up": {
+    "name": "it wilts a little",
+    "clip": "droop"
+   }
+  }
+ }
+}

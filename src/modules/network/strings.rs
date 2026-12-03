@@ -1,0 +1,98 @@
+//! The network module's texts.
+
+use crate::i18n::Strings;
+
+pub static STRINGS: Strings = Strings {
+    en: &[
+        ("network.title", "Network"),
+        ("network.on", "Keep an eye on the connection"),
+        ("network.on_about", "{name} connects nowhere to find out."),
+        ("network.react", "React when the connection drops"),
+        (
+            "network.react_about",
+            "When the network drops, and when it comes back.",
+        ),
+        ("network.online", "Online"),
+        ("network.offline", "Offline"),
+        ("network.watching", "Watching for it to come back"),
+        ("network.glance_figure", "offline"),
+        (
+            "network.glance_offline",
+            "Offline for now. I'm watching for it to come back.",
+        ),
+        ("network.remark_back", "And we're back online!"),
+        ("network.quiet", "All quiet"),
+        ("network.rates", "↓\u{a0}{down}\u{2002} ↑\u{a0}{up}"),
+        ("network.kb", "{n}\u{a0}KB/s"),
+        ("network.mb", "{n}\u{a0}MB/s"),
+        ("network.gb", "{n}\u{a0}GB/s"),
+        ("network.unit_kb", "KB/s"),
+        ("network.unit_mb", "MB/s"),
+        ("network.unit_gb", "GB/s"),
+        ("network.last_minute", "The last minute"),
+        ("network.spoken", "Down {down}, up {up}"),
+        ("network.more_down", "Down"),
+        ("network.more_lately", "Lately"),
+        ("network.more_minutes", "{m}\u{a0}min"),
+        ("network.more_offline", "Offline for"),
+        ("network.more_up", "Up"),
+        (
+            "network.unreadable",
+            "The network settings could not be read, so the defaults apply ({why}).",
+        ),
+        ("network.unsaved", "A change could not be saved ({why})."),
+        (
+            "network.card_about",
+            "Whether you are online, and how fast.",
+        ),
+    ],
+    fr: &[
+        ("network.title", "Réseau"),
+        ("network.on", "Garder un œil sur la connexion"),
+        (
+            "network.on_about",
+            "{name} ne se connecte nulle part pour le savoir.",
+        ),
+        ("network.react", "Réagir quand la connexion tombe"),
+        (
+            "network.react_about",
+            "Quand le réseau tombe, et quand il revient.",
+        ),
+        ("network.online", "En ligne"),
+        ("network.offline", "Hors ligne"),
+        ("network.watching", "On guette son retour"),
+        ("network.glance_figure", "coupé"),
+        (
+            "network.glance_offline",
+            "Hors ligne pour l’instant. Je guette son retour.",
+        ),
+        ("network.remark_back", "Et hop, de retour en ligne\u{a0}!"),
+        ("network.quiet", "Tout est calme"),
+        ("network.rates", "↓\u{a0}{down}\u{2002} ↑\u{a0}{up}"),
+        ("network.kb", "{n}\u{a0}Ko/s"),
+        ("network.mb", "{n}\u{a0}Mo/s"),
+        ("network.gb", "{n}\u{a0}Go/s"),
+        ("network.unit_kb", "Ko/s"),
+        ("network.unit_mb", "Mo/s"),
+        ("network.unit_gb", "Go/s"),
+        ("network.last_minute", "La dernière minute"),
+        ("network.spoken", "Reçoit {down}, envoie {up}"),
+        ("network.more_down", "Reçoit"),
+        ("network.more_lately", "Ces dernières minutes"),
+        ("network.more_minutes", "{m}\u{a0}min"),
+        ("network.more_offline", "Hors ligne depuis"),
+        ("network.more_up", "Envoie"),
+        (
+            "network.unreadable",
+            "Les réglages du réseau n’ont pas pu être lus\u{a0}: ceux par défaut s’appliquent ({why}).",
+        ),
+        (
+            "network.unsaved",
+            "Un changement n’a pas pu être enregistré ({why}).",
+        ),
+        (
+            "network.card_about",
+            "Si vous êtes en ligne, et à quel débit.",
+        ),
+    ],
+};
