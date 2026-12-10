@@ -1,6 +1,7 @@
 //! The app in front, read from `NSWorkspace` on the main thread, and
 //! whether it says it is a game: the category in its `Info.plist`, or a
-//! place in a Steam library. Never a window, never what it shows.
+//! place in a Steam library. Never what it shows (its windows' sizes are
+//! for `screen`).
 
 use std::cell::RefCell;
 
@@ -37,6 +38,12 @@ pub(crate) struct Front {
     /// What the app says of itself ([`Why::Says`], [`Why::Steam`]), or
     /// `None`: never [`Why::Marked`], which is the user's.
     pub(crate) declared: Option<Why>,
+    /// Its process, to find its windows and what keeps the display awake
+    /// for it.
+    pub(crate) pid: i32,
+    /// Where its bundle lies (`/Applications/Google Chrome.app`), if it has
+    /// one: its helpers lie inside.
+    pub(crate) place: Option<String>,
 }
 
 thread_local! {
@@ -89,12 +96,14 @@ fn describe(app: &NSRunningApplication) -> Option<Front> {
         .as_deref()
         .filter(|path| !guarded(path, &home))
         .and_then(category_of);
-    let path = bundle_path.or(executable);
+    let path = bundle_path.as_deref().or(executable.as_deref());
     Some(Front {
-        declared: declared(category.as_deref(), path.as_deref()),
+        declared: declared(category.as_deref(), path),
         bundled: bundle_id.is_some(),
         id,
         name,
+        pid: app.processIdentifier(),
+        place: bundle_path,
     })
 }
 

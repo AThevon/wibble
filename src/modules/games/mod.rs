@@ -1,17 +1,22 @@
 //! Sends the creature out of sight while a game is in front: an app that
 //! files itself under a game category, a game from a Steam library, or an
-//! app the user counts as one. This module holds, as the user chose, the
+//! app the user counts as one; and, unless the user said no, while a film
+//! plays in full screen. This module holds, as the user chose, the
 //! `Gone` stance (it leaves at the nearest edge and nothing of it stays on
 //! screen, the default), `Out` (it waits at the edge, peeking) or `Quiet`
 //! (it stays in sight, still and silent), and lets go a few seconds after
-//! another app came in front.
+//! another app came in front (a film: once it has stopped for a while).
 //! Never on full screen alone: many people work in full screen.
 //!
 //! The frontmost app is read from `NSWorkspace` every 2 seconds, in `poll`,
 //! as the apps module does: its bundle id, its name, and the category its
-//! `Info.plist` gives. No permission is asked.
+//! `Info.plist` gives. For films, the frames of its windows and the power
+//! assertions that keep the display awake (`screen`). No permission is
+//! asked.
 
+mod film;
 pub(crate) mod front;
+mod screen;
 mod strings;
 mod watch;
 
@@ -31,6 +36,7 @@ use crate::module::{
     Band, Bubble, Control, ControlKey, Drawings, Host, Input, Module, Part, PickStyle, Section,
     Stance, Value,
 };
+use film::{Films, Sight};
 use front::{Front, Why};
 use watch::Watch;
 
@@ -40,6 +46,8 @@ const EVERY: Duration = Duration::from_secs(2);
 const ON: ControlKey = ControlKey::new("on");
 /// "Out of sight meanwhile".
 const MEANWHILE: ControlKey = ControlKey::new("meanwhile");
+/// "Also during a full-screen film".
+const FILMS: ControlKey = ControlKey::new("films");
 /// "Not a game: ignore <app>" (or "Not a game after all", for one the
 /// user counted).
 const IGNORE: ControlKey = ControlKey::new("ignore");
@@ -55,6 +63,8 @@ pub(crate) struct GamesPrefs {
     pub(crate) on: bool,
     /// What it does while you play.
     pub(crate) meanwhile: Meanwhile,
+    /// A film playing in full screen counts too.
+    pub(crate) films: bool,
     /// Apps that say they are games and are not, for the user (bundle
     /// ids, or executable names).
     pub(crate) ignored: Vec<String>,
@@ -67,6 +77,7 @@ impl Default for GamesPrefs {
         Self {
             on: true,
             meanwhile: Meanwhile::default(),
+            films: true,
             ignored: Vec::new(),
             marked: Vec::new(),
         }
@@ -110,17 +121,23 @@ impl Meanwhile {
 
 /// Reads the app in front.
 type Reader = Box<dyn FnMut() -> Option<Front>>;
+/// Reads what the screen shows of the app in front.
+type Seer = Box<dyn FnMut(&Front) -> Sight>;
 /// The Mac's clock, seconds since the epoch.
 type Clock = Box<dyn Fn() -> u64>;
 
 pub struct Games {
     prefs: GamesPrefs,
     front: Reader,
+    screen: Seer,
     clock: Clock,
     every: Duration,
     /// When the app in front is read next; `None` before the first poll.
     next_at: Option<Instant>,
     watch: Watch,
+    films: Films,
+    /// The app that played the last film, for the Settings page.
+    film_app: Option<String>,
     /// The last app in front that counts (neither Wibble nor a part of the
     /// system): the one the Settings page offers to count or to ignore,
     /// since Wibble itself is in front while it is read.
@@ -142,21 +159,38 @@ impl Games {
                 None
             }
         });
-        Self::with(front, Box::new(sensing::now_secs), EVERY)
+        let screen: Seer = Box::new(|front| {
+            if sensing::may_watch() {
+                screen::read(front)
+            } else {
+                Sight::default()
+            }
+        });
+        Self::with(front, Box::new(sensing::now_secs), EVERY).seeing(screen)
     }
 
+    /// Sees no full screen until [`Games::seeing`] says how.
     fn with(front: Reader, clock: Clock, every: Duration) -> Self {
         Self {
             prefs: GamesPrefs::default(),
             front,
+            screen: Box::new(|_| Sight::default()),
             clock,
             every,
             next_at: None,
             watch: Watch::default(),
+            films: Films::default(),
+            film_app: None,
             last: None,
             names: BTreeMap::new(),
             offered: RefCell::new(None),
         }
+    }
+
+    /// Reads what the screen shows of the app in front with `screen`.
+    fn seeing(mut self, screen: Seer) -> Self {
+        self.screen = screen;
+        self
     }
 
     /// Why `front` counts as a game, or `None`: what the user said first,
@@ -182,20 +216,31 @@ impl Games {
             self.names.insert(front.id.clone(), front.name.clone());
         }
         let game = self.why(&front).is_some();
+        // A game needs no film; the screen is read only in full screen
+        // for a film, and not at all when films do not count.
+        let film = !game && self.prefs.films && {
+            let sight = (self.screen)(&front);
+            self.films.film(&front.id, sight)
+        };
+        if film {
+            let name = self.shown_name(&front, host.tr()).to_string();
+            if self.film_app.as_deref() != Some(name.as_str()) {
+                self.film_app = Some(name);
+                host.changed(Part::Settings);
+            }
+        }
         if self.last.as_ref() != Some(&front) {
             self.last = Some(front);
             host.changed(Part::Settings);
         }
-        match self.watch.read(game, (self.clock)()) {
-            Some(true) => {
-                host.stance(Some(self.stance()));
-                host.changed(Part::Settings);
-            }
-            Some(false) => {
-                host.stance(None);
-                host.changed(Part::Settings);
-            }
+        let was = (self.watch.playing(), self.watch.watching());
+        match self.watch.read(game, film, (self.clock)()) {
+            Some(true) => host.stance(Some(self.stance())),
+            Some(false) => host.stance(None),
             None => {}
+        }
+        if (self.watch.playing(), self.watch.watching()) != was {
+            host.changed(Part::Settings);
         }
     }
 
@@ -212,10 +257,18 @@ impl Games {
         self.prefs.meanwhile.stance()
     }
 
-    /// The game under way ends now (the user said the app in front is
-    /// not one).
+    /// The game and the film under way end now (the module is turned
+    /// off).
     fn stop(&mut self, host: &mut dyn Host) {
         if self.watch.stop().is_some() {
+            host.stance(None);
+        }
+    }
+
+    /// The game under way ends now (the user said the app in front is
+    /// not one).
+    fn stop_game(&mut self, host: &mut dyn Host) {
+        if self.watch.stop_game().is_some() {
             host.stance(None);
         }
     }
@@ -351,8 +404,8 @@ impl Module for Games {
                     return;
                 };
                 self.prefs.meanwhile = meanwhile;
-                // A game under way follows at once.
-                if self.watch.playing() {
+                // A game or a film under way follows at once.
+                if self.watch.aside() {
                     host.stance(Some(self.stance()));
                 }
             }
@@ -368,7 +421,13 @@ impl Module for Games {
                     self.prefs.ignored.push(id.clone());
                 }
                 if self.last.as_ref().is_some_and(|front| front.id == id) {
-                    self.stop(host);
+                    self.stop_game(host);
+                }
+            }
+            (FILMS, Value::Set(on)) => {
+                self.prefs.films = on;
+                if !on && self.watch.stop_film().is_some() {
+                    host.stance(None);
                 }
             }
             (MARK, Value::Press) => {
@@ -419,6 +478,24 @@ impl Module for Games {
                 about: None,
                 style: PickStyle::Row(Drawings::None),
             });
+            section.controls.push(Control::Switch {
+                key: FILMS,
+                title: tr.get("games.films").to_string(),
+                on: self.prefs.films,
+                about: Some(tr.get("games.films_about").to_string()),
+            });
+            if self.watch.watching()
+                && let Some(at) = self.watch.film_since().and_then(daytime::of)
+            {
+                let time = format!("{:02}:{:02}", at.hour, at.minute);
+                let app = self
+                    .film_app
+                    .as_deref()
+                    .unwrap_or_else(|| tr.get("games.an_app"));
+                section.controls.push(Control::Say(
+                    tr.with("games.film_since", &[("time", &time), ("app", app)]),
+                ));
+            }
             offered = self.last_controls(tr, &mut section.controls);
             if !self.prefs.marked.is_empty() {
                 let apps = self.names_of(&self.prefs.marked);

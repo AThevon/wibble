@@ -1,33 +1,40 @@
-# Every push and pull request: format, lints, tests, the app bundle with
-# Sparkle and a release dry run, on Apple Silicon with the toolchain of
-# rust-toolchain.toml. Nothing here needs a secret; the real release is
-# release.yml, run by hand.
+# Format, lints and the README's links, on Linux: every pull request
+# (drafts included) and every push to the main branch. Cheap enough to run
+# on everything, so no path is skipped: a change to the README alone is
+# what its links test is for.
+#
+# The crate only builds for macOS (objc2 refuses any other platform), so
+# clippy checks it for aarch64-apple-darwin without linking: the same lints
+# a Mac gives, at a tenth of the price of a macOS minute. The tests, the app
+# bundle and the release dry run need a Mac: mac.yml.
 name: CI
 
 on:
   push:
+    # nid here, main in the public snapshot. Other branches go through
+    # their pull request.
+    branches: [nid, main]
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   check:
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          # The whole history: the bundle's build number counts the commits.
-          fetch-depth: 0
       - name: Toolchain from rust-toolchain.toml
         run: rustup toolchain install
       - uses: Swatinem/rust-cache@v2
       - name: Format
         run: cargo fmt --check
-      - name: Lints
-        run: cargo clippy --all-targets -- -D warnings
-      - name: Tests
-        run: cargo test
-      - name: Sparkle
-        run: scripts/sparkle.sh
-      - name: Bundle, with Sparkle embedded, signed ad hoc
-        run: scripts/bundle.sh
-      - name: Release dry run (no account needed)
-        run: WIBBLE_SIGN_IDENTITY=- scripts/release.sh --dry-run
+      - name: Lints, for the Mac target (checked, not linked)
+        run: cargo clippy --all-targets --target aarch64-apple-darwin -- -D warnings
+      # The one test that does not need the crate: built on its own.
+      - name: The README's links
+        run: |
+          CARGO_MANIFEST_DIR="$PWD" rustc --edition 2024 --test tests/readme_links.rs -o "$RUNNER_TEMP/readme_links"
+          "$RUNNER_TEMP/readme_links"

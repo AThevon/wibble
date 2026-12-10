@@ -205,8 +205,13 @@ Done once per Mac (steps 2, 4 and 5) or once ever (the others).
 
 6. **The tap:** copy `dist/wibble.rb` to `Casks/wibble.rb` in
    `AThevon/homebrew-tap`, commit and push. Check it with
-   `brew audit --cask athevon/tap/wibble` and
-   `brew install --cask athevon/tap/wibble`. The cask says
+   `brew install --cask athevon/tap/wibble`, then
+   `brew audit --cask --online --strict athevon/tap/wibble` (it checks
+   the livecheck version and the signature). Install first: since
+   Homebrew 7, `brew audit`, `info` and `livecheck` refuse a cask from a
+   tap nobody trusted, and installing it by its full name trusts it.
+   The signature check needs Gatekeeper on "App Store & Known
+   Developers", as on any Mac. The cask says
    `auto_updates true`: once installed, Sparkle updates the app and
    `brew upgrade` leaves it alone.
 
@@ -238,8 +243,9 @@ and variables > Actions), and fails at once without them:
 
 The workflow downloads the published feed first
 (`https://wibble.pet/appcast.xml`), so the earlier versions stay in it.
-The CI (`ci.yml`) never needs a secret: it builds the bundle with Sparkle
-and runs `scripts/release.sh --dry-run`.
+The CI (`ci.yml` on Linux, `mac.yml` on a Mac) never needs a secret:
+`mac.yml` builds the bundle with Sparkle and runs
+`scripts/release.sh --dry-run`.
 
 ## Variables
 
@@ -277,7 +283,8 @@ has an `on` switch to turn off.
   `scripts/icon.sh <png>` swaps it (`docs/development.md`).
 - The cask (`packaging/homebrew/wibble.rb`) downloads the image from
   `https://wibble.pet/dl/`, and its `livecheck` reads the site's feed
-  (`strategy :sparkle`), as the app does: if the releases are ever hosted
+  (`strategy :sparkle`, on the short version: the feed's version is
+  the build number), as the app does: if the releases are ever hosted
   elsewhere, change its `url`, its `homepage`, its `livecheck`, the
   prefix and link in `scripts/release.sh` and `SUFeedURL` together.
   Homebrew fetches `/dl/<file>` directly, so its installs are not counted

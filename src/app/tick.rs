@@ -499,12 +499,12 @@ impl Core {
         // a point its window cannot.
         let fine = moving && (!sparing || self.free_for < cadence::SETTLE);
         if vanished {
-            // Ordered out: no peek at the edge, no click caught, no frame
-            // drawn; shown afresh as it comes back.
-            if windows.body.is_shown() {
-                windows.body.set_touchable(false);
-                windows.body.hide();
-            }
+            // Clear: no peek at the edge, no click caught, no frame drawn;
+            // unveiled afresh as it comes back. Its window stays ordered
+            // in: one ordered out and in again stays on the space it came
+            // back on, and no longer follows the user to the others.
+            windows.body.set_touchable(false);
+            windows.body.set_opacity(0.0);
         } else {
             windows.body.place(fitted, origin, fine);
             windows.body.set_opacity(self.creature.opacity());

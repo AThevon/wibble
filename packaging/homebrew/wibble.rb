@@ -18,13 +18,13 @@ cask "wibble" do
 
   livecheck do
     url "https://wibble.pet/appcast.xml"
-    strategy :sparkle
+    strategy :sparkle, &:short_version
   end
 
   # Sparkle updates the app in place; Homebrew leaves it to it.
   auto_updates true
   depends_on arch: :arm64
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Wibble.app"
 

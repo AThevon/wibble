@@ -17,7 +17,16 @@ pub static STRINGS: Strings = Strings {
             "games.meanwhile_vanish",
             "Out of sight, nothing left on screen",
         ),
+        ("games.films", "Also during a full-screen film"),
+        (
+            "games.films_about",
+            "A video playing in full screen, in a player or a browser.",
+        ),
         ("games.since", "A game since {time}: {app}."),
+        (
+            "games.film_since",
+            "A film in full screen since {time}: {app}.",
+        ),
         ("games.says", "{app} says it is a game."),
         (
             "games.steam",
@@ -48,7 +57,16 @@ pub static STRINGS: Strings = Strings {
         ("games.meanwhile_edge", "En attente au bord"),
         ("games.meanwhile_stay", "En vue, silencieux"),
         ("games.meanwhile_vanish", "Hors de vue, rien à l’écran"),
+        ("games.films", "Aussi pendant un film en plein écran"),
+        (
+            "games.films_about",
+            "Une vidéo qui joue en plein écran, dans un lecteur ou un navigateur.",
+        ),
         ("games.since", "Un jeu depuis {time}\u{a0}: {app}."),
+        (
+            "games.film_since",
+            "Un film en plein écran depuis {time}\u{a0}: {app}.",
+        ),
         ("games.says", "{app} se dit jeu."),
         (
             "games.steam",

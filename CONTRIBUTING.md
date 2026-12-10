@@ -39,7 +39,8 @@ cargo clippy --all-targets -- -D warnings
 cargo test
 ```
 
-The CI runs the same three, then builds the app.
+The CI checks the format and the lints on Linux, for the Mac target, on
+every pull request, then a Mac runs the tests and builds the app.
 
 ## The rules of the code
 

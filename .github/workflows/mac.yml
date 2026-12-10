@@ -1,0 +1,56 @@
+# What needs a Mac: the tests, the app bundle with Sparkle and a release dry
+# run, on Apple Silicon with the toolchain of rust-toolchain.toml. Nothing
+# here needs a secret; the real release is release.yml, run by hand.
+#
+# A macOS minute costs ten Linux ones and the private repository pays for
+# them, while every change there is already tested on a Mac before its pull
+# request. So in the private repository this runs only by hand (Actions >
+# Mac > Run workflow); in the public one, where minutes are free, on every
+# push and pull request. A change that only touches documentation skips it;
+# ci.yml still checks the README.
+name: Mac
+
+on:
+  pull_request:
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE*"
+      - ".github/ISSUE_TEMPLATE/**"
+  push:
+    # The public snapshot's branch; the job below skips it in a private
+    # repository.
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE*"
+      - ".github/ISSUE_TEMPLATE/**"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: >-
+      !github.event.repository.private ||
+      github.event_name == 'workflow_dispatch'
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The whole history: the bundle's build number counts the commits.
+          fetch-depth: 0
+      - name: Toolchain from rust-toolchain.toml
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - name: Tests
+        run: cargo test
+      - name: Sparkle
+        run: scripts/sparkle.sh
+      - name: Bundle, with Sparkle embedded, signed ad hoc
+        run: scripts/bundle.sh
+      - name: Release dry run (no account needed)
+        run: WIBBLE_SIGN_IDENTITY=- scripts/release.sh --dry-run

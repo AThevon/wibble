@@ -264,9 +264,9 @@ hiding. Called back during
 the call, it stays; hidden by hand before it, it is not brought back by
 its end. "Out of sight meanwhile" off (Settings › Wibble › Reactions and
 calm › Calls), it stays in sight in its quiet mode instead. **While a
-game is in front** it does the same (the games module's `Gone` stance,
-docs/modules/games.md), and comes back a few seconds after you leave
-the game; meanwhile nothing of it stays on screen, not even its peek
+game is in front, or a film plays in full screen,** it does the same
+(the games module's `Gone` stance, docs/modules/games.md), and comes
+back a few seconds after you leave the game or stop the film; meanwhile nothing of it stays on screen, not even its peek
 (nothing drawn, no click caught), unless told to wait at the edge.
 
 While it hides its window is cut at the edge (never over the Dock, never
@@ -571,7 +571,7 @@ Reactions are short performances played over what it is doing
 | Expecting (a hold), Catch, CatchMany, Gave | each kind's own (docs/animations.md, "Carrying"); the jelly: a film kept taut on its window, `idle_hop`, `come_back_tada`, `idle_wave` | the app, as something is dragged over it, dropped on it, taken back from it (`app::carry`) |
 | Done | `proud_bubble`: blows one perfect bubble | offered to modules, unused yet |
 | Dance (mode) | `dance_loop`, time-warped to the tempo, whenever it rests ("Dance") | the music module, while music plays |
-| Quiet (mode) | `quiet_call_loop`: sits, a nub over its mouth | the calls module, during a call; the games module, during a game |
+| Quiet (mode) | `quiet_call_loop`: sits, a nub over its mouth | the calls module, during a call; the games module, during a game or a full-screen film |
 | Focus (mode) | `focus_loop`: half lids, 6 s breaths, antenna still | the focus module, while a Focus is on |
 
 The queue's rules: the same reaction pushed again while it waits or plays
