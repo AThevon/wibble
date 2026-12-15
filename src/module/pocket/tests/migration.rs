@@ -194,7 +194,7 @@ fn a_pocket_from_before_profiles_keeps_its_cards_and_its_place_for_what_matters_
 
 #[test]
 fn a_pocket_that_did_not_fill_keeps_its_cards_and_the_cell_after_them() {
-    // The atlas's "sans-remplir": two cards in a 3 x 3 grid, the place
+    // The atlas's "no-filling": two cards in a 3 x 3 grid, the place
     // for what matters now right after them.
     let saved = json!({"grid": "3x3", "fill": false,
         "slots": [{"card": "note/note"}, {"card": "timer/timer"}]});
