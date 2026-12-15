@@ -15,7 +15,7 @@
 //! writes them in sRGB to `<folder>/` (target/pocket-edit-snapshots by
 //! default): every state with `all` (or in the jelly's habitat), else the
 //! calm pocket, a free cell's picker, a card's bubble, a card dragged and
-//! a grip; only the states whose name begins with `<start>` ("ajout" for
+//! a grip; only the states whose name begins with `<start>` ("add" for
 //! the picker) when given.
 //!
 //! It runs as a safe boot: no watcher starts and nothing asks macOS for a
@@ -203,44 +203,44 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
     let talk = conversation(french, false, false);
     let mut out = vec![
         Shot::new(
-            "entree-t0",
+            "entry-t0",
             fix(work()),
             cards.clone(),
             EditPose::Shiver(0.0),
         ),
         Shot::new(
-            "entree-t01",
+            "entry-t01",
             fix(work()),
             cards.clone(),
             EditPose::Shiver(0.08),
         ),
         Shot::new(
-            "entree-t02",
+            "entry-t02",
             fix(work()),
             cards.clone(),
             EditPose::Shiver(0.16),
         ),
         Shot::new(
-            "entree-t04",
+            "entry-t04",
             fix(work()),
             cards.clone(),
             EditPose::Shiver(0.4),
         ),
         Shot {
             every_kind: true,
-            ..Shot::new("calme", fix(work()), cards.clone(), EditPose::Calm)
+            ..Shot::new("calm", fix(work()), cards.clone(), EditPose::Calm)
         },
         Shot {
             every_kind: true,
             ..Shot::new(
-                "selection-bulle",
+                "selection-bubble",
                 fix(work()),
                 cards.clone(),
                 EditPose::Bubble(0),
             )
         },
         Shot::new(
-            "bulle-choix",
+            "bubble-choice",
             fix(work()),
             cards.clone(),
             EditPose::Bubble(3),
@@ -248,7 +248,7 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
         Shot {
             every_kind: true,
             ..Shot::new(
-                "ajout-case",
+                "add-cell",
                 fix(work()),
                 cards.clone(),
                 EditPose::Picker(Target::Cell(At::new(2, 1))),
@@ -257,7 +257,7 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
         Shot {
             search: Some("bat"),
             ..Shot::new(
-                "ajout-recherche",
+                "add-search",
                 fix(work()),
                 cards.clone(),
                 EditPose::Picker(Target::Cell(At::new(2, 1))),
@@ -268,7 +268,7 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
         Shot {
             sheet: Some(SheetAt::Opening(0.04)),
             ..Shot::new(
-                "ajout-ouverture-004",
+                "add-opening-004",
                 fix(work()),
                 cards.clone(),
                 EditPose::Picker(Target::Cell(At::new(2, 1))),
@@ -277,7 +277,7 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
         Shot {
             sheet: Some(SheetAt::Opening(0.1)),
             ..Shot::new(
-                "ajout-ouverture-010",
+                "add-opening-010",
                 fix(work()),
                 cards.clone(),
                 EditPose::Picker(Target::Cell(At::new(2, 1))),
@@ -286,7 +286,7 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
         Shot {
             sheet: Some(SheetAt::Opening(0.2)),
             ..Shot::new(
-                "ajout-ouverture-020",
+                "add-opening-020",
                 fix(work()),
                 cards.clone(),
                 EditPose::Picker(Target::Cell(At::new(2, 1))),
@@ -295,7 +295,7 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
         Shot {
             sheet: Some(SheetAt::Closing(0.08)),
             ..Shot::new(
-                "ajout-fermeture-008",
+                "add-closing-008",
                 fix(work()),
                 cards.clone(),
                 EditPose::Picker(Target::Cell(At::new(2, 1))),
@@ -304,7 +304,7 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
         Shot {
             sheet: Some(SheetAt::Closing(0.18)),
             ..Shot::new(
-                "ajout-fermeture-018",
+                "add-closing-018",
                 fix(work()),
                 cards.clone(),
                 EditPose::Picker(Target::Cell(At::new(2, 1))),
@@ -315,7 +315,7 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
             reduced: true,
             sheet: Some(SheetAt::Opening(0.03)),
             ..Shot::new(
-                "ajout-reduce-motion-voile",
+                "add-reduce-motion-veil",
                 fix(work()),
                 cards.clone(),
                 EditPose::Picker(Target::Cell(At::new(2, 1))),
@@ -325,7 +325,7 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
             reduced: true,
             sheet: Some(SheetAt::Opening(0.09)),
             ..Shot::new(
-                "ajout-reduce-motion-feuille",
+                "add-reduce-motion-sheet",
                 fix(work()),
                 cards.clone(),
                 EditPose::Picker(Target::Cell(At::new(2, 1))),
@@ -334,47 +334,47 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
         Shot {
             screen: SMALL_SCREEN,
             ..Shot::new(
-                "ajout-petit-ecran",
+                "add-small-screen",
                 fix(work()),
                 cards.clone(),
                 EditPose::Picker(Target::Cell(At::new(2, 1))),
             )
         },
         Shot::new(
-            "ajout-couronne",
+            "add-crown",
             fix(work()),
             cards.clone(),
             EditPose::Picker(Target::Right(0)),
         ),
         Shot::new(
-            "ajout-couronne-haut",
+            "add-crown-top",
             fix(work()),
             cards.clone(),
             EditPose::Picker(Target::Top(1)),
         ),
-        Shot::new("grille", fix(work()), cards.clone(), EditPose::Grid),
+        Shot::new("grid", fix(work()), cards.clone(), EditPose::Grid),
         Shot::new(
-            "vide",
+            "empty",
             placed(Grid::any(2, 2), GridMode::Free, &[]),
             cards.clone(),
             EditPose::Calm,
         ),
-        Shot::new("cerveau-eteint", with_chat(), cards.clone(), EditPose::Calm),
+        Shot::new("brain-off", with_chat(), cards.clone(), EditPose::Calm),
         Shot {
             chat: Some(talk.clone()),
-            ..Shot::new("chat-tuile", with_chat(), cards.clone(), EditPose::Calm)
+            ..Shot::new("chat-tile", with_chat(), cards.clone(), EditPose::Calm)
         },
         // The Ask field among the tiles: under the cards (its default),
         // over them, its bubble, without the brain, taken out (the picker
         // offers it back).
         Shot {
             chat: Some(talk.clone()),
-            ..Shot::new("champ-bas", fix(work()), cards.clone(), EditPose::Calm)
+            ..Shot::new("field-bottom", fix(work()), cards.clone(), EditPose::Calm)
         },
         Shot {
             chat: Some(talk.clone()),
             ..Shot::new(
-                "champ-haut",
+                "field-top",
                 asked(fix(work()), pocket::AskAt::Top, true),
                 cards.clone(),
                 EditPose::Calm,
@@ -383,7 +383,7 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
         Shot {
             chat: Some(talk.clone()),
             ..Shot::new(
-                "champ-bulle",
+                "field-bubble",
                 fix(work()),
                 cards.clone(),
                 EditPose::Bubble(wibble::ui::pocket::edit::FIELD),
@@ -393,7 +393,7 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
         Shot {
             chat: Some(talk.clone()),
             ..Shot::new(
-                "taille-depuis-ligne",
+                "size-from-row",
                 fix(work()),
                 cards.clone(),
                 EditPose::BubblePage(
@@ -405,20 +405,20 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
         Shot {
             chat: Some(talk.clone()),
             ..Shot::new(
-                "taille-depuis-tuile",
+                "size-from-tile",
                 with_chat(),
                 cards.clone(),
                 EditPose::BubblePage(3, wibble::ui::pocket::edit::bubble::Page::Size),
             )
         },
         Shot::new(
-            "taille-carte",
+            "size-card",
             fix(work()),
             cards.clone(),
             EditPose::BubblePage(0, wibble::ui::pocket::edit::bubble::Page::Size),
         ),
         Shot::new(
-            "champ-sans-cerveau",
+            "field-no-brain",
             fix(work()),
             cards.clone(),
             EditPose::Bubble(wibble::ui::pocket::edit::FIELD),
@@ -426,7 +426,7 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
         Shot {
             chat: Some(talk.clone()),
             ..Shot::new(
-                "champ-retire",
+                "field-removed",
                 asked(fix(work()), pocket::AskAt::Bottom, false),
                 cards.clone(),
                 EditPose::Picker(Target::Cell(At::new(2, 1))),
@@ -434,9 +434,9 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
         },
         Shot {
             screen: SMALL_SCREEN,
-            ..Shot::new("petit-ecran", fix(work()), cards.clone(), EditPose::Calm)
+            ..Shot::new("small-screen", fix(work()), cards.clone(), EditPose::Calm)
         },
-        Shot::new("rebond", fix(work()), cards.clone(), EditPose::Nudge(0.12)),
+        Shot::new("bounce", fix(work()), cards.clone(), EditPose::Nudge(0.12)),
         Shot {
             reduced: true,
             ..Shot::new("reduce-motion", fix(work()), cards.clone(), EditPose::Calm)
@@ -444,14 +444,14 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
         Shot {
             reduced: true,
             ..Shot::new(
-                "reduce-motion-rebond",
+                "reduce-motion-bounce",
                 fix(work()),
                 cards.clone(),
                 EditPose::Nudge(0.1),
             )
         },
         Shot::new(
-            "fantome",
+            "ghost",
             placed(
                 Grid::any(3, 2),
                 GridMode::Fixed,
@@ -465,17 +465,12 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
             cards.clone(),
             EditPose::Calm,
         ),
-        Shot::new("touches", fix(work()), cards.clone(), EditPose::Help),
-        Shot::new(
-            "glisse-levee",
-            fix(work()),
-            cards.clone(),
-            EditPose::Lift(0),
-        ),
+        Shot::new("keys", fix(work()), cards.clone(), EditPose::Help),
+        Shot::new("drag-lift", fix(work()), cards.clone(), EditPose::Lift(0)),
         Shot {
             every_kind: true,
             ..Shot::new(
-                "glisse-milieu",
+                "drag-middle",
                 fix(work()),
                 cards.clone(),
                 EditPose::DragTo {
@@ -492,12 +487,12 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
                 },
                 EditPose::Drop,
             ],
-            ..Shot::new("glisse-posee", fix(work()), cards.clone(), EditPose::Calm)
+            ..Shot::new("drag-drop", fix(work()), cards.clone(), EditPose::Calm)
         },
         Shot {
             every_kind: true,
             ..Shot::new(
-                "taille-poignee",
+                "size-handle",
                 fix(work()),
                 cards.clone(),
                 EditPose::Grip {
@@ -507,7 +502,7 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
             )
         },
         Shot::new(
-            "taille-grande",
+            "size-big",
             fix(work()),
             cards.clone(),
             EditPose::Grip {
@@ -516,15 +511,15 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
             },
         ),
         Shot::new(
-            "clavier-prise",
+            "keyboard-grab",
             fix(work()),
             cards.clone(),
             EditPose::Keys(1, &[Key::Space, Key::Arrow(Direction::Down)]),
         ),
-        Shot::new("clavier-aide", fix(work()), cards.clone(), EditPose::Help),
-        Shot::new("renommer", fix(work()), cards.clone(), EditPose::Rename(0)),
+        Shot::new("keyboard-help", fix(work()), cards.clone(), EditPose::Help),
+        Shot::new("rename", fix(work()), cards.clone(), EditPose::Rename(0)),
         Shot::new(
-            "poche-defaut",
+            "default-pocket",
             Pocket::default(),
             cards.clone(),
             EditPose::Calm,
@@ -535,12 +530,12 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
     out.push(Shot {
         screen: TINY_SCREEN,
         every_kind: true,
-        ..Shot::new("tiny-calme", fix(work()), cards.clone(), EditPose::Calm)
+        ..Shot::new("tiny-calm", fix(work()), cards.clone(), EditPose::Calm)
     });
     out.push(Shot {
         screen: SMALL_SCREEN,
         ..Shot::new(
-            "petit-bulle",
+            "small-bubble",
             fix(work()),
             cards.clone(),
             EditPose::Bubble(1),
@@ -551,7 +546,7 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
     out.push(Shot {
         every_kind: true,
         ..Shot::new(
-            "mini-bulle",
+            "mini-bubble",
             mini(&[
                 ("timer/timer", (0, 0), Size::ONE),
                 ("battery/battery", (1, 0), Size::ONE),
@@ -561,7 +556,7 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
         )
     });
     out.push(Shot::new(
-        "ajout-mini",
+        "add-mini",
         mini(&[("timer/timer", (0, 0), Size::ONE)]),
         cards.clone(),
         EditPose::Picker(Target::Cell(At::new(1, 0))),
@@ -571,14 +566,14 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
     let mut started = placed(Grid::any(2, 2), GridMode::Free, &[]);
     pocket::PocketEdit::Template(0, "2x2").apply(&mut started);
     out.push(Shot::new(
-        "vide-modele",
+        "empty-template",
         started,
         cards.clone(),
         EditPose::Calm,
     ));
     // The keys on the crown's "+" over the first row.
     out.push(Shot::new(
-        "clavier-couronne",
+        "keyboard-crown",
         fix(work()),
         cards.clone(),
         EditPose::Keys(0, &[Key::Arrow(Direction::Up)]),
@@ -586,7 +581,7 @@ fn shots(kit: &Kit, french: bool) -> Vec<Shot> {
     // The grid's popover over a pocket with the chat, the brain on.
     out.push(Shot {
         chat: Some(talk),
-        ..Shot::new("grille-discussion", with_chat(), cards, EditPose::Grid)
+        ..Shot::new("grid-chat", with_chat(), cards, EditPose::Grid)
     });
     out
 }
