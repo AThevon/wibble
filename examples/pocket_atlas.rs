@@ -18,7 +18,7 @@
 //! permission. `WIBBLE_KIND=caillou` (or `tiggy`) draws them in that
 //! kind's habitat and words, `WIBBLE_LANG=en` in English,
 //! `WIBBLE_ADDRESS=vous` saying vous. Ids after the folder
-//! (`-- <folder> vide,une-carte`) draw only those.
+//! (`-- <folder> empty,one-card`) draw only those.
 
 #[path = "shared/pocket_kit.rs"]
 mod kit;
@@ -475,66 +475,66 @@ fn layouts(kit: &Kit, french: bool) -> Vec<Shot> {
         ("chat", (2, 0), Size::BIG),
     ];
     let mut shots = vec![
-        Shot::new("vide", "Poche vide", Pocket::default(), Vec::new()),
+        Shot::new("empty", "Empty pocket", Pocket::default(), Vec::new()),
         Shot::new(
-            "une-carte",
-            "Une seule carte",
+            "one-card",
+            "A single card",
             Pocket::default(),
             kit.all(&["timer"]),
         ),
         Shot::new(
-            "trois-cartes",
-            "Trois cartes",
+            "three-cards",
+            "Three cards",
             Pocket::default(),
             kit.all(&["timer", "keep_awake", "note"]),
         ),
         Shot::new(
-            "defaut",
-            "La poche par défaut",
+            "default",
+            "The default pocket",
             Pocket::default(),
             kit.all(&["timer", "keep_awake", "battery", "system", "note"]),
         )
         .dark(),
         Shot::new(
-            "premier-lancement",
-            "La poche du premier lancement",
+            "first-launch",
+            "The pocket of the first launch",
             Pocket::default(),
             kit.all(&["battery", "system", "timer", "note"]),
         )
         .dark(),
-        Shot::new("minimal", "Poche Minimal", first("minimal"), sidekick()),
+        Shot::new("minimal", "Minimal pocket", first("minimal"), sidekick()),
         Shot::new(
-            "deux-par-trois",
-            "Deux colonnes, trois rangées",
+            "two-by-three",
+            "Two columns, three rows",
             pocket(|p| p.grid = Grid::any(2, 3)),
             sidekick(),
         ),
         Shot::new(
-            "cinq-cartes",
-            "Cinq cartes au plus",
+            "five-cards",
+            "Five cards at most",
             pocket(|p| {
                 p.grid = Grid::any(2, 3);
                 p.limit = Some(5);
             }),
             sidekick(),
         ),
-        Shot::new("travail", "Poche Travail", first("work"), everything()),
+        Shot::new("work", "Work pocket", first("work"), everything()),
         Shot::new(
-            "trois-par-trois",
-            "Trois colonnes, trois rangées",
+            "three-by-three",
+            "Three columns, three rows",
             pocket(|p| p.grid = Grid::any(3, 3)),
             everything(),
         ),
         Shot::new(
-            "quatre-par-trois",
-            "La plus grande grille",
+            "four-by-three",
+            "The largest grid",
             pocket(|p| p.grid = Grid::any(4, 3)),
             everything(),
         )
         .dark(),
         Shot::new(
-            "compacte",
-            "Densité compacte",
+            "compact",
+            "Compact density",
             pocket(|p| {
                 p.grid = Grid::any(4, 3);
                 p.density = Density::Compact;
@@ -542,8 +542,8 @@ fn layouts(kit: &Kit, french: bool) -> Vec<Shot> {
             everything(),
         ),
         Shot::new(
-            "large-et-haute",
-            "Une carte large, une haute",
+            "wide-and-tall",
+            "One wide card, one tall",
             pocket(|p| {
                 p.grid = Grid::any(3, 3);
                 p.slots = vec![
@@ -555,8 +555,8 @@ fn layouts(kit: &Kit, french: bool) -> Vec<Shot> {
             everything(),
         ),
         Shot::new(
-            "allure",
-            "Mots d’abord et couleurs",
+            "looks",
+            "Words first and colours",
             pocket(|p| {
                 p.grid = Grid::any(3, 2);
                 // Six cards chosen for six places: none kept for what
@@ -580,8 +580,8 @@ fn layouts(kit: &Kit, french: bool) -> Vec<Shot> {
             everything(),
         ),
         Shot::new(
-            "sans-remplir",
-            "Seulement les cartes choisies",
+            "no-filling",
+            "Only the chosen cards",
             pocket(|p| {
                 p.grid = Grid::any(3, 3);
                 p.fill = false;
@@ -590,8 +590,8 @@ fn layouts(kit: &Kit, french: bool) -> Vec<Shot> {
             everything(),
         ),
         Shot::new(
-            "ce-qui-compte",
-            "La place pour ce qui compte",
+            "what-matters",
+            "The place for what matters",
             Pocket::default(),
             kit.all(&[
                 "timer",
@@ -605,8 +605,8 @@ fn layouts(kit: &Kit, french: bool) -> Vec<Shot> {
             ]),
         ),
         Shot::new(
-            "ce-qui-compte-place-1",
-            "Ce qui compte, à la place 1",
+            "what-matters-place-1",
+            "What matters, in place 1",
             pocket(|p| p.dynamic.cell = Some(0)),
             kit.all(&[
                 "timer",
@@ -620,8 +620,8 @@ fn layouts(kit: &Kit, french: bool) -> Vec<Shot> {
             ]),
         ),
         Shot::new(
-            "ce-qui-compte-attend",
-            "Ce qui compte attend une place",
+            "what-matters-waiting",
+            "What matters waits for a place",
             pocket(|p| {
                 p.slots = vec![
                     slot("timer/timer", |_| {}),
@@ -642,37 +642,32 @@ fn layouts(kit: &Kit, french: bool) -> Vec<Shot> {
             ]),
         ),
         Shot::new(
-            "petit-ecran",
-            "Sur un petit écran",
+            "small-screen",
+            "On a small screen",
             pocket(|p| p.grid = Grid::any(4, 3)),
             everything(),
         )
         .on(SMALL_SCREEN, small_feet),
         Shot::new(
-            "a-droite",
-            "À droite de Wibble",
+            "on-the-right",
+            "To the right of Wibble",
             pocket(|p| p.position = Position::Right),
             sidekick(),
         )
         .on(SCREEN, NSPoint::new(260.0, 40.0)),
+        Shot::new("ask-field", "The Ask field", Pocket::default(), sidekick())
+            .chat(talk())
+            .dark(),
         Shot::new(
-            "champ-demander",
-            "Le champ Demander",
-            Pocket::default(),
-            sidekick(),
-        )
-        .chat(talk())
-        .dark(),
-        Shot::new(
-            "discussion-en-haut",
-            "Discussion en haut",
+            "chat-on-top",
+            "Chat on top",
             chat_in(Arrangement::ChatTop, Grid::any(3, 2)),
             sidekick(),
         )
         .chat(talk()),
         Shot::new(
-            "discussion-au-milieu",
-            "Discussion au milieu",
+            "chat-in-the-middle",
+            "Chat in the middle",
             chat_in(
                 Arrangement::ChatCenter { cards: Sides::Both },
                 Grid::any(2, 2),
@@ -682,8 +677,8 @@ fn layouts(kit: &Kit, french: bool) -> Vec<Shot> {
         .chat(talk())
         .dark(),
         Shot::new(
-            "discussion-a-droite-colonne",
-            "Une colonne, la discussion à droite",
+            "chat-right-column",
+            "One column, the chat on the right",
             chat_in(
                 Arrangement::ChatCenter { cards: Sides::Left },
                 Grid::any(2, 2),
@@ -692,8 +687,8 @@ fn layouts(kit: &Kit, french: bool) -> Vec<Shot> {
         )
         .chat(talk()),
         Shot::new(
-            "discussion-a-gauche-colonne",
-            "La discussion, une colonne à droite",
+            "chat-left-column",
+            "The chat, one column on the right",
             chat_in(
                 Arrangement::ChatCenter {
                     cards: Sides::Right,
@@ -704,37 +699,37 @@ fn layouts(kit: &Kit, french: bool) -> Vec<Shot> {
         )
         .chat(talk()),
         Shot::new(
-            "grille-puis-discussion",
-            "Une grille, la discussion à droite",
+            "grid-then-chat",
+            "A grid, the chat on the right",
             chat_in(Arrangement::CardsLeftChatRight, Grid::any(3, 2)),
             sidekick(),
         )
         .chat(talk()),
         Shot::new(
-            "discussion-puis-grille",
-            "La discussion, une grille à droite",
+            "chat-then-grid",
+            "The chat, a grid on the right",
             chat_in(Arrangement::ChatLeftCardsRight, Grid::any(2, 2)),
             sidekick(),
         )
         .chat(talk()),
         Shot::new(
-            "discussion-seule",
-            "Discussion seule",
+            "chat-alone",
+            "Chat alone",
             chat_in(Arrangement::ChatOnly, Grid::any(2, 2)),
             sidekick(),
         )
         .chat(talk()),
         Shot::new(
-            "discussion-question",
-            "Une question en attente",
+            "chat-question",
+            "A question waiting",
             chat_in(Arrangement::ChatTop, Grid::any(2, 2)),
             sidekick(),
         )
         .chat(conversation(french, true, false))
         .dark(),
         Shot::new(
-            "discussion-compacte",
-            "Discussion compacte",
+            "chat-compact",
+            "Compact chat",
             pocket(|p| {
                 p.arrangement = Arrangement::ChatCenter { cards: Sides::Both };
                 p.grid = Grid::any(2, 3);
@@ -744,8 +739,8 @@ fn layouts(kit: &Kit, french: bool) -> Vec<Shot> {
         )
         .chat(conversation(french, false, true)),
         Shot::new(
-            "trou-libre",
-            "Des trous, grille libre",
+            "gaps-free",
+            "Gaps, free grid",
             placed(
                 Grid::any(3, 2),
                 GridMode::Free,
@@ -759,8 +754,8 @@ fn layouts(kit: &Kit, french: bool) -> Vec<Shot> {
         )
         .dark(),
         Shot::new(
-            "trou-fixe",
-            "Des trous, grille fixe",
+            "gaps-fixed",
+            "Gaps, fixed grid",
             placed(
                 Grid::any(3, 3),
                 GridMode::Fixed,
@@ -773,16 +768,16 @@ fn layouts(kit: &Kit, french: bool) -> Vec<Shot> {
         )
         .dark(),
         Shot::new(
-            "discussion-tuile",
-            "La discussion, une tuile à droite des cartes",
+            "chat-tile",
+            "The chat, a tile to the right of the cards",
             placed(Grid::any(4, 2), GridMode::Free, &chat_beside),
             sidekick(),
         )
         .chat(talk())
         .dark(),
         Shot::new(
-            "discussion-haut",
-            "La discussion en haut, trois par deux",
+            "chat-tile-top",
+            "The chat on top, three by two",
             placed(
                 Grid::any(3, 3),
                 GridMode::Free,
@@ -797,8 +792,8 @@ fn layouts(kit: &Kit, french: bool) -> Vec<Shot> {
         )
         .chat(talk()),
         Shot::new(
-            "discussion-seule-tuile",
-            "La discussion seule, une tuile",
+            "chat-tile-alone",
+            "The chat alone, a tile",
             placed(
                 Grid::any(2, 2),
                 GridMode::Free,
@@ -808,14 +803,14 @@ fn layouts(kit: &Kit, french: bool) -> Vec<Shot> {
         )
         .chat(talk()),
         Shot::new(
-            "cerveau-eteint",
-            "Cerveau éteint : les cartes reprennent sa place",
+            "brain-off",
+            "Brain off: the cards take its place back",
             placed(Grid::any(4, 2), GridMode::Free, &chat_beside),
             sidekick(),
         ),
         Shot::new(
-            "grille-5x4",
-            "Cinq colonnes, quatre rangées",
+            "grid-5x4",
+            "Five columns, four rows",
             {
                 let mut pocket = placed(Grid::any(5, 4), GridMode::Free, &[]);
                 wibble::module::pocket::place::fill_with_choices(&mut pocket.profiles[0]);
@@ -825,8 +820,8 @@ fn layouts(kit: &Kit, french: bool) -> Vec<Shot> {
         )
         .on(BIG_SCREEN, NSPoint::new(860.0, 40.0)),
         Shot::new(
-            "petit-ecran-positions",
-            "Sur un petit écran, des cartes placées",
+            "small-screen-positions",
+            "On a small screen, placed cards",
             placed(
                 Grid::any(4, 3),
                 GridMode::Free,
@@ -842,8 +837,8 @@ fn layouts(kit: &Kit, french: bool) -> Vec<Shot> {
         )
         .on(SMALL_SCREEN, small_feet),
         Shot::new(
-            "grande-carte",
-            "Une carte grande, deux par deux",
+            "big-card",
+            "A big card, two by two",
             placed(
                 Grid::any(3, 2),
                 GridMode::Free,
@@ -857,8 +852,8 @@ fn layouts(kit: &Kit, french: bool) -> Vec<Shot> {
         )
         .dark(),
         Shot::new(
-            "pleine-largeur",
-            "Une carte sur toute la largeur",
+            "full-width",
+            "A card across the full width",
             placed(
                 Grid::any(4, 2),
                 GridMode::Free,
@@ -874,8 +869,8 @@ fn layouts(kit: &Kit, french: bool) -> Vec<Shot> {
         )
         .dark(),
         Shot::new(
-            "panneau-ouvert",
-            "Un panneau ouvert",
+            "panel-open",
+            "An open panel",
             pocket(|p| p.open = CardId::parse("timer/timer")),
             {
                 let mut entries = kit.all(&["keep_awake", "battery", "system", "note"]);
@@ -884,13 +879,13 @@ fn layouts(kit: &Kit, french: bool) -> Vec<Shot> {
             },
         )
         .dark(),
-        Shot::new("touches", "Les touches", Pocket::default(), sidekick()),
+        Shot::new("keys", "The keys", Pocket::default(), sidekick()),
     ];
     for shot in &mut shots {
-        if shot.id == "panneau-ouvert" {
+        if shot.id == "panel-open" {
             shot.open = true;
         }
-        if shot.id == "touches" {
+        if shot.id == "keys" {
             shot.help = true;
         }
     }
@@ -903,47 +898,42 @@ fn cards(kit: &Kit, french: bool) -> Vec<Shot> {
     let mut shots = Vec::new();
     // Each card alone in the default pocket: one column wide.
     let alone: &[(&str, &str, &'static str, &str)] = &[
-        ("minuteur", "timer", "timer", "Prêt"),
-        ("minuteur-en-cours", "timer_running", "timer", "En cours"),
-        ("minuteur-fini", "timer_done", "timer", "Terminé"),
-        ("eveil", "keep_awake", "keep_awake", "Éteint"),
-        ("eveil-allume", "keep_awake_on", "keep_awake", "Allumé"),
-        ("note-vide", "note_empty", "note", "Vide"),
-        ("note", "note", "note", "Écrite"),
-        ("batterie", "battery", "battery", "Sur batterie"),
+        ("timer", "timer", "timer", "Ready"),
+        ("timer-running", "timer_running", "timer", "Running"),
+        ("timer-done", "timer_done", "timer", "Done"),
+        ("awake", "keep_awake", "keep_awake", "Off"),
+        ("awake-on", "keep_awake_on", "keep_awake", "On"),
+        ("note-empty", "note_empty", "note", "Empty"),
+        ("note", "note", "note", "Written"),
+        ("battery", "battery", "battery", "On battery"),
         (
-            "batterie-en-charge",
+            "battery-charging",
             "battery_charging",
             "battery",
-            "En charge",
+            "Charging",
         ),
-        ("batterie-faible", "battery_low", "battery", "Faible"),
-        ("mac", "system", "system", "Occupé"),
-        ("mac-calme", "system_calm", "system", "Calme"),
-        ("mac-chaud", "system_hot", "system", "Chaud"),
-        ("agenda", "agenda", "agenda", "Prochain rendez-vous"),
-        ("rappels", "reminders", "reminders", "À faire"),
-        ("presse-papiers", "clipboard", "clipboard", "Des copies"),
+        ("battery-low", "battery_low", "battery", "Low"),
+        ("mac", "system", "system", "Busy"),
+        ("mac-calm", "system_calm", "system", "Calm"),
+        ("mac-hot", "system_hot", "system", "Hot"),
+        ("agenda", "agenda", "agenda", "Next event"),
+        ("reminders", "reminders", "reminders", "To do"),
+        ("clipboard", "clipboard", "clipboard", "Some copies"),
+        ("clipboard-empty", "clipboard_empty", "clipboard", "Empty"),
+        ("claude-code", "claude", "agents", "Its limits"),
         (
-            "presse-papiers-vide",
-            "clipboard_empty",
-            "clipboard",
-            "Vide",
-        ),
-        ("claude-code", "claude", "agents", "Ses limites"),
-        (
-            "claude-code-sans-limites",
+            "claude-code-no-limits",
             "claude_new",
             "agents",
-            "Limites pas encore lues",
+            "Limits not read yet",
         ),
-        ("codex", "codex", "agents", "Ses limites"),
-        ("disque", "disk", "disk", "De la place"),
-        ("disque-plein", "disk_full", "disk", "Presque plein"),
-        ("reseau", "network", "network", "En ligne"),
-        ("reseau-coupe", "network_offline", "network", "Hors ligne"),
+        ("codex", "codex", "agents", "Its limits"),
+        ("disk", "disk", "disk", "Room left"),
+        ("disk-full", "disk_full", "disk", "Almost full"),
+        ("network", "network", "network", "Online"),
+        ("network-offline", "network_offline", "network", "Offline"),
     ];
-    let dark = ["minuteur-en-cours", "eveil-allume", "batterie", "mac"];
+    let dark = ["timer-running", "awake-on", "battery", "mac"];
     for &(id, entry, module, state) in alone {
         let e = kit.get(entry);
         let title = e.card.title.clone();
@@ -958,21 +948,17 @@ fn cards(kit: &Kit, french: bool) -> Vec<Shot> {
     }
     // The keyboard on a card, and the keep awake card turning on.
     let mut held = Shot::new(
-        "minuteur-clavier",
+        "timer-keyboard",
         &kit.get("timer").card.title,
         Pocket::default(),
         kit.all(&["timer"]),
     )
-    .card("timer", "Choisie au clavier", "one", Crop::Pebble(0));
+    .card("timer", "Picked with the keyboard", "one", Crop::Pebble(0));
     held.focus = true;
     shots.push(held);
     for (id, t, state) in [
-        (
-            "eveil-bascule-debut",
-            0.05,
-            "En train de s’allumer, au début",
-        ),
-        ("eveil-bascule", 0.12, "En train de s’allumer"),
+        ("awake-switching-start", 0.05, "Turning on, at the start"),
+        ("awake-switching", 0.12, "Turning on"),
     ] {
         let mut turning = Shot::new(
             id,
@@ -1013,8 +999,8 @@ fn cards(kit: &Kit, french: bool) -> Vec<Shot> {
         .card(module, state, "one", Crop::Pebble(0))
     };
     shots.push(look(
-        "minuteur-mots",
-        "Les mots d’abord",
+        "timer-words",
+        "Words first",
         "timer/timer",
         "timer_running",
         "timer",
@@ -1022,13 +1008,13 @@ fn cards(kit: &Kit, french: bool) -> Vec<Shot> {
         false,
     ));
     for (tint, name, state) in [
-        (Tint::Accent, "theme", "Couleur Thème"),
-        (Tint::Loop, "boucle", "Couleur Boucle"),
-        (Tint::Moss, "mousse", "Couleur Mousse"),
-        (Tint::Soil, "terre", "Couleur Terre"),
+        (Tint::Accent, "theme", "Theme colour"),
+        (Tint::Loop, "loop", "Loop colour"),
+        (Tint::Moss, "moss", "Moss colour"),
+        (Tint::Soil, "soil", "Soil colour"),
     ] {
         shots.push(look(
-            &format!("batterie-{name}"),
+            &format!("battery-{name}"),
             state,
             "battery/battery",
             "battery",
@@ -1038,8 +1024,8 @@ fn cards(kit: &Kit, french: bool) -> Vec<Shot> {
         ));
     }
     shots.push(look(
-        "disque-sans-icone-ni-jauge",
-        "Sans icône ni jauge",
+        "disk-no-icon-no-gauge",
+        "No icon, no gauge",
         "disk/disk",
         "disk",
         "disk",
@@ -1050,7 +1036,7 @@ fn cards(kit: &Kit, french: bool) -> Vec<Shot> {
         false,
     ));
     shots.push(look(
-        "minuteur-compact",
+        "timer-compact",
         "Compact",
         "timer/timer",
         "timer",
@@ -1070,15 +1056,10 @@ fn cards(kit: &Kit, french: bool) -> Vec<Shot> {
             pocket(|p| p.slots = vec![slot(card, |s| s.size = Size::WIDE)]),
             entries,
         )
-        .card(module, "Large", "wide", Crop::Pebble(0))
+        .card(module, "Wide", "wide", Crop::Pebble(0))
     };
-    shots.push(wide(
-        "minuteur-large",
-        "timer/timer",
-        "timer_running",
-        "timer",
-    ));
-    shots.push(wide("agenda-large", "agenda/agenda", "agenda", "agenda"));
+    shots.push(wide("timer-wide", "timer/timer", "timer_running", "timer"));
+    shots.push(wide("agenda-wide", "agenda/agenda", "agenda", "agenda"));
     // Tall: two rows, beside two cards of one.
     let tall = |id: &str, card: &str, entry: &str, module: &'static str| {
         let e = kit.get(entry);
@@ -1094,40 +1075,35 @@ fn cards(kit: &Kit, french: bool) -> Vec<Shot> {
             }),
             entries,
         )
-        .card(module, "Haute", "tall", Crop::Pebble(0))
+        .card(module, "Tall", "tall", Crop::Pebble(0))
     };
     shots.push(tall(
-        "claude-code-haute",
+        "claude-code-tall",
         "agents/claude",
         "claude",
         "agents",
     ));
-    shots.push(tall("mac-haute", "system/cpu", "system", "system"));
+    shots.push(tall("mac-tall", "system/cpu", "system", "system"));
     // Big, two by two beside two cards of one; across the whole width
     // over a row of four: each card with its module's blocks.
     let big: &[(&str, &str, &str, &'static str)] = &[
-        ("minuteur", "timer/timer", "timer_done", "timer"),
+        ("timer", "timer/timer", "timer_done", "timer"),
         ("agenda", "agenda/agenda", "agenda", "agenda"),
-        ("rappels", "reminders/reminders", "reminders", "reminders"),
+        ("reminders", "reminders/reminders", "reminders", "reminders"),
         ("claude-code", "agents/claude", "claude", "agents"),
         ("codex", "agents/codex", "codex", "agents"),
         (
-            "eveil",
+            "awake",
             "keep_awake/keep_awake",
             "keep_awake_on",
             "keep_awake",
         ),
-        ("batterie", "battery/battery", "battery", "battery"),
+        ("battery", "battery/battery", "battery", "battery"),
         ("mac", "system/cpu", "system", "system"),
         ("note", "note/note", "note", "note"),
-        ("reseau", "network/network", "network", "network"),
-        ("disque", "disk/disk", "disk", "disk"),
-        (
-            "presse-papiers",
-            "clipboard/clipboard",
-            "clipboard",
-            "clipboard",
-        ),
+        ("network", "network/network", "network", "network"),
+        ("disk", "disk/disk", "disk", "disk"),
+        ("clipboard", "clipboard/clipboard", "clipboard", "clipboard"),
     ];
     for &(id, card, entry, module) in big {
         let e = kit.get(entry);
@@ -1136,7 +1112,7 @@ fn cards(kit: &Kit, french: bool) -> Vec<Shot> {
         entries.extend(kit.all(&["keep_awake", "battery", "system"]));
         shots.push(
             Shot::new(
-                &format!("{id}-grande"),
+                &format!("{id}-big"),
                 &title,
                 placed(
                     Grid::any(3, 2),
@@ -1149,14 +1125,14 @@ fn cards(kit: &Kit, french: bool) -> Vec<Shot> {
                 ),
                 entries,
             )
-            .card(module, "Grande", "big", Crop::Pebble(0))
+            .card(module, "Big", "big", Crop::Pebble(0))
             .dark(),
         );
         let mut entries = vec![e];
         entries.extend(kit.all(&["timer", "keep_awake", "battery", "system", "note"]));
         shots.push(
             Shot::new(
-                &format!("{id}-pleine"),
+                &format!("{id}-full"),
                 &title,
                 placed(
                     Grid::any(4, 2),
@@ -1171,107 +1147,87 @@ fn cards(kit: &Kit, french: bool) -> Vec<Shot> {
                 ),
                 entries,
             )
-            .card(module, "Pleine largeur", "full", Crop::Pebble(0))
+            .card(module, "Full width", "full", Crop::Pebble(0))
             .dark(),
         );
     }
     // The chat, the Ask field, the footer.
     shots.push(
         Shot::new(
-            "discussion",
-            "Discussion",
+            "chat",
+            "Chat",
             pocket(|p| p.arrangement = Arrangement::ChatOnly),
             Vec::new(),
         )
         .chat(conversation(french, false, false))
-        .card(
-            "brain",
-            "La discussion dans la poche",
-            "chat",
-            Crop::Pebble(0),
-        )
+        .card("brain", "The chat in the pocket", "chat", Crop::Pebble(0))
         .dark(),
     );
     shots.push(
         Shot::new(
-            "discussion-reflechit",
-            "Discussion",
+            "chat-thinking",
+            "Chat",
             pocket(|p| p.arrangement = Arrangement::ChatOnly),
             Vec::new(),
         )
         .chat(conversation(french, false, true))
-        .card("brain", "Wibble réfléchit", "chat", Crop::Pebble(0)),
+        .card("brain", "Wibble is thinking", "chat", Crop::Pebble(0)),
     );
     shots.push(
         Shot::new(
-            "discussion-question",
-            "Discussion",
+            "chat-question",
+            "Chat",
             pocket(|p| p.arrangement = Arrangement::ChatOnly),
             Vec::new(),
         )
         .chat(conversation(french, true, false))
-        .card("brain", "Une question en attente", "chat", Crop::Pebble(0)),
+        .card("brain", "A question waiting", "chat", Crop::Pebble(0)),
     );
     shots.push(
         Shot::new(
-            "champ-demander",
-            "Champ Demander",
+            "ask-field",
+            "Ask field",
             Pocket::default(),
             kit.all(&["timer", "keep_awake"]),
         )
         .chat(conversation(french, false, false))
         .card(
             "brain",
-            "Le champ au-dessus des cartes",
+            "The field above the cards",
             "field",
             Crop::Pebble(0),
         ),
     );
     shots.push(
         Shot::new(
-            "pied",
-            "Se cacher, Tout voir",
+            "footer",
+            "Hide, See everything",
             Pocket::default(),
             kit.all(&["timer", "keep_awake"]),
         )
-        .card("", "Le pied de la poche", "footer", Crop::Footer)
+        .card("", "The pocket's footer", "footer", Crop::Footer)
         .dark(),
     );
     // Every panel, open in place from its card.
     let panels: [(&str, &str, &'static str, &str); 13] = [
-        ("panneau-minuteur", "timer", "timer", "Prêt"),
+        ("panel-timer", "timer", "timer", "Ready"),
+        ("panel-timer-running", "timer_running", "timer", "Running"),
+        ("panel-note", "note", "note", "Written"),
+        ("panel-battery", "battery", "battery", "On battery"),
+        ("panel-mac", "system", "system", "The monitor"),
         (
-            "panneau-minuteur-en-cours",
-            "timer_running",
-            "timer",
-            "En cours",
-        ),
-        ("panneau-note", "note", "note", "Écrite"),
-        ("panneau-batterie", "battery", "battery", "Sur batterie"),
-        ("panneau-mac", "system", "system", "Le moniteur"),
-        (
-            "panneau-mac-seul",
+            "panel-mac-alone",
             "system_bare",
             "system",
-            "Sans les disques ni le réseau",
+            "Without the disks or the network",
         ),
-        (
-            "panneau-reseau",
-            "network_sheet",
-            "network",
-            "Les deux flux",
-        ),
-        ("panneau-disque", "disk_sheet", "disk", "La barre"),
-        ("panneau-agenda", "agenda", "agenda", "La journée"),
-        ("panneau-rappels", "reminders", "reminders", "La liste"),
-        ("panneau-etal", "shelf", "shelf", "L’étal"),
-        (
-            "panneau-presse-papiers",
-            "clipboard",
-            "clipboard",
-            "L’historique",
-        ),
-        ("panneau-claude-code", "claude", "agents", "Ses limites"),
+        ("panel-network", "network_sheet", "network", "Both streams"),
+        ("panel-disk", "disk_sheet", "disk", "The bar"),
+        ("panel-agenda", "agenda", "agenda", "The day"),
+        ("panel-reminders", "reminders", "reminders", "The list"),
+        ("panel-shelf", "shelf", "shelf", "The shelf"),
+        ("panel-clipboard", "clipboard", "clipboard", "The history"),
+        ("panel-claude-code", "claude", "agents", "Its limits"),
     ];
     for (id, entry, module, state) in panels {
         let e = kit.get(entry);
@@ -1289,12 +1245,12 @@ fn cards(kit: &Kit, french: bool) -> Vec<Shot> {
             Shot::new(id, &title, chosen, entries).card(module, state, "panel", Crop::Whole);
         shot.open = true;
         shot.dark = [
-            "panneau-mac",
-            "panneau-mac-seul",
-            "panneau-reseau",
-            "panneau-agenda",
-            "panneau-rappels",
-            "panneau-etal",
+            "panel-mac",
+            "panel-mac-alone",
+            "panel-network",
+            "panel-agenda",
+            "panel-reminders",
+            "panel-shelf",
         ]
         .contains(&id);
         shots.push(shot);

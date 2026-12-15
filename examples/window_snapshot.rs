@@ -594,29 +594,29 @@ fn fixture_page(window: &DetailWindow, tr: &Tr) {
     // lines right before a note, and a box of four lines.
     let history = section(
         Page::Services,
-        "Historique du presse-papiers",
+        "History of the copied texts",
         vec![
             switch(
                 "on",
-                "Garder ce que je copie",
+                "Keep what I copy",
                 true,
-                "Les 20 derniers textes copiés, jamais les mots de passe, seulement sur ce \
-                 Mac.",
+                "The last 20 texts you copied, never the passwords, and only ever kept on \
+                 this Mac.",
             ),
             switch(
                 "keep",
-                "Garder l’historique quand Wibble quitte",
+                "Keep the history when Wibble quits",
                 false,
-                "Désactivé, il est oublié quand Wibble quitte. Activé, il reste sur ce Mac.",
+                "Off, it is forgotten when Wibble quits. On, it stays on this Mac.",
             ),
-            Control::Say("3 textes gardés.".into()),
-            press("clear", 0, "Effacer l’historique"),
+            Control::Say("3 texts kept.".into()),
+            press("clear", 0, "Clear the history"),
             Control::Write {
                 key: ControlKey::new("pinned"),
-                title: "À garder sous la main".into(),
-                hint: "Une adresse, un numéro".into(),
+                title: "Keep at hand".into(),
+                hint: "An address, a number".into(),
                 value: "12 rue des Lilas\n75011 Paris".into(),
-                about: Some("Maj et Entrée passent à la ligne.".into()),
+                about: Some("Shift and Return start a new line.".into()),
                 lines: 4,
                 max: 0,
             },
